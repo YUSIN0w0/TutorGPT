@@ -1,0 +1,31 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Local environments
+.venv-diagram-cv/
+
+# Build and LaTeX artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Generated previews and compiled outputs
+*.pdf
+pdf/
+tmp/
+
+# Keep the synthetic smoke-test PDF available for clone verification.
+!files/example_minimal_note.pdf
+!files/UCCGEO_ch4.pdf
+!files/UCCGEO_ch5.pdf
+!files/UCCGEO_ch6.pdf
+!files/UCCGEO_ch7.pdf
+
+# Local scratch space and archives
+scratch/

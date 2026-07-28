@@ -1,0 +1,51 @@
+% !TEX program = xelatex
+\documentclass[11pt]{scrartcl}
+
+\newcommand{\ChapterNumber}{0}
+\newcommand{\NoteTitleEnglish}{UCCGEO Public Example}
+\newcommand{\NoteTitleChinese}{公開版最小範例}
+\newcommand{\NoteHeaderLeft}{\footnotesize\textbf{UCCGEO Public Example}}
+\newcommand{\NoteHeaderRight}{\footnotesize Smoke test}
+
+% The public copy is portable and has no personal watermark.
+\usepackage{../template/ucc}
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily UCCGEO Public Example\par}
+\smallskip
+這是一份用來驗證公開模板、中文字體與 XeLaTeX 編譯設定的最小範例。
+
+\section{Affine combinations / 仿射組合}
+
+\begin{definition*}[Affine combination]
+  Let $P_1,\dots,P_n\in\RR^2$. An affine combination is an expression
+  \[
+    \lambda_1P_1+\cdots+\lambda_nP_n,
+    \qquad \lambda_1+\cdots+\lambda_n=1.
+  \]
+  這裡的係數總和等於 $1$，因此結果不依賴座標原點的選擇。
+\end{definition*}
+
+\begin{theorem}[A two-point check]
+  If $P,Q\in\RR^2$ and $t\in\RR$, then
+  \[
+    (1-t)P+tQ
+  \]
+  is an affine combination of $P$ and $Q$.
+\end{theorem}
+
+\begin{proof}
+  The two coefficients are $1-t$ and $t$, and their sum is
+  $(1-t)+t=1$. This is exactly the definition.
+\end{proof}
+
+\begin{problem}[Practice]
+  Explain what happens when $t=0$, $t=1$, and $t=\tfrac12$.
+\end{problem}
+
+\begin{soln}
+  The expression gives $P$, $Q$, and the midpoint of $PQ$, respectively.
+\end{soln}
+
+\end{document}

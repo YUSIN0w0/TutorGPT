@@ -1,0 +1,2217 @@
+% !TEX program = xelatex
+
+\documentclass[11pt]{scrartcl}
+
+\newcommand{\ChapterNumber}{6}
+\newcommand{\NoteHeaderLeft}{\footnotesize\textbf{Complex Numbers}}
+\newcommand{\NoteHeaderRight}{\href{https://youtu.be/Hnw3Om9SyDY?si=p3yP8axfdKwqHMld&t=5}{\footnotesize {學畫畫的人一定不是壞人}} \includegraphics[height=0.4cm]{../figures/decorations/eggler.png}}
+
+\usepackage{../template/ucc}
+
+\setlength{\NoteEpigraphWidth}{30ex}
+\newCJKfontfamily{\SimplifiedChineseFont}[
+  Path=\UCCSimplifiedChineseFontPath,
+  UprightFont=\UCCSimplifiedChineseFontFile,
+  BoldFont=\UCCSimplifiedChineseFontFile,
+  ItalicFont=\UCCSimplifiedChineseFontFile,
+  BoldItalicFont=\UCCSimplifiedChineseFontFile,
+  ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFeatures={FakeSlant=0.2}
+]{\UCCSimplifiedChineseFontFile}
+
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily Chapter 6\quad Complex Numbers}
+
+\epigraph{中世紀福音戰士}{十字軍東征}
+
+In this chapter, we demonstrate the use of complex numbers to solve
+problems in geometry. We develop some background in the first three
+sections. The real geometry starts in Section~6.4, when the unit circle
+appears.
+
+\section{What is a Complex Number?}
+
+Recall some facts from high school algebra. A complex number is a number of
+the form
+\[
+  z = a + bi
+\]
+where $a$ and $b$ are real numbers and $i^2 = -1$. The real number $a$ is
+called the real part, denoted $\operatorname{Re}(z)$. The set of all complex numbers is
+denoted $\CC$.
+
+We also know that every complex number can be expressed in polar form as
+\[
+  z = r(\cos\theta + i\sin\theta) = re^{i\theta}
+\]
+where $r$ is a nonnegative real number and $\theta$ is a real number. The
+formula $e^{i\theta} = \cos\theta + i\sin\theta$ is Euler's formula. Much
+like in the $xy$-plane, every complex number can be plotted in the complex
+plane at a point $(a,b)$, as in Figure~\ref{fig:complexplane}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[->] (-2.3,0) -- (4.6,0) node[below,yshift=-3pt] {$\mathrm{Re}$};
+  \draw[->] (0,-4.8) -- (0,5.1) node[left,xshift=-3pt] {$\mathrm{Im}$};
+  \foreach \x in {-2,-1,1,2,3,4}
+    \draw (\x,3pt) -- (\x,-3pt);
+  \foreach \y in {-4,-3,-2,-1,1,2,3,4}
+    \draw (3pt,\y) -- (-3pt,\y);
+  \node[below left, inner sep=2pt] at (0,0) {$0$};
+  \filldraw (3,4) circle (2.2pt);
+  \node[right=3pt] at (3,4) {$z = 3+4i$};
+  \draw (0,0) -- (3,4);
+  \node[left=2pt] at (2.35,3.0) {$|z|=5$};
+  \draw (0.85,0) arc[start angle=0, end angle=53.13, radius=0.85];
+  \node at (1.18,0.36) {$\theta$};
+  \draw[dashed] (3,4) -- (3,-4);
+  \coordinate (foot) at (3,0);
+  \coordinate (footup)  at ($(foot)!6pt!(3,4)$);
+  \coordinate (footleft) at ($(foot)!6pt!(2,0)$);
+  \draw (footup) -- ($(footup)+(footleft)-(foot)$) -- (footleft);
+  \filldraw (3,-4) circle (2.2pt);
+  \node[right=3pt] at (3,-4) {$\bar{z} = 3-4i$};
+  \filldraw (-1,-2) circle (2.2pt);
+  \node[left=3pt] at (-1,-2) {$-1-2i$};
+\end{tikzpicture}
+
+\figcaption{The numbers $z = 3+4i$ and $-1-2i$ are plotted in the
+  complex plane; $\bar z = 3-4i$ is the conjugate of $z$.}%
+\label{fig:complexplane}
+\end{center}
+
+The \alert{magnitude} of $z = a+bi = re^{i\theta}$, denoted $|z|$, is equal to
+$r$, or equivalently,
+\[
+  |z| = \sqrt{a^2+b^2}.
+\]
+The number $\theta$ is called the \alert{argument} of $z$, denoted $\arg z$. It is
+the angle measured counterclockwise from the real axis, as shown in
+Figure~\ref{fig:complexplane}. Except in the special case $z = 0$, the fact
+that $r$ is positive implies $\theta$ is unique up to shifting by
+$360^\circ$. Therefore, throughout this chapter we take arguments \alert{modulo
+$360^\circ$}.
+
+Finally, the \alert{complex conjugate} of $z$ is the number
+\[
+  \bar z = a-bi = re^{-i\theta}.
+\]
+Pictorially, it represents the reflection of $z$ over the real axis.
+
+The conjugate has many nice properties: it behaves well with respect to
+basically every operation. For example, whenever $w$ and $z$ are complex
+numbers, we have
+\[
+  \overline{w+z} = \bar w + \bar z,\quad
+  \overline{w-z} = \bar w - \bar z,\quad
+  \overline{wz} = \bar w\,\bar z,\quad
+  \overline{w/z} = \bar w/\bar z,
+\]
+and so on. Another important relation is that for any complex number $z$,
+\[
+  |z|^2 = z\bar z.
+\]
+
+Throughout this chapter, we let $A$ denote the point in the complex plane
+that corresponds to a complex number $a$, and adopt similar conventions for
+the other letters, with lowercase letters denoting complex numbers and
+uppercase letters denoting points.
+
+\section{Adding and Multiplying Complex Numbers}
+
+\newcommand{\uccComplexAxesWide}{%
+  \draw[->] (-4.6,0) -- (4.6,0) node[below,yshift=-3pt] {Re};
+  \draw[->] (0,-4.6) -- (0,4.6) node[left,xshift=-3pt] {Im};
+  \foreach \x in {-4,-3,...,4} {
+    \draw (\x,0.16) -- (\x,-0.16);
+  }
+  \foreach \y in {-4,-3,...,4} {
+    \draw (0.16,\y) -- (-0.16,\y);
+  }
+}
+
+\newcommand{\uccComplexAxesMini}{%
+  \draw[->] (-2.2,0) -- (2.2,0) node[below,yshift=-3pt] {Re};
+  \draw[->] (0,-1.6) -- (0,2.4) node[left,xshift=-3pt] {Im};
+  \foreach \x in {-2,-1,1,2} {
+    \draw (\x,0.10) -- (\x,-0.10);
+  }
+  \foreach \y in {-1,1,2} {
+    \draw (0.10,\y) -- (-0.10,\y);
+  }
+}
+
+Complex numbers can be viewed a lot like vectors $(u,v)$, 
+and all the additive structure of vectors carries over. For
+example:
+\begin{enumerate}
+\item The midpoint $M$ of $AB$ is $m = \tfrac12(a+b)$.
+\item Three points $A$, $B$, $C$ are collinear if and only if
+$c = \lambda a + (1-\lambda)b$ for some real number $\lambda$.
+\item The centroid $G$ of a triangle $ABC$ is $g = \tfrac13(a+b+c)$.
+\item A quadrilateral $ABCD$ is a parallelogram if and only if
+$a+c = b+d$.
+\end{enumerate}
+In particular, adding a complex number corresponds to translation, just as
+with vectors.
+
+However, complex numbers have some additional structure: they can be
+multiplied. The multiplication is particularly powerful. If
+$z_1 = r_1e^{i\theta_1}$ and $z_2 = r_2e^{i\theta_2}$, then
+$z_1z_2 = r_1r_2 e^{i(\theta_1+\theta_2)}$, which implies
+\[
+  |z_1z_2| = |z_1||z_2|
+  \qquad\text{and}\qquad
+  \arg(z_1z_2) = \arg z_1 + \arg z_2.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,font=\small]
+  \def\uccComplexAxesWide{%
+    \draw[->] (-4.6,0) -- (4.6,0) node[below,yshift=-3pt] {Re};
+    \draw[->] (0,-4.6) -- (0,4.6) node[left,xshift=-3pt] {Im};
+    \foreach \x in {-4,-3,...,4} {
+      \draw (\x,0.16) -- (\x,-0.16);
+    }
+    \foreach \y in {-4,-3,...,4} {
+      \draw (0.16,\y) -- (-0.16,\y);
+    }
+  }
+  \begin{scope}[xshift=0cm]
+    \uccComplexAxesWide
+    \coordinate (Z) at (3,4);
+    \coordinate (IZ) at (-4,3);
+    \draw[->] (0,0) -- (Z);
+    \draw[->] (0,0) -- (IZ);
+    % \draw (0.72,0) arc[start angle=0,end angle=53.13,radius=0.72];
+    \coordinate (RA) at (-0.424,0.318);
+    \coordinate (RB) at (0.318,0.424);
+    \draw (RA) -- ($(RA)+(RB)$) -- (RB);
+    \filldraw (Z) circle (1.8pt);
+    \filldraw (IZ) circle (1.8pt);
+    \node[below right] at (0,0) {$0$};
+    \node[above right] at (Z) {$z=3+4i$};
+    \node[above left] at (IZ) {$iz=-4+3i$};
+  \end{scope}
+
+  \begin{scope}[xshift=10.9cm]
+    \uccComplexAxesWide
+    \coordinate (V) at (1.0,2.0);
+    \coordinate (IV) at (-2.0,1.0);
+    \coordinate (W) at (-1.4,-3.2);
+    \coordinate (Zt) at ($(W)+(V)$);
+    \coordinate (It) at ($(W)+(IV)$);
+    \draw[->] (0,0) -- (V);
+    \draw[->] (0,0) -- (IV);
+    \draw[->] (W) -- (Zt);
+    \draw[->] (W) -- (It);
+    \filldraw (W) circle (1.8pt);
+    \filldraw (Zt) circle (1.8pt);
+    \filldraw (It) circle (1.8pt);
+    \node[below right] at (0,0) {$0$};
+    \node[right] at (V) {$z-w$};
+    \node[left] at (IV) {$i(z-w)$};
+    \node[below] at (W) {$w$};
+    \node[right] at (Zt) {$z$};
+    \node[left] at (It) {$i(z-w)+w$};
+  \end{scope}
+\end{tikzpicture}
+\figcaption{Rotating by $90\dg$ is just multiplying by $i$.}
+\end{center}
+
+\begin{example}\label{ex:rot90}
+  Multiplying by $i$ is equivalent to rotating by $90\dg$
+  counterclockwise around the origin.
+\end{example}
+\begin{proof}
+  Note $|i| = 1$ and $\arg i = 90\dg$.
+\end{proof}
+
+This is fine and well, but how do we rotate around arbitrary points?
+Suppose we want to rotate $z$ by $90^\circ$ counterclockwise about the
+point $w$. The answer is simple: we translate the entire diagram so that
+$w \mapsto 0$ by subtracting $w$, multiply by $i$, and then translate
+back. In equations, this looks like
+\[
+  z \mapsto i(z-w) + w.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,font=\small]
+  \def\uccComplexAxesWide{%
+    \draw[->] (-4.6,0) -- (4.6,0) node[below,yshift=-3pt] {Re};
+    \draw[->] (0,-4.6) -- (0,4.6) node[left,xshift=-3pt] {Im};
+    \foreach \x in {-4,-3,...,4} {
+      \draw (\x,0.16) -- (\x,-0.16);
+    }
+    \foreach \y in {-4,-3,...,4} {
+      \draw (0.16,\y) -- (-0.16,\y);
+    }
+  }
+  \uccComplexAxesWide
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (1.1,1.8);
+  \coordinate (TV) at (-3.6,2.2);
+  \coordinate (W) at (-1.7,-3.0);
+  \coordinate (Z) at ($(W)+(V)$);
+  \coordinate (T) at ($(W)+(TV)$);
+
+  \draw[->] (0,0) -- (V);
+  \draw[->] (0,0) -- (TV);
+  \draw[->] (W) -- (Z);
+  \draw[->] (W) -- (T);
+
+  \filldraw (O) circle (1.8pt);
+  \filldraw (V) circle (1.8pt);
+  \filldraw (TV) circle (1.8pt);
+  \filldraw (W) circle (1.8pt);
+  \filldraw (Z) circle (1.8pt);
+  \filldraw (T) circle (1.8pt);
+
+  \node[below right] at (0,0) {$0$};
+  \node[right] at (V) {$z-w$};
+  \node[left] at (TV) {$2i(z-w)$};
+  \node[below] at (W) {$w$};
+  \node[right] at (Z) {$z$};
+  \node[left] at (T) {$2i(z-w)+w$};
+\end{tikzpicture}
+\figcaption{A spiral similarity $z \mapsto 2i(z-w)+w$.  It rotates by $90\dg$ and dilates by a factor of $2$.}
+\end{center}
+
+We can generalize further to any complex number other than $i$. For any
+complex number $w$ and nonzero $\alpha$, the map
+\[
+  z \mapsto \alpha(z-w) + w
+\]
+is a \alert{spiral similarity}. That means it rotates by $\arg \alpha$ and dilates
+by $|\alpha|$; it is a composition of a rotation and a homothety.
+
+We can do even more, as the following lemma shows.
+
+\begin{lemma}[Complex Reflection]\label{lem:reflection}
+  Let $W$ be the reflection of $Z$ over line $AB$.  Then
+  \[
+    \begin{aligned}
+      w
+      &= \frac{(a-b)\bar{z} + \bar{a}b - a\bar{b}}{\bar{a}-\bar{b}} \\
+      &= \frac{(a-b)\bar{z} +
+        \begin{vmatrix}
+          a & -b \\
+          \bar{a} & -\bar{b}
+        \end{vmatrix}}
+        {\bar{a}-\bar{b}}.
+    \end{aligned}
+  \]
+\end{lemma}
+\begin{proof}
+The map $z \mapsto z$ is a reflection across the real axis.  We want
+to do something similar with $a$ and $b$.  First shift by subtracting
+$a$, then apply the spiral similarity $z \mapsto (z-a)/(b-a)$ so that
+\alert{line $AB$ becomes the real axis}.  Under these two transformations
+$z \mapsto (z-a)/(b-a)$ and $w \mapsto (w-a)/(b-a)$, and these two
+quantities are now conjugates:
+\[
+  \frac{w-a}{b-a} = \overline{\left(\frac{z-a}{b-a}\right)}
+  = \frac{\bar{z}-\bar{a}}{\bar{b}-\bar{a}}.
+\]
+Solving for $w$ gives the formula.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90,font=\small]
+  \def\uccComplexAxesMini{%
+    \draw[->] (-2.2,0) -- (2.2,0) node[below,yshift=-3pt] {Re};
+    \draw[->] (0,-1.6) -- (0,2.4) node[left,xshift=-3pt] {Im};
+    \foreach \x in {-2,-1,1,2} {
+      \draw (\x,0.10) -- (\x,-0.10);
+    }
+    \foreach \y in {-1,1,2} {
+      \draw (0.10,\y) -- (-0.10,\y);
+    }
+  }
+  \begin{scope}[xshift=0cm]
+    \uccComplexAxesMini
+    \coordinate (A) at (0.6,0.6);
+    \coordinate (B) at (2.2,1.7);
+    \coordinate (Z) at (1.3,1.9);
+    \coordinate (W) at (2.4146,0.2788);
+    \draw (A) -- (B);
+    \draw[dotted] (Z) -- (W);
+    \filldraw (A) circle (1.5pt);
+    \filldraw (B) circle (1.5pt);
+    \filldraw (Z) circle (1.5pt);
+    \filldraw (W) circle (1.5pt);
+    \node[below left] at (A) {$a$};
+    \node[right] at (B) {$b$};
+    \node[above] at (Z) {$z$};
+    \node[below right] at (W) {$w$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+  \end{scope}
+
+  \begin{scope}[xshift=6.4cm]
+    \uccComplexAxesMini
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (1.6,1.1);
+    \coordinate (Z) at (0.7,1.3);
+    \coordinate (W) at (1.8146,-0.3212);
+    \draw (A) -- (B);
+    \draw[dotted] (Z) -- (W);
+    \filldraw (A) circle (1.5pt);
+    \filldraw (B) circle (1.5pt);
+    \filldraw (Z) circle (1.5pt);
+    \filldraw (W) circle (1.5pt);
+    \node[above right] at (Z) {$z-a$};
+    \node[right] at (B) {$b-a$};
+    \node[below=3pt] at (W) {$w-a$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+  \end{scope}
+
+  \begin{scope}[xshift=12.8cm]
+    \uccComplexAxesMini
+    \coordinate (Z) at (0.6764,0.3475);
+    \coordinate (W) at (0.6764,-0.6658);
+    \draw[dotted] (Z) -- (W);
+    \filldraw (Z) circle (1.5pt);
+    \filldraw (W) circle (1.5pt);
+    \node[above right] at (Z) {$\dfrac{z-a}{b-a}$};
+    \node[below right] at (W) {$\dfrac{w-a}{b-a}$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+  \end{scope}
+\end{tikzpicture}
+\figcaption{Reflecting about $\overline{AB}$.}
+\end{center}
+
+\medskip\noindent\textbf{Problem for this Section}
+
+\begin{lemma}\label{lem:foot}
+  Show that the foot of the altitude from $Z$ to line $AB$ is given by
+  \[
+    \frac{(a-b)\bar{z} + (\bar{a}-\bar{b})z + a\bar{b} - \bar{a}b}
+         {2(a-b)}.
+  \]
+\end{lemma}
+
+\begin{center}
+  \includegraphics[width=0.35\textwidth]{../figures/decorations/友情終結者3.jpg}
+\figcaption{戰局結算：友情終結者2.0}
+\end{center}
+
+\clearpage
+
+\section{Collinearity and Perpendicularity}
+
+Let us first state two obvious facts about the complex conjugate.
+
+\begin{proposition}[Properties of Complex Conjugates]\label{prop:conjugate}
+  Let $z$ be a complex number.
+  \begin{enumerate}[(a)]
+    \item $z = \bar{z}$ if and only if $z$ is a real number.
+    \item $z + \bar{z} = 0$ if and only if $z$ is purely imaginary,
+      i.e.\ $z = yi$ for some real $y$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \def\uccComplexAxesMini{%
+    \draw[->] (-2.2,0) -- (2.2,0) node[below,yshift=-3pt] {Re};
+    \draw[->] (0,-1.6) -- (0,2.4) node[left,xshift=-3pt] {Im};
+    \foreach \x in {-2,-1,1,2} {
+      \draw (\x,0.10) -- (\x,-0.10);
+    }
+    \foreach \y in {-1,1,2} {
+      \draw (0.10,\y) -- (-0.10,\y);
+    }
+  }
+  \begin{scope}[xshift=0cm]
+    \uccComplexAxesMini
+    \coordinate (C) at (-0.6,0.6);
+    \coordinate (D) at (-2.1,1.3);
+    \coordinate (A) at (1.2,1.0);
+    \coordinate (B) at (1.9,2.5);
+    \draw (D) -- (C);
+    \draw (A) -- (B);
+    \filldraw (A) circle (1.5pt);
+    \filldraw (B) circle (1.5pt);
+    \filldraw (C) circle (1.5pt);
+    \filldraw (D) circle (1.5pt);
+    \node[right] at (A) {$a$};
+    \node[above] at (B) {$b$};
+    \node[right] at (C) {$c$};
+    \node[left] at (D) {$d$};
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+
+  \begin{scope}[xshift=7.0cm]
+    \uccComplexAxesMini
+    \coordinate (U) at (0.7,1.5);
+    \coordinate (V) at (-1.5,0.7);
+    \draw (0,0) -- (U);
+    \draw (0,0) -- (V);
+    \filldraw (U) circle (1.5pt);
+    \filldraw (V) circle (1.5pt);
+    \node[right] at (U) {$b-a$};
+    \node[left] at (V) {$d-c$};
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\figcaption{$\overline{AB}\perp\overline{CD}$ if and only if $\dfrac{d-c}{b-a}$ is purely imaginary.}
+\end{center}
+
+Let us now develop a criterion for when $AB \perp CD$. Consider four
+complex numbers $a,b,c,d$ and look at the corresponding displacements
+$b-a$ and $d-c$. Since
+\[
+  \arg\!\left(\frac{d-c}{b-a}\right) = \arg(d-c) - \arg(b-a),
+\]
+$AB$ and $CD$ are perpendicular when their
+arguments differ by $\pm 90^\circ$, that is, when
+$\tfrac{d-c}{b-a}$ is purely imaginary. In terms of conjugates, we deduce
+the following.
+
+\begin{lemma}[Perpendicularity]\label{lem:perp}
+  $AB \perp CD$ if and only if
+  \[
+    \frac{d-c}{b-a} + \overline{\left(\frac{d-c}{b-a}\right)} = 0.
+  \]
+\end{lemma}
+
+\begin{lemma}[Collinearity]\label{lem:collinear}
+  Complex numbers $z,a,b$ are collinear if and only if
+  \[
+    \frac{z-a}{z-b} = \overline{\left(\frac{z-a}{z-b}\right)}.
+  \]
+\end{lemma}
+
+You might notice that \Cref{lem:collinear} is not symmetric,
+which seems disappointing QwQ. Actually, we ran into the exact same issue in
+Section~5.1.
+
+\begin{theorem}[Complex Shoelace Formula]\label{thm:cshoelace}
+  If $a,b,c$ are complex numbers, then the signed area of $\triangle
+  ABC$ is given by
+  \[
+    \frac{i}{4}
+    \begin{vmatrix}
+      a & \bar{a} & 1 \\
+      b & \bar{b} & 1 \\
+      c & \bar{c} & 1
+    \end{vmatrix}.
+  \]
+  In particular, $a,b,c$ are collinear iff the determinant is zero.
+\end{theorem}
+Be careful with the factor of $i/4$.
+This formula actually follows from the standard shoelace formula. 
+
+\medskip\noindent\textbf{Problem for this Section}
+
+\begin{problem}\label{prob:collinear}
+  Prove \Cref{lem:collinear} and \Cref{thm:cshoelace}.
+\end{problem}
+
+\section{The Unit Circle}
+
+I don't like conjugates!
+
+In the complex plane, the \alert{unit circle} is the set of complex numbers $z$
+with $|z|^2 = z\bar{z} = 1$, that is, a circle centered at $0$ with radius $1$. We have
+the following.
+
+\begin{proposition}\label{prop:unitconj}
+  For any $z$ on the unit circle, $\bar{z} = \dfrac{1}{z}$.
+\end{proposition}
+\begin{proof}
+  Follows from $z\bar{z} = |z|^2 = 1$.
+\end{proof}
+
+That means we can now compute conjugates in terms of the original complex
+numbers. Here are two examples of straightforward applications.
+
+\begin{example}\label{ex:perpunit}
+  If $a,b,c,x$ lie on the unit circle, then $ax + bc = 0$ if and
+  only if $AX \perp BC$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \def\R{1.68}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0.62,1.5613);
+  \coordinate (X) at (0.62,-1.5613);
+  \coordinate (B) at (-1.5183,-0.72);
+  \coordinate (C) at ( 1.5183,-0.72);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.50pt] (A) -- (X);
+  \draw[line width=0.50pt] (B) -- (C);
+
+  \foreach \Pt in {A,B,C,X}
+    \filldraw (\Pt) circle (1.45pt);
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node at ($(X)+(0.12,-0.20)$) {$X$};
+\end{tikzpicture}
+\figcaption{$AX\perp BC$ implies $ax+bc=0$.}
+\end{center}
+
+\begin{proof}
+  By \Cref{lem:perp}, $AX \perp BC$ iff
+  $\dfrac{x-a}{b-c} + \overline{\left(\dfrac{x-a}{b-c}\right)} = 0$.
+  Applying $\bar a = \tfrac1a$ etc., this simplifies to
+  $\tfrac{xa}{bc}\!\left(\tfrac xa + \tfrac{bc}{xa}\right) = -1$,
+  which is equivalent to $ax + bc = 0$.
+\end{proof}
+
+\begin{lemma}[Complex Foot]\label{lem:cfoot}
+  If $a,b$ ($a\ne b$) are on the unit circle and $z$ is arbitrary,\\
+  the reflection from $Z$ to line $AB$ is
+  \[
+    a + b - ab\bar{z}.
+  \]
+  The foot from $Z$ to line $AB$ is
+  \[
+    \frac{1}{2}(a + b + z - ab\bar{z}).
+  \]
+\end{lemma}
+\begin{proof}
+  Substitute $\bar a = \tfrac1a$, $\bar b = \tfrac1b$ into \Cref{lem:reflection} and
+  \Cref{lem:foot}.
+\end{proof}
+\begin{remark*}
+  Here is a good way to say $Z$ is on $AB$, where $\bar{z}$ is also simple:
+  \[
+    z = a + b - ab\bar{z}.
+  \]
+\end{remark*}
+
+We are now in a position to derive some useful results independent of any
+geometry we know. The following beautiful result is critical, and really
+shows how powerful complex numbers are.
+
+
+\begin{lemma}[Complex Euler Line]\label{lem:ceuler}
+  Let $ABC$ be a triangle with $a,b,c$ \alert{on the unit circle}.  Then:
+  \begin{enumerate}[(a)]
+    \item The circumcenter is $o = 0$.
+    \item The centroid is $g = \tfrac{1}{3}(a+b+c)$.
+    \item The nine-point center is $n_9 = \tfrac{1}{2}(a+b+c)$.
+    \item The orthocenter is $h = a+b+c$.
+    
+  \end{enumerate}
+  In particular, $(H,G;N_9,O) = (h,g;,n_9,0) = -1$.
+\end{lemma}
+\begin{proof}
+  (a) and (b) are clear.  For (d), use $AH \perp BC$
+  (\Cref{lem:perp}) with $\bar a = 1/a$ to derive
+  $abch - ah = bc - a^2$; symmetrically for $BH\perp CA$ and
+  $CH\perp AB$.  Subtracting the first two equations gives
+  $(b-a)h = (b-a)(a+b+c)$, so $h = a+b+c$. For (c), see below.
+\end{proof}
+
+\begin{example}[Nine-Point Circle]\label{ex:ninepoint}
+  If $a,b,c$ lie on the unit circle and $H$ is the orthocenter of
+  $\triangle ABC$, the point $n_9 = \tfrac{1}{2}(a+b+c)$ is equidistant
+  from the midpoint of $BC$, the midpoint of $AH$, and the foot
+  from $A$ to $BC$ --- and that common distance is $\tfrac12$.
+\end{example}
+\begin{proof}
+  Distance to midpoint of $BC$: $\bigl|n_9 - \tfrac{b+c}{2}\bigr| =
+  \tfrac12|a| = \tfrac12$.
+  Distance to midpoint of $AH$: $\bigl|n_9 -
+  \tfrac{a+(a+b+c)}{2}\bigr| = \tfrac12$.
+  Distance to foot from $A$: the foot is
+  $\tfrac12\bigl(a+b+c-\tfrac{bc}{a}\bigr)$ by
+  \Cref{lem:cfoot}, so the distance is
+  $\tfrac12\bigl|\tfrac{bc}{a}\bigr| = \tfrac12$.
+\end{proof}
+
+We hope this convinces you that setting $(ABC)$ as the unit circle is an
+extremely potent technique. After all, it just trivialized a large portion
+of Chapter~3.
+
+\medskip\noindent\textbf{Problem for this Section}
+
+\begin{problem}\label{prob:ortho-reflect}
+  Let $H$ be the orthocenter of $\triangle ABC$.  Let $X$
+  be the reflection of $H$ over $BC$ and $Y$ the reflection over the
+  midpoint of $BC$.  Prove that $X$ and $Y$ lie on $(ABC)$, and that
+  $AY$ is a diameter.
+\end{problem}
+
+
+\section{Weapons}
+
+Here are some other useful formulas.
+\begin{theorem}[Concyclic Complex Numbers]\label{thm:concyclic}
+  Let $a,b,c,d$ be distinct complex numbers, not all collinear.
+  Then $A,B,C,D$ are concyclic if and only if the number crossratio
+  \[
+    (a,b;c,d) \coloneqq \frac{a-c}{b-c} \cdot \frac{b-d}{a-d}
+  \]
+  is a real number.
+\end{theorem}
+\begin{proof}
+  Note that \(\dang BAC = \arg \dfrac{a-c}{b-c} \pmod{360\dg}.\)
+\end{proof}
+Actually, if $A,B,C,D$ are indeed concyclic, then
+this quantity is the \alert{cross ratio} of the four points $ABCD$.
+\begin{definition}[Cross Ratio on a Circle]\label{def:crossratio}
+  Let $A,B,C,D$ be four points on a circle. 
+  Then the \alert{cross ratio} of $A,B,C,D$ on the circle $\omega$ is defined as
+  \[
+    (A,B;C,D)_\omega \coloneqq (PA,PB;PC,PD) = \frac{AC}{BC} \cdot \frac{BD}{AD}
+  \]
+  where $P$ is any point on the circle. 
+  This definition is independent of the choice of $P$ via the Law of Sine.
+\end{definition}
+
+
+\begin{theorem}[Complex Similarity]\label{thm:csimilar}
+  Triangles $ABC$ and $XYZ$ are \alert{directly similar} if and only if
+  \[
+    \begin{vmatrix}
+      a & x & 1 \\ b & y & 1 \\ c & z & 1
+    \end{vmatrix} = 0.
+  \]
+\end{theorem}
+\begin{proof}
+  HW.
+\end{proof}
+
+\begin{theorem}[Complex Intersection]\label{thm:cintersect}
+  If lines $AB$ and $CD$ are not parallel, their intersection is
+  \[
+    \frac{(a\bar{b}-\bar{a}b)(c-d) - (a-b)(c\bar{d}-\bar{c}d)}
+         {(a-b)(\bar{c}-\bar{d}) - (\bar{a}-\bar{b})(c-d)}.
+  \]
+  In particular, if $|a|=|b|=|c|=|d|=1$ this simplifies to
+  \[
+    \frac{ab(c+d) - cd(a+b)}{ab - cd}.
+  \]
+\end{theorem}
+\begin{proof}
+  Let $x$ be the intersection point. Since $X$ lies on $AB$,
+  \Cref{lem:collinear} gives
+  \[
+    \frac{x-a}{x-b} = \overline{\left(\frac{x-a}{x-b}\right)}.
+  \]
+  Clearing denominators yields
+  \[
+    (\bar a-\bar b)x + (b-a)\bar x = \bar a b - a\bar b.
+  \]
+  Likewise, because $X$ lies on $CD$,
+  \[
+    (\bar c-\bar d)x + (d-c)\bar x = \bar c d - c\bar d.
+  \]
+  Solving this $2\times2$ linear system in the unknowns $x$ and $\bar x$
+  by Cramer's rule gives
+  \[
+    x =
+    \frac{(a\bar b-\bar a b)(c-d) - (a-b)(c\bar d-\bar c d)}
+         {(a-b)(\bar c-\bar d) - (\bar a-\bar b)(c-d)}.
+  \]
+  If all four points lie on the unit circle, substitute
+  \[
+    \bar a = \frac1a,\qquad \bar b = \frac1b,\qquad
+    \bar c = \frac1c,\qquad \bar d = \frac1d
+  \]
+  and simplify to obtain
+  \[
+    x = \frac{ab(c+d)-cd(a+b)}{ab-cd}.
+  \]
+\end{proof}
+
+It is worth noting that the conjugate of the second expression in
+\Cref{thm:cintersect} is $\tfrac{a+b-c-d}{ab-cd}$. This theorem
+exemplifies why the choice of unit circle is extremely important.
+
+The fully general intersection formula is also useful as
+well. It is also often possible to apply \alert{translations} before applying the
+theorem to simplify the computation.
+
+You can even get the intersection of two circles, sort of. Here is the
+statement, just for fun.
+
+\begin{lemma}\label{lem:circleintersect}
+  Suppose $X$ and $Y$ are the intersection points of two circles.
+  Points $A,B$ lie on the first circle and $C,D$ on the second, such
+  that lines $AC$ and $BD$ both pass through $X$.  Then
+  \[
+    y = \frac{ad - bc}{a + d - b - c}.
+  \]
+\end{lemma}
+\begin{remark*}
+  $Y$ is the center of a spiral similarity, so it is the ...
+\end{remark*}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.94,font=\small]
+  \coordinate (COne) at (-0.7000,-0.5500);
+  \coordinate (CTwo) at ( 1.0000,-0.1500);
+  \def\ROne{0.95}
+  \def\RTwo{1.60}
+  \coordinate (X) at (-0.5094, 0.3807);
+  \coordinate (Y) at (-0.1144,-1.2981);
+  \coordinate (A) at (-1.5354,-0.0978);
+  \coordinate (B) at (-1.1970, 0.2590);
+  \coordinate (C) at ( 1.5637, 1.3474);
+  \coordinate (D) at ( 2.2370, 0.8650);
+
+  \draw[line width=0.55pt] (COne) circle (\ROne);
+  \draw[line width=0.55pt] (CTwo) circle (\RTwo);
+  \draw[line width=0.50pt] (A) -- (X) -- (C);
+  \draw[line width=0.50pt] (B) -- (X) -- (D);
+
+  \foreach \Pt in {A,B,C,D,X,Y}
+    \filldraw (\Pt) circle (1.45pt);
+
+  \node[below left] at (A) {$A$};
+  \node[left] at ($(B)+(-0.07,0.03)$) {$B$};
+  \node[above] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[above left] at ($(X)+(-0.03,0.03)$) {$X$};
+  \node[below] at (Y) {$Y$};
+\end{tikzpicture}
+\figcaption{Handling circle intersections in the complex plane.}
+\end{center}
+
+\begin{lemma}[Complex Pole]\label{lem:ctangent}
+  Let $A,B$ be points on the unit circle with $a+b\ne 0$.  Then
+  \[
+    \frac{2ab}{a+b}
+  \]
+  is the intersection of the tangents to the unit circle $z\bar{z} = 1$ at $A$ and $B$ (or, the pole of $AB$).
+\end{lemma}
+\begin{proof}
+  Let $M$ be the midpoint of $AB$ and $P$ the desired intersection.
+  By similar triangles, $OM\cdot OP = 1$, so $m\cdot p = 1$
+  (magnitudes correct, arguments zero since $O,M,P$ collinear).
+  Hence $p = 1/m = 2/(a^{-1}+b^{-1}) = 2ab/(a+b)$.
+\end{proof}
+
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,font=\small]
+  \coordinate (O) at (-0.6500,0);
+  \def\R{0.90}
+  \coordinate (A) at (-0.2450, 0.8037);
+  \coordinate (B) at (-0.2450,-0.8037);
+  \coordinate (M) at (-0.2450,0);
+  \coordinate (P) at (1.3500,0);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.50pt] (A) -- (P);
+  \draw[line width=0.50pt] (B) -- (P);
+  \draw[dashed, line width=0.45pt] (O) -- (P);
+  \draw[dashed, line width=0.45pt] (A) -- (B);
+
+  \foreach \Pt in {O,M,A,B,P}
+    \filldraw (\Pt) circle (1.4pt);
+
+  \node[above right] at (A) {$a$};
+  \node[below right] at (B) {$b$};
+  \node[right] at (P) {$\dfrac{2ab}{a+b}$};
+\end{tikzpicture}
+\figcaption{Intersecting two tangents in the complex plane.}
+\end{center}
+
+One can also note that $(a,b;0,\dfrac{2ab}{a+b})$ are \alert{harmonic conjugate} 
+since  $\dfrac{2ab}{a+b}$ is the  \alert{harmonic mean} of $a,b$.
+
+\begin{lemma}[Complex Equilateral Triangles]\label{lem:cequil}
+  $\triangle ABC$ is equilateral if and only if
+  $a^2 + b^2 + c^2 = ab + bc + ca$.
+\end{lemma}
+\begin{proof}
+  Let $u = a-b$, $v = b-c$, $w = c-a$ (so $u+v+w=0$).
+  $\triangle ABC$ is equilateral iff $u,v,w$ are the roots of $z^3 = \alpha$
+  for some $\alpha$, which happens iff $uv+vw+wu = 0$.  Hence
+  $u^2+v^2+w^2 =  (u+v+w)^2 - 2(uv+vw+wu) = 0$, we get
+  $2(a^2+b^2+c^2-ab-bc-ca)=0$.
+\end{proof}
+
+We shall also use the following standard criterion.
+
+\begin{lemma}[Complex Isogonal Conjugates]\label{lem:complex-isogonal}
+  Let $A=a$, $B=b$, and $C=c$ lie on the unit circle. Points $U=u$ and
+  $V=v$ are isogonal conjugates with respect to $\triangle ABC$ if and
+  only if
+  \[
+    \boxed{a+b+c=u+v+abc\,\overline u\,\overline v.}
+  \]
+\end{lemma}
+\begin{proof}
+  At $A$, the lines $AU$ and $AV$ are isogonal exactly when
+  \[
+    \frac{(u-a)(v-a)}{(b-a)(c-a)}\in \mathbb R.
+  \]
+  Since $a,b,c$ lie on the unit circle, taking the conjugate of this
+  quotient and clearing denominators gives
+  \[
+    a^3-(u+v+abc\,\overline u\,\overline v)a^2
+    +(uv+abc(\overline u+\overline v))a-abc=0.
+  \]
+  The same computation at $B$ and $C$ gives the same equation with $a$
+  replaced by $b$ and $c$.
+
+  Hence, if $U$ and $V$ are isogonal conjugates, then $a,b,c$ are the
+  three roots of
+  \[
+    T^3-(u+v+abc\,\overline u\,\overline v)T^2
+    +(uv+abc(\overline u+\overline v))T-abc.
+  \]
+  Comparing the coefficient of $T^2$ gives
+  \[
+    a+b+c=u+v+abc\,\overline u\,\overline v.
+  \]
+
+  Conversely, assume this equality. Taking conjugates and multiplying by
+  $abc$ gives
+  \[
+    ab+bc+ca=uv+abc(\overline u+\overline v).
+  \]
+  Thus the cubic above is exactly $(T-a)(T-b)(T-c)$. Substituting
+  $T=a,b,c$ gives the three real-quotient conditions, so the corresponding
+  pairs of lines are isogonal. Therefore $U$ and $V$ are isogonal
+  conjugates.
+\end{proof}
+\clearpage
+\medskip\noindent\textbf{Problems for this Section}
+
+\begin{problem}\label{prob:csimilar}
+  Prove \Cref{thm:csimilar}.
+  \textbf{Hint}: \HintRef{h6.1}
+\end{problem}
+
+\begin{problem}\label{prob:cshoelace2}
+  Prove that the complex shoelace formula (\Cref{thm:cshoelace})
+  follows from \Cref{ch5-thm:shoelace}.
+  \textbf{Hint}: \HintRef{h6.2}
+\end{problem}
+
+\begin{problem}[inversion]\label{prob:complex-inversion}
+  Derive
+  \begin{enumerate}[(a)]
+    \item the formula for inversion with respect to the unit circle;
+    \item the formula for inversion with respect to an arbitrary circle.
+  \end{enumerate}
+\end{problem}
+
+\begin{problem}[M\"obius transformation]\label{prob:complex-mobius}
+  A M\"obius transformation is a map of the form
+  \[
+    z'=\frac{az+b}{cz+d},\qquad ad-bc\neq0.
+  \]
+  Show that every M\"obius transformation of the complex plane
+  \begin{enumerate}[(a)]
+    \item is a composition of translations, reflections, rotations, and inversions;
+    \item preserves cross ratios.
+  \end{enumerate}
+\end{problem}
+
+\begin{problem}\label{prob:simson}
+  Let $ABC$ be a triangle with orthocenter $H$ and let $P$ be a point
+  on $(ABC)$.
+  \begin{enumerate}[(a)]
+    \item Show that the Simson line exists, i.e.\ that the
+      feet from $P$ onto $AB$, $BC$, $CA$ are collinear.
+    \item Establish \Cref{ch4-lem:simson-bisect}: show that the Simson line at $P$
+      bisects $PH$.
+  \end{enumerate}
+  \textbf{Hint}: \HintRef{h6.3}
+\end{problem}
+
+\section{Incenter and Circumcenter}
+
+Two other complex setups worth mentioning are the incenter and the
+circumcenter.
+
+Let us start with a different question. If $b$ and $c$ lie on the unit
+circle, what is the midpoint of \alert{minor arc} $\arc{BC}$? It might be
+tempting to say $\sqrt{bc}$, but unfortunately taking a square root of a
+complex number raises problems. For example,
+\[
+  (1-i)^2 = (i-1)^2 = -2i.
+\]
+We can no longer take a ``positive root'' because there is no notion of
+``positive'' or ``negative'' complex numbers.
+
+Fortunately there is a way around this. If we set $b = v^2$ and $c = w^2$,
+then we can designate one of $vw$ or $-vw$ as the midpoint of arc $BC$.
+This motivates the following lemma.
+
+\begin{lemma}[Complex Incenter]\label{lem:cincenter}
+  Given $\triangle ABC$ on the unit circle, one can \alert{pick} complex
+  numbers $u,v,w$ \alert{such that}:
+  \begin{enumerate}[(a)]
+    \item $a = u^2$, $b = v^2$, $c = w^2$, and
+    \item the midpoint of arc $\arc{BC}$ not containing $A$ is
+      $-vw$; similarly, the midpoints opposite $B$ and $C$ are $-wu$
+      and $-uv$.
+  \end{enumerate}
+  In this case the incenter $I$ is given by $-(uv+vw+wu)$.
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,font=\small]
+  \def\R{1.82}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ( 0.0000, 1.8200);
+  \coordinate (B) at (-1.3942,-1.1699);
+  \coordinate (C) at ( 1.7102,-0.6225);
+  \coordinate (UV) at (-1.6495, 0.7692);
+  \coordinate (VW) at ( 0.3160,-1.7924);
+  \coordinate (WU) at ( 1.4909, 1.0439);
+  \coordinate (I) at ( 0.1574, 0.0207);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.50pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.50pt] (A) -- (VW);
+  \draw[line width=0.50pt] (B) -- (WU);
+  \draw[line width=0.50pt] (C) -- (UV);
+
+  \foreach \Pt in {A,B,C,UV,VW,WU,I}
+    \filldraw (\Pt) circle (1.45pt);
+
+  \node[above] at (A) {$a=u^2$};
+  \node[below left] at (B) {$b=v^2$};
+  \node[below right] at (C) {$c=w^2$};
+  \node[left] at (UV) {$-uv$};
+  \node[below] at (VW) {$-vw$};
+  \node[right] at (WU) {$-wu$};
+  \node[fill=white,inner sep=0.6pt] at ($(I)+(0.18,0.18)$) {$I$};
+\end{tikzpicture}
+\figcaption{\Cref{lem:cincenter}.}
+\end{center}
+
+\begin{proof}
+  By rotating, assume $a = 1$ and set $u = -1$.  Choose $v$ to be the
+  midpoint of the arc $\arc{AB}$ not containing $C$, and choose $w$ to
+  be the midpoint of the arc $\arc{CA}$ not containing $B$. Then
+  $v^2=b$, $w^2=c$, and the midpoints opposite $C$ and $B$ are
+  $-uv=v$ and $-wu=w$.
+
+
+\begin{center}
+  \begin{tikzpicture}[scale=0.92,font=\small]
+    \begin{scope}[xshift=0cm]
+      \def\R{1.55}
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (0:\R);
+      \coordinate (C) at (40:\R);
+      \coordinate (NVW) at (120:\R);
+      \coordinate (B) at (200:\R);
+      \coordinate (V) at (280:\R);
+      \coordinate (W) at (20:\R);
+      \draw[line width=0.55pt] (O) circle (\R);
+      \draw[dashed, line width=0.45pt] (B) -- (C);
+      \foreach \Pt in {A,B,C,V,W,NVW}
+        \filldraw (\Pt) circle (1.3pt);
+      \node[right] at ($(A)+(0.08,0)$) {$a=1$};
+      \node[above left] at ($(B)+(-0.03,0.03)$) {$b=v^2$};
+      \node[above right] at ($(C)+(0.03,0.03)$) {$c=w^2$};
+      \node[below right] at ($(V)+(0.02,-0.02)$) {$v$};
+      \node[below right] at ($(W)+(0.02,-0.02)$) {$w$};
+      \node[above] at ($(NVW)+(0,0.05)$) {$-vw$};
+      \node[below] at (0,-1.95) {order $A,C,B$};
+    \end{scope}
+  
+    \begin{scope}[xshift=5.8cm]
+      \def\R{1.55}
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (0:\R);
+      \coordinate (B) at (50:\R);
+      \coordinate (NVW) at (95:\R);
+      \coordinate (C) at (140:\R);
+      \coordinate (V) at (25:\R);
+      \coordinate (W) at (250:\R);
+      \draw[line width=0.55pt] (O) circle (\R);
+      \draw[dashed, line width=0.45pt] (B) -- (C);
+      \foreach \Pt in {A,B,C,V,W,NVW}
+        \filldraw (\Pt) circle (1.3pt);
+      \node[right] at ($(A)+(0.08,0)$) {$a=1$};
+      \node[above right] at ($(B)+(0.03,0.03)$) {$b=v^2$};
+      \node[above left] at ($(C)+(-0.03,0.03)$) {$c=w^2$};
+      \node[below right] at ($(V)+(0.02,-0.02)$) {$v$};
+      \node[below left] at ($(W)+(-0.02,-0.02)$) {$w$};
+      \node[above] at ($(NVW)+(0,0.05)$) {$-vw$};
+      \node[below] at (0,-1.95) {order $A,B,C$};
+    \end{scope}
+  \end{tikzpicture}
+  \figcaption{Proving the midpoints of arcs formula.}
+  \end{center}
+
+  It remains to check the sign of the midpoint opposite $A$.  Write
+  $b=e^{2i\beta}$ and $c=e^{2i\gamma}$ with
+  $0<2\beta,2\gamma<2\pi$.  There are two cyclic orders.
+  If the order is $A,C,B$, then $0<2\gamma<2\beta<2\pi$.  The arc
+  $\arc{AB}$ not containing $C$ has midpoint $v=-e^{i\beta}$, while
+  the arc $\arc{CA}$ not containing $B$ has midpoint $w=e^{i\gamma}$.
+  Hence
+  \[
+    -vw = e^{i(\beta+\gamma)},
+  \]
+  which is the midpoint of the arc from $C$ to $B$ not containing $A$.
+
+  If the order is $A,B,C$, then $0<2\beta<2\gamma<2\pi$; now
+  $v=e^{i\beta}$ and $w=-e^{i\gamma}$, and the same computation gives
+  $-vw=e^{i(\beta+\gamma)}$, the midpoint of the arc from $B$ to $C$
+  not containing $A$.
+
+  Thus $-vw,-wu,-uv$ are precisely the three arc midpoints. 
+  $I$ is the \alert{orthocenter} of
+  the triangle with these three vertices (雞爪定理往$I$位似$1/2$).  Since they lie on the unit
+  circle, \Cref{lem:ceuler} gives
+  \[
+    I = (-vw)+(-wu)+(-uv)=-(uv+vw+wu).
+  \]
+\end{proof}
+
+
+Note also that $|u| = |v| = |w| = 1$, so in particular
+$\bar u = \tfrac1u$, $\bar v = \tfrac1v$, and $\bar w = \tfrac1w$ still
+hold.
+\begin{remark*}
+  How about excenter?
+\end{remark*}
+
+\medskip
+\medskip
+The last formula we present is the formula for the circumcenter. While we
+usually set the circumcenter we care about to zero, it is actually possible
+to compute the circumcenter of an arbitrary triangle, although it is not
+always feasible to do this computation.
+
+\begin{lemma}[Complex Circumcenter]\label{lem:ccircum}
+  The circumcenter of $\triangle XYZ$ is given by
+  \[
+    \begin{vmatrix} x & x\bar{x} & 1 \\ y & y\bar{y} & 1 \\
+      z & z\bar{z} & 1 \end{vmatrix}
+    \Bigg/
+    \begin{vmatrix} x & \bar{x} & 1 \\ y & \bar{y} & 1 \\
+      z & \bar{z} & 1 \end{vmatrix}.
+  \]
+  In particular, if $z = 0$, this equals $\dfrac{xy(x-y)}{x\bar{y}-\bar{x}y}$.
+\end{lemma}
+\begin{proof}
+  Since $R^2 = |x-p|^2 = (x-p)(\bar{x}-\bar{p})$, we get
+  $x\bar{p} + \bar{x}p + (R^2 - p\bar{p}) = x\bar{x}$ and similarly
+  for $y,z$.  Treating $p,\bar{p},R^2-p\bar{p}$ as unknowns and
+  applying Cramer's Rule gives the formula.
+\end{proof}
+
+\clearpage
+\section{Example Problems}
+
+First, a classical result on the nine-point circle.
+
+\begin{example}[Feuerbach theorem]\label{prop:feuerbach}
+  The nine-point circle is tangent to the incircle and the three excircles of a
+   non-equilateral trangle. 
+\end{example}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Do not attack tangency directly. Complex numbers don't like circles! 
+    First convert the claim into a length identity.
+    \ii It is enough to show $IN_9=\tfrac12R-r$, or equivalently
+    $2IN_9=R-2r$.
+    \ii That right-hand side should look familiar: by Euler's theorem,
+    $R^2-2Rr=IO^2$. So after normalizing to $R=1$, the target
+    becomes $2IN_9=IO^2$.
+    \ii Now put $(ABC)$ on the unit circle, write
+    $a=x^2$, $b=y^2$, $c=z^2$, and use \Cref{lem:cincenter} and
+    \Cref{lem:ceuler} to compute the two distances.
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+  Let $I$ and $N_9$ be the incenter and nine-point center. It is enough
+  to show
+  \[
+    IN_9 = \frac12R-r.
+  \]
+  By Euler's theorem (\Cref{ch2-lem:euler-theorem}),
+  \[
+    IO^2 = R(R-2r).
+  \]
+  Therefore it is enough, after scaling so that $R=1$, to prove
+  \[
+    2IN_9 = IO^2.
+  \]
+  Put $(ABC)$ on the unit circle and write $a=x^2$, $b=y^2$, $c=z^2$ as
+  in \Cref{lem:cincenter}. Then
+  \[
+    i = -(xy+yz+zx),\qquad n_9 = \frac12(x^2+y^2+z^2).
+  \]
+  Hence
+  \begin{align*}
+    2IN_9
+    &= \left|x^2+y^2+z^2 + 2(xy+yz+zx)\right| \\
+    &= |x+y+z|^2.
+  \end{align*}
+  On the other hand,
+  \[
+    IO^2 = |xy+yz+zx|^2.
+  \]
+  But
+  \[
+    |x+y+z|^2
+    = (x+y+z)\left(\frac1x+\frac1y+\frac1z\right)
+    = \frac{(x+y+z)(xy+yz+zx)}{xyz},
+  \]
+  while
+  \[
+    |xy+yz+zx|^2
+    = (xy+yz+zx)\left(\frac1{xy}+\frac1{yz}+\frac1{zx}\right)
+    = \frac{(x+y+z)(xy+yz+zx)}{xyz}.
+  \]
+  So indeed $2IN_9 = IO^2$, and therefore the incircle and nine-point
+  circle are tangent.
+\end{soln}
+
+\clearpage
+\begin{example}[USA TSTST 2013/1]\label{ex:tstst2013}
+  Let $ABC$ be a triangle and $D,E,F$ the midpoints of arcs $BC,CA,AB$
+  on the circumcircle.  Line $\ell_a$ passes through the feet of the
+  perpendiculars from $A$ to lines $DB$ and $DC$.  Line $m_a$ passes
+  through the feet of the perpendiculars from $D$ to lines $AB$ and
+  $AC$.  Let $A_1$ be the intersection of $\ell_a$ and $m_a$.  Define
+  $B_1$ and $C_1$ similarly.  Prove that $\triangle DEF \sim
+  \triangle A_1B_1C_1$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (O) at (0,0);
+  \def\R{2.00}
+  \coordinate (A) at (-1.175571, 1.618034);
+  \coordinate (B) at (-1.812616,-0.845237);
+  \coordinate (C) at ( 1.931852,-0.517638);
+  \coordinate (D) at ( 0.174311,-1.992389);
+  \coordinate (P) at (-2.401459,-0.505268);
+  \coordinate (Q) at ( 1.159955,-1.165337);
+  \coordinate (R) at (-1.966130,-1.438834);
+  \coordinate (S) at ( 1.426558,-0.170359);
+  \coordinate (Aone) at (-0.441011,-0.868615);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.80pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.60pt] (B) -- (D) -- (C);
+  \draw[line width=0.45pt] (P) -- (Q);
+  \draw[line width=0.45pt] (R) -- (S);
+  \draw[dashed, line width=0.45pt] (A) -- (P);
+  \draw[dashed, line width=0.45pt] (A) -- (Q);
+  \draw[dashed, line width=0.45pt] (D) -- (R);
+  \draw[dashed, line width=0.45pt] (D) -- (S);
+  \draw[dotted, line width=0.45pt] (B) -- (P);
+  \draw[dotted, line width=0.45pt] (B) -- (R);
+
+  \foreach \Pt in {A,B,C,D,P,Q,R,S,Aone}
+    \filldraw (\Pt) circle (1.25pt);
+
+  \node[above left] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[below] at ($(Aone)$) {$A_1$};
+\end{tikzpicture}
+\figcaption{The first problem of the 2013 TSTST.}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Everyone is on one circle $(ABC)$, nice.
+    \ii The perpendicular feet are friendly here, because we are dropping
+    altitudes to chords of the unit circle, so \Cref{lem:cfoot} applies.
+    \ii Only need to compute $A_1$,
+    then obtain $B_1$ and $C_1$ cyclically.
+    \ii Shift and scale before calculate the intersections.
+    \ii If you are diligent enough, you will find $a_1 = \frac{a+b+c+d}{2}$ 
+    without any calculations mentioned above.
+  \end{walk}
+\end{walkthrough}
+\begin{remark*}
+  The point $\tfrac12(a+b+c+d)$ for a cyclic quadrilateral $ABCD$ is
+  the \alert{anticenter}.  The Simson lines from each vertex onto the
+  opposite triangle all pass through it.
+  \end{remark*}
+\begin{soln}
+Set $(ABC)$ as the unit circle and use \Cref{lem:cincenter} with
+$a = x^2$, $b=y^2$, $c=z^2$, $d = -yz$.  The foot from $D$ to $AB$
+is
+\[
+  p_1 = \tfrac12\!\left(x^2+y^2-yz+\tfrac{x^2y}{z}\right),
+\]
+and the foot from $D$ to $AC$ is
+\[
+  p_2 = \tfrac12\!\left(x^2+z^2-yz+\tfrac{x^2z}{y}\right).
+\]
+Similarly, the feet from $A$ to $BD$ and $CD$ are
+\[
+  q_1 = \tfrac12\!\left(x^2+y^2-yz+\tfrac{y^3z}{x^2}\right),\quad
+  q_2 = \tfrac12\!\left(x^2+z^2-yz+\tfrac{yz^3}{x^2}\right).
+\]
+Consider the map $\tau\colon\alpha\mapsto 2\alpha - (x^2+y^2+z^2-yz)$.
+This is a dilation combined with a translation, so it preserves
+intersections.  Under $\tau$:
+\[
+  \tau(p_1) = \tfrac{x^2y}{z} - z^2,\quad
+  \tau(p_2) = \tfrac{x^2z}{y} - y^2,\quad
+  \tau(q_1) = \tfrac{y^3z}{x^2} - z^2,\quad
+  \tau(q_2) = \tfrac{yz^3}{x^2} - y^2.
+\]
+Applying \Cref{thm:cintersect}, one computes
+$\tau(p_1)\overline{\tau(p_2)} - \overline{\tau(p_1)}\tau(p_2) = 0$
+and similarly for $q_1,q_2$, so $\tau(a_1) = 0$, giving
+\[
+  a_1 = \tfrac12(x^2+y^2+z^2-yz).
+\]
+By symmetry $b_1 = \tfrac12(x^2+y^2+z^2-zx)$ and
+$c_1 = \tfrac12(x^2+y^2+z^2-xy)$.
+
+Now $A_1,B_1,C_1$ are the midpoints of the segments from
+$h = x^2+y^2+z^2$ (the orthocenter of $ABC$) to $D,E,F$
+respectively.  Therefore $H$ is the center of a homothety of ratio
+$\tfrac12$ sending $DEF$ to $A_1B_1C_1$, so the triangles are similar.
+\end{soln}
+
+
+
+\begin{example}[USAMO 2012/5]\label{ex:usamo2012p5}
+  Let $P$ be a point in the plane of $\triangle ABC$, and $\gamma$ a
+  line through $P$.  Let $A',B',C'$ be the points where the reflections
+  of lines $PA,PB,PC$ over $\gamma$ intersect lines $BC,AC,AB$
+  respectively.  Prove that $A',B',C'$ are collinear.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (A) at (0.00,2.55);
+  \coordinate (B) at (-1.25,0.00);
+  \coordinate (C) at ( 1.60,0.00);
+  \coordinate (P) at (0.32,0.98);
+  \coordinate (Aprime) at (0.24,0.00);
+
+  \draw[line width=0.50pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.50pt] (A) -- (P) -- (Aprime);
+  \draw[dashed,<->,line width=0.45pt] (-1.75,0.78) -- (2.25,1.22);
+
+  \foreach \Pt in {A,B,C,P,Aprime}
+    \filldraw (\Pt) circle (1.35pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[right] at (P) {$P$};
+  \node[below] at (Aprime) {$A'$};
+\end{tikzpicture}
+\figcaption{USAMO 2012---reflecting lines over sides.}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Do not force $(ABC)$ to be the unit circle; the arbitrary
+    reflections through $P$ become unpleasant in that normalization.
+    \ii Instead normalize the reflection line. Translate so that $p=0$
+    and rotate so that $\gamma$ is the real axis.
+    \ii In that setup, reflecting the direction of $PA$ across $\gamma$
+    is just complex conjugation, so the relevant line through $P$ has
+    direction $\bar a$.
+    \ii After computing $A'$, $B'$, $C'$ by line intersections, use the
+    determinant form of the complex shoelace formula to certify
+    collinearity.
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+Set $P = 0$ and $\gamma = $ the real axis.  Then $A'$ is the
+intersection of line $BC$ with line $PA'$, where the direction of
+$PA'$ is the conjugate of the direction of $PA$.  Applying
+\Cref{thm:cintersect}:
+\[
+  a' = \frac{a(b\bar c - \bar b c)}{(b-c)\bar a - (\bar b - \bar c)a}.
+\]
+The signed area of $\triangle A'B'C'$ is proportional (by
+\Cref{thm:cshoelace}) to
+\[
+  \begin{vmatrix} a' & \bar{a}' & 1 \\ b' & \bar{b}' & 1 \\
+    c' & \bar{c}' & 1 \end{vmatrix}.
+\]
+Factoring out the denominators and evaluating by minors, one finds
+$\sum_{\mathrm{cyc}} \tfrac{(b-c)\bar{a}-(\bar b-\bar c)a}{b\bar
+c-\bar b c} \cdot \begin{vmatrix} b' \\ c' \end{vmatrix} = 0$,
+so $A',B',C'$ are collinear.
+\end{soln}
+
+\begin{theorem}[Generalized Marden]\label{ex:generalized-marden}
+  Let $A,B,C$ be non-collinear points in the complex plane, with affixes
+  $a,b,c$, and let $r,s,t$ be positive integers.  Consider
+  \[
+    p(z)=(z-a)^r(z-b)^s(z-c)^t.
+  \]
+  Let $f_1,f_2$ be the two roots of $p'(z)$ different from $a,b,c$,
+  counted with multiplicity if they coincide.  Show that there is an
+  ellipse inscribed in $\triangle ABC$ whose foci are $f_1,f_2$.  More
+  explicitly, if its tangency points on $AB,BC,CA$ are $U,V,W$,
+  respectively, then
+  \[
+    AU:UB=r:s,\qquad BV:VC=s:t,\qquad CW:WA=t:r.
+  \]
+
+  In particular, when $r=s=t=1$, this ellipse is tangent to the three
+  sides at their midpoints; it is the Steiner inellipse.
+\end{theorem}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Put the circumcircle of \(\triangle ABC\) on the unit circle.
+    \ii Use the logarithmic derivative
+    \(p'(z)/p(z)=r/(z-a)+s/(z-b)+t/(z-c)\).  After clearing
+    denominators, the two roots of \(p'(z)\) not equal to \(a,b,c\)
+    satisfy a quadratic equation.
+    \ii Apply Vieta to that quadratic.  The key output is
+    \[
+      \frac{(f_1-a)(f_2-a)}{(b-a)(c-a)}=\frac r{r+s+t}.
+    \]
+    \ii These three positive real identities say two things at once:
+    \(F_1,F_2\) are isogonal conjugates, and the products
+    \(AF_1\cdot AF_2\), \(BF_1\cdot BF_2\), \(CF_1\cdot CF_2\) have
+    the desired normalized weights.
+    \ii Use the ellipse-isogonal correspondence to get the
+    ellipse.  To find its contact ratio on \(AB\), reflect \(F_1\) over
+    \(AB\), use the optical property of the ellipse.
+  \end{walk}
+\end{walkthrough}
+
+\begin{proof}
+  The statement is invariant under direct similarities, so put the
+  circumcircle of $\triangle ABC$ as the unit circle.
+
+  Let \(F_1,F_2\) be the points with affixes \(f_1,f_2\), and put
+  \(N=r+s+t\).  Since
+  \[
+    \frac{p'(z)}{p(z)}
+      = \frac r{z-a}+\frac{s}{z-b}+\frac{t}{z-c},
+  \]
+  the two roots \(f_1,f_2\) different from \(a,b,c\) satisfy
+  \[
+    Nz^2-\bigl(r(b+c)+s(c+a)+t(a+b)\bigr)z
+      +rbc+sca+tab=0.
+  \]
+  Vieta gives
+  \[
+  \begin{aligned}
+    N(f_1-a)(f_2-a)
+      &=Nf_1f_2-aN(f_1+f_2)+Na^2\\
+      &=rbc+sca+tab
+        -a\bigl(r(b+c)+s(c+a)+t(a+b)\bigr)
+        +(r+s+t)a^2\\
+      &=r\bigl(bc-a(b+c)+a^2\bigr)
+       =r(b-a)(c-a).
+  \end{aligned}
+  \]
+  Dividing by \(N(b-a)(c-a)\), and applying the same computation
+  cyclically, we obtain
+  \[
+  \begin{aligned}
+    \frac{(f_1-a)(f_2-a)}{(b-a)(c-a)}&=\frac rN,\\
+    \frac{(f_1-b)(f_2-b)}{(c-b)(a-b)}&=\frac sN,\\
+    \frac{(f_1-c)(f_2-c)}{(a-c)(b-c)}&=\frac tN.
+  \end{aligned}
+  \]
+  Taking absolute values also gives
+  \[
+    \frac{AF_1\cdot AF_2}{AB\cdot AC}=\frac rN,\qquad
+    \frac{BF_1\cdot BF_2}{BC\cdot BA}=\frac sN,\qquad
+    \frac{CF_1\cdot CF_2}{CA\cdot CB}=\frac tN.
+  \]
+  Thus \(F_1\) and \(F_2\) are isogonal conjugates with respect to
+  \(\triangle ABC\) and, by the
+  \hyperref[ch4-ins:ellipse-isogonal]{Chapter~4 ellipse-isogonal
+  correspondence}, there is an ellipse with foci \(F_1,F_2\) tangent to
+  the three sidelines of \(\triangle ABC\).
+
+  It remains to identify the contact ratio on \(AB\). 
+  Let \(F_1'\) be the reflection of \(F_1\) across \(AB\).
+  Hence \(F_1',U,F_2\) are collinear.
+
+  In \(\triangle ABF_2\), the sine form of the cevian ratio gives
+  \[
+    \frac{AU}{UB}
+    =
+    \frac{AF_2\sin\angle AF_2U}
+         {BF_2\sin\angle UF_2B}
+    =
+    \frac{AF_2\sin\angle AF_2F_1'}
+         {BF_2\sin\angle F_1'F_2B}.
+  \]
+  Because \(F_1'\) is the reflection of \(F_1\) across \(AB\), and
+  \(F_1,F_2\) are isogonal conjugates, we have
+  \[
+    \angle F_2AF_1'=\angle BAC,\qquad
+    \angle F_2BF_1'=\angle ABC.
+  \]
+  Applying the sine rule in
+  \(\triangle AF_2F_1'\) and \(\triangle BF_2F_1'\), respectively,
+  \[
+    \sin\angle AF_2F_1'
+      =\frac{AF_1'\sin\angle F_2AF_1'}{F_1'F_2}
+      =\frac{AF_1\sin A}{F_1'F_2},
+  \]
+  \[
+    \sin\angle F_1'F_2B
+      =\frac{BF_1'\sin\angle F_2BF_1'}{F_1'F_2}
+      =\frac{BF_1\sin B}{F_1'F_2}.
+  \]
+  Therefore
+  \[
+    \frac{AU}{UB}
+    =
+    \frac{AF_1\cdot AF_2\sin A}{BF_1\cdot BF_2\sin B}
+    =
+    \frac{AF_1\cdot AF_2\cdot BC}{BF_1\cdot BF_2\cdot AC}
+    =
+    \frac{r/N}{s/N}
+    =\frac rs.
+  \]
+  The same argument cyclically gives
+  \(BV:VC=s:t\) and \(CW:WA=t:r\), as desired.
+\end{proof}
+
+\vfill
+
+
+\section{When (Not) to use Complex Numbers}
+
+Complex numbers are most effective when the geometry already singles out a
+circle or a line that we can use from the start.
+
+\begin{itemize}
+  \item It is a good choice if many named points lie on one circumcircle.
+  Then putting that circle on the unit circle makes conjugates easy to
+  handle through $\bar z = \tfrac1z$.
+  \item It is a good choice for perpendicularity, collinearity, feet,
+  midpoints, and Euler-line data; see
+  \Cref{ex:perpunit,lem:cfoot,lem:ceuler,ex:ninepoint}.
+  \item It is a good choice if the construction is built from chords of one
+  circle, so that the same line or foot computation repeats, as in
+  \Cref{ex:tstst2013}.
+\end{itemize}
+
+It is often not the best choice in the following situations.
+
+\begin{itemize}
+  \item If there is no natural circle or line that makes the conjugates
+  simpler, then the setup usually becomes longer than the geometry.
+  \item If the main symmetry is reflection across an arbitrary line, the
+  unit-circle setup may not be the cleanest first move. It can be better to
+  send that line to the real axis first, as in \Cref{ex:usamo2012p5}.
+  \item If the goal is a tangency statement, do not begin by forcing a
+  circle equation. In the Feuerbach tangency, it is better to rewrite the
+  claim as a distance identity between centers first.
+  \item If another method matches the structure more directly --- for
+  example symmetric, homothety, or inversion ideas --- then complex numbers
+  may hide the geometry instead of clarifying it.
+\end{itemize}
+
+\clearpage
+
+\section{複數的二次曲線與配極（平分法則）}
+
+One way to think about complex coordinates is that the two real degrees of
+freedom in Cartesian coordinates \(x,y\) are being replaced by
+\[
+  z = x+iy,\qquad \bar z = x-iy.
+\]
+Of course \(z\) and \(\bar z\) are not independent complex variables: they
+are tied together by conjugation. Still, this point of view is very useful
+for conics, because a real quadratic equation in \(x,y\) becomes a quadratic
+equation in \(z,\bar z\).
+
+\begin{definition*}[Coordinate Change]
+  Let
+  \[
+    X = \begin{pmatrix} x \\ y \\ 1 \end{pmatrix},
+    \qquad
+    Z = \begin{pmatrix} z \\ \bar z \\ 1 \end{pmatrix}.
+  \]
+  Then
+  \[
+    Z = QX,
+    \qquad
+    Q =
+    \begin{pmatrix}
+      1 & i & 0 \\
+      1 & -i & 0 \\
+      0 & 0 & 1
+    \end{pmatrix},
+  \]
+  and hence
+  \[
+    X = Q^{-1}Z,
+    \qquad
+    Q^{-1} =
+    \begin{pmatrix}
+      \frac12 & \frac12 & 0 \\
+      -\frac{i}{2} & \frac{i}{2} & 0 \\
+      0 & 0 & 1
+    \end{pmatrix}.
+  \]
+\end{definition*}
+
+So passing from \((x,y)\) to \((z,\bar z)\) is just a linear change of
+coordinates on the homogeneous vector. If a Cartesian conic is written as
+\[
+  X^TAX = 0
+\]
+for a symmetric real matrix \(A\), then after the substitution
+\(X=Q^{-1}Z\) it becomes
+\[
+  Z^TMZ = 0,
+  \qquad
+  M = Q^{-T}AQ^{-1}.
+\]
+Conversely, once a complex conic is written in matrix form \(Z^TMZ=0\), the
+corresponding Cartesian matrix is
+\[
+  A = Q^TMQ.
+\]
+
+\begin{definition*}[Complex Conic]
+  A real conic in complex coordinates can be written in the form
+  \[
+    vz^2 + uz\bar z + \bar v \bar z^2
+    + wz + \bar w \bar z + d = 0,
+  \]
+  where \(u,d\in\RR\) and \(v,w\in\CC\). Equivalently,
+  \[
+    Z^TMZ = 0
+  \]
+  with
+  \[
+    M =
+    \begin{pmatrix}
+      v & u/2 & w/2 \\
+      u/2 & \bar v & \bar w/2 \\
+      w/2 & \bar w/2 & d
+    \end{pmatrix}.
+  \]
+\end{definition*}
+
+The condition on the coefficients simply says that the equation is unchanged
+after taking complex conjugates. This is the complex analogue of a real
+quadratic equation
+\[
+  \alpha x^2+\beta xy+\gamma y^2+\delta x+\epsilon y+\eta=0.
+\]
+
+\begin{proposition*}[Conic Type Discriminant]
+  For a real conic
+  \[
+    \Gamma:\quad
+    vz^2 + uz\bar z + \bar v \bar z^2
+    + wz + \bar w \bar z + d = 0,
+  \]
+  define
+  \[
+    \Delta \coloneqq 4(4|v|^2-u^2).
+  \]
+  This is the usual Cartesian discriminant \(B^2-4AC\) of the quadratic
+  part.  Hence, for a nondegenerate real conic with real points,
+  \[
+    \Delta<0 \Longleftrightarrow \Gamma \text{ is an ellipse},
+  \]
+  \[
+    \Delta=0 \Longleftrightarrow \Gamma \text{ is a parabola},
+    \qquad
+    \Delta>0 \Longleftrightarrow \Gamma \text{ is a hyperbola}.
+  \]
+\end{proposition*}
+
+\begin{proof}
+  
+  The block multiplication is
+  \[
+    A=Q^TMQ
+    =
+    \begin{pmatrix}
+      Q_0^T & 0\\
+      0 & 1
+    \end{pmatrix}
+    \begin{pmatrix}
+      M_0 & \ell\\
+      \ell^T & d
+    \end{pmatrix}
+    \begin{pmatrix}
+      Q_0 & 0\\
+      0 & 1
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      Q_0^TM_0Q_0 & Q_0^T\ell\\
+      \ell^TQ_0 & d
+    \end{pmatrix}.
+  \]
+  Here
+  \[
+    M_0=
+    \begin{pmatrix}
+      v & u/2\\
+      u/2 & \bar v
+    \end{pmatrix},
+    \qquad
+    \ell=
+    \begin{pmatrix}
+      w/2\\
+      \bar w/2
+    \end{pmatrix},
+    \qquad
+    Q_0=
+    \begin{pmatrix}
+      1 & i\\
+      1 & -i
+    \end{pmatrix}.
+  \]
+  Thus, if \(A_{33}\) denotes the upper-left block of \(A\), then
+  \[
+    A_{33}=
+    \begin{pmatrix}
+      \mathcal A & \mathcal B/2\\
+      \mathcal B/2 & \mathcal C
+    \end{pmatrix},
+    \qquad
+    \Delta=\mathcal B^2-4\mathcal A\mathcal C
+    =-4\det A_{33}.
+  \]
+  In the present case,
+  \[
+    A_{33}=Q_0^TM_0Q_0
+    =
+    \begin{pmatrix}
+      u+v+\bar v & i(v-\bar v)\\
+      i(v-\bar v) & u-v-\bar v
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      u+2a & -2b\\
+      -2b & u-2a
+    \end{pmatrix}.
+  \]
+  Therefore
+  \[
+    \Delta
+    =-4\det A_{33}
+    =-4\bigl((u+2a)(u-2a)-4b^2\bigr)
+    =4(4(a^2+b^2)-u^2)
+    =4(4|v|^2-u^2).
+  \]
+\end{proof}
+
+\begin{proposition*}[Polar by the Halving Rule]
+  Let
+  \[
+    \Gamma:\quad
+    vz^2 + uz\bar z + \bar v \bar z^2
+    + wz + \bar w \bar z + d = 0
+  \]
+  be a complex conic, and let \(P\) have complex coordinate \(p\). The polar
+  of \(P\) with respect to \(\Gamma\) is the line
+  \[
+    vzp+\bar v\bar z\bar p
+    + \frac u2(z\bar p+\bar z p)
+    + \frac w2(z+p)
+    + \frac{\bar w}{2}(\bar z+\bar p)
+    + d = 0.
+  \]
+\end{proposition*}
+
+\begin{proof}
+  The polar of \(P\) is obtained from
+  \[
+    (z,\bar z,1)M(p,\bar p,1)^T=0,
+  \]
+  which is exactly the displayed equation.
+\end{proof}
+
+Equivalently, one may obtain the polar by the following ``halving'' rule:
+\[
+  z^2\mapsto zp,\qquad
+  \bar z^2\mapsto \bar z\bar p,\qquad
+  z\bar z\mapsto \frac12(z\bar p+\bar z p),
+\]
+\[
+  z\mapsto \frac12(z+p),\qquad
+  \bar z\mapsto \frac12(\bar z+\bar p),\qquad
+  1\mapsto 1.
+\]
+This is just the bilinear form hiding behind the quadratic equation. If
+\(P\) lies on \(\Gamma\), then this polar line is the tangent to \(\Gamma\)
+at \(P\).
+
+\begin{example*}[Unit Circle Check]
+  For the circle \(z\bar z=1\), the polar of \(P=p\) is
+  \[
+    z\bar p+\bar z p=2.
+  \]
+  If \(p\bar p=1\), this is the tangent at \(P\). Multiplying by \(p\), it
+  becomes
+  \[
+    z+p^2\bar z=2p,
+  \]
+  which is the familiar tangent-line formula for the unit circle.
+\end{example*}
+
+\clearpage
+
+\section{Practice Problems}
+
+\begin{problem}\label{prob:inscribed}
+  Give a proof of the inscribed angle theorem using complex numbers.
+  \textbf{Hints}: \HintRef{h6.4}~\HintRef{h6.4b}
+\end{problem}
+
+\vfill
+\begin{problem}[Complex Chord]\label{lem:cchord}
+  Show that a point $P$ lies on a chord $\overline{AB}$ of the unit circle if and
+  only if $p + ab\bar{p} = a+b$.
+  \textbf{Hint}: \HintRef{h6.5}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}\label{prob:orthocenters}
+  Let $ABCD$ be a cyclic quadrilateral.  Let $H_A,H_B,H_C,H_D$ denote
+  the orthocenters of $\triangle BCD$, $\triangle CDA$, $\triangle DAB$,
+  $\triangle ABC$, respectively.  Prove that $AH_A$, $BH_B$, $CH_C$,
+  $DH_D$ concur.
+  \textbf{Hint}: \HintRef{h6.6}
+\end{problem}
+
+\vfill
+\begin{problem}\label{prob:incircle-midpt}
+  Let $ABCD$ be a quadrilateral circumscribed around a circle with
+  center $I$.  Prove that $I$ lies on the line joining the midpoints
+  of $AC$ and $BD$.
+  \textbf{Hints}: \HintRef{h6.7}~\HintRef{h6.7b}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[小花]\label{prob:perfect}
+  平面六點$A,B,C,D,E,F$，或記$(AD)(BE)(CF)$，稱為完美六點組，如果
+  它們的複數座標$a,b,c,d,e,f$滿足
+  \[
+    \frac{a-b}{b-c}\cdot\frac{c-d}{d-e}\cdot\frac{e-f}{f-a} = -1.
+  \]
+  證明下列命題：
+  \begin{enumerate}[(a)]
+    \item 設完全四線形
+      \(Q=(\ell_1,\ell_2,\ell_3,\ell_4)\)，並令
+      \(A_{ij}:=\ell_i\cap\ell_j\) 為 \(Q\) 的頂點。則
+      \[
+        (A_{23}A_{14})(A_{31}A_{24})(A_{12}A_{34})
+      \]
+      是一個完美六點組。
+    \item 反演保完美六點組。也就是說，若
+      \((AD)(BE)(CF)\) 為完美六點組，則對於任意一點 \(O\)，
+      關於 \(O\) 點的反演 \(I\) 將六點分別映為
+      \[
+        A\mapsto A_I,\quad B\mapsto B_I,\quad C\mapsto C_I,\quad
+        D\mapsto D_I,\quad E\mapsto E_I,\quad F\mapsto F_I
+      \]
+      時，
+      \[
+        (A_ID_I)(B_IE_I)(C_IF_I)
+      \]
+      也是完美六點組。
+    \item 設 \(ABCD\) 為圓內接四邊形，\(O\) 是圓心，
+      \(P=AC\cap BD\)。則 \((AC)(BD)(OP)\) 是完美六點組。
+  \end{enumerate}
+\end{problem}
+
+
+
+\vfill
+\clearpage
+
+\begin{problem}[Chinese TST 2011]\label{prob:ctst2011}
+  Let $ABC$ be a triangle and $A',B',C'$ the points diametrically
+  opposite $A,B,C$ on $(ABC)$.  Let $P$ be inside $\triangle ABC$ and
+  $D,E,F$ the feet of the altitudes from $P$ onto $BC,CA,AB$.  Let
+  $X,Y,Z$ be the reflections of $A',B',C'$ over $D,E,F$.  Show that
+  $\triangle XYZ \sim \triangle ABC$.
+  \textbf{Hints}: \HintRef{h6.8}~\HintRef{h6.8b}
+\end{problem}
+
+\vfill
+\begin{problem}[Napoleon's Theorem]\label{prop:napoleon}
+  Let $ABC$ be a triangle.  Erect equilateral triangles on sides
+  $BC,CA,AB$ outside $\triangle ABC$ with centers $O_A,O_B,O_C$.
+  Then $\triangle O_AO_BO_C$ is equilateral and its center coincides
+  with the centroid of $\triangle ABC$.
+  \textbf{Hints}: \HintRef{h6.9}~\HintRef{h6.9b}~\HintRef{h6.9c}
+\end{problem}
+\begin{center}
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \coordinate (A) at ( 0.000000, 1.150000);
+  \coordinate (B) at (-1.100000, 0.000000);
+  \coordinate (C) at ( 1.100000, 0.000000);
+  \coordinate (TA) at ( 0.000000,-1.905256);
+  \coordinate (TB) at ( 1.545929, 1.527628);
+  \coordinate (TC) at (-1.545929, 1.527628);
+  \coordinate (OA) at ( 0.000000,-0.635085);
+  \coordinate (OB) at ( 0.881976, 0.892543);
+  \coordinate (OC) at (-0.881976, 0.892543);
+  \coordinate (G) at ( 0.000000, 0.383333);
+
+  \draw[line width=0.50pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.80pt] (OA) -- (OB) -- (OC) -- cycle;
+  \draw[dashed, line width=0.45pt] (B) -- (TA) -- (C);
+  \draw[dashed, line width=0.45pt] (C) -- (TB) -- (A);
+  \draw[dashed, line width=0.45pt] (A) -- (TC) -- (B);
+
+  \foreach \Pt in {A,B,C,OA,OB,OC,TA,TB,TC,G}
+    \filldraw (\Pt) circle (1.25pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (OA) {$O_A$};
+  \node[right] at ($(OB)+(0.03,0.02)$) {$O_B$};
+  \node[left] at ($(OC)+(-0.03,0.02)$) {$O_C$};
+\end{tikzpicture}
+\figcaption{Napoléon! Qui peut sauver la nation? Un seul nom, Napoléon.}
+\end{center}
+
+\vfill
+\clearpage
+
+\begin{problem}[USAMO 2015/2]\label{prob:usamo2015p2}
+  Quadrilateral $APBQ$ is inscribed in circle $\omega$ with
+  $\angle P = \angle Q = 90\dg$ and $AP = AQ < BP$.  Let $X$ be a
+  variable point on $PQ$.  Line $AX$ meets $\omega$ again at $S$.
+  Point $T$ on arc $AQB$ satisfies $XT \perp AX$.  Let $M$ be the
+  midpoint of $ST$.  As $X$ varies, show that $M$ moves along a
+  circle.
+  \textbf{Hints}: \HintRef{h6.10}~\HintRef{h6.10b}~\HintRef{h6.10c}~\HintRef{h6.10d}
+\end{problem}
+
+\vfill
+\begin{problem}[MOP 2006]\label{prob:mop2006a}
+  Point $H$ is the orthocenter of $\triangle ABC$.  Points $D,E,F$
+  lie on $(ABC)$ with $AD\parallel BE\parallel CF$.  Points $S,T,U$
+  are the reflections of $D,E,F$ across $BC,CA,AB$.  Prove that
+  $S,T,U,H$ are concyclic.
+  \textbf{Hints}: \HintRef{h6.11}~\HintRef{h6.11b}~\HintRef{h6.11c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[USA January TST for IMO 2014]\label{prob:tst2014}
+  Let $ABCD$ be a cyclic quadrilateral with midpoints $E,F,G,H$ of
+  $AB,BC,CD,DA$.  Let $W,X,Y,Z$ be the orthocenters of $\triangle AHE$,
+  $\triangle BEF$, $\triangle CFG$, $\triangle DGH$.  Prove that
+  $ABCD$ and $WXYZ$ have the same area.
+  \textbf{Hints}: \HintRef{h6.12}~\HintRef{h6.12b}~\HintRef{h6.12c}
+\end{problem}
+
+\vfill
+\begin{problem}[Online Math Open Fall 2013]\label{prob:omo2013}
+  Let $\triangle ABC$ have $AB=13$, $AC=25$, $\tan A = \tfrac34$.
+  Let $D,E$ be the reflections of $B,C$ across $AC,AB$.  Let $O$ be
+  the circumcenter and $P$ a point with $\triangle DPO \sim \triangle PEO$.
+  Let $X,Y$ be the midpoints of the major and minor arcs $BC$.  Find
+  $PX\cdot PY$.
+  \textbf{Hints}: \HintRef{h6.13}~\HintRef{h6.13b}~\HintRef{h6.13c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Tangent Addition]\label{prop:tanadd}
+  Consider angles $A,B,C\in(-90\dg,90\dg)$.  Let $x=\tan A$,
+  $y=\tan B$, $z=\tan C$.
+  \begin{enumerate}[(a)]
+    \item Prove that
+      \[
+        \tan(A+B+C) = \frac{(x+y+z)-xyz}{1-(xy+yz+zx)}
+      \]
+      when $xy+yz+zx\ne1$, and is undefined otherwise.
+    \item Generalize to $n$ angles.
+  \end{enumerate}
+  \textbf{Hints}: \HintRef{h6.14}~\HintRef{h6.14b}~\HintRef{h6.14c}~\HintRef{h6.14d}
+\end{problem}
+
+\vfill
+\begin{problem}[Schiffler Point]\label{prop:schiffler}
+  Let $\triangle ABC$ have incenter $I$.  Prove that the Euler lines
+  of $\triangle AIB$, $\triangle BIC$, $\triangle CIA$, and
+  $\triangle ABC$ are concurrent (the \emph{Schiffler point}).
+  \textbf{Hints}: \HintRef{h6.15}~\HintRef{h6.15b}~\HintRef{h6.15c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[IMO 2009/2]\label{prob:imo2009p2}
+  Let $ABC$ be a triangle with circumcenter $O$.  Points $P$ and $Q$
+  are interior to sides $CA$ and $AB$.  Let $K,L,M$ be the midpoints
+  of $BP$, $CQ$, $PQ$, and let $\ell$ be the circle
+  through $K,L,M$.  Suppose $PQ$ is tangent to $\ell$.  Prove $OP=OQ$.
+  \textbf{Hints}: \HintRef{h6.16}~\HintRef{h6.16b}~\HintRef{h6.16c}
+\end{problem}
+
+\vfill
+\begin{problem}[APMO 2010/4]\label{prob:apmo2010p4}
+  Let $\triangle ABC$ be acute with $AB > BC$ and $AC > BC$.  Let $O$
+  and $H$ be the circumcenter and orthocenter.  Suppose the circumcircle
+  of $\triangle AHC$ meets $AB$ at $M$ (other than $A$) and the
+  circumcircle of $\triangle AHB$ meets $AC$ at $N$ (other than $A$).
+  Prove that the circumcenter of $\triangle MNH$ lies on line $OH$.
+  \textbf{Hints}: \HintRef{h6.17}~\HintRef{h6.17b}~\HintRef{h6.17c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Shortlist 2006/G9]\label{prob:isl2006g9}
+  Points $A_1,B_1,C_1$ are on sides $BC,CA,AB$ of $\triangle ABC$.
+  The circumcircles of
+  $\triangle AB_1C_1$, $\triangle BC_1A_1$, and $\triangle CA_1B_1$
+  meet $(ABC)$ again at $A_2,B_2,C_2$.
+  Points $A_3,B_3,C_3$ are symmetric to $A_1,B_1,C_1$
+  over the midpoints of $BC,CA,AB$. Prove
+  $\triangle A_2B_2C_2 \sim \triangle A_3B_3C_3$.
+  \textbf{Hints}: \HintRef{h6.18}~\HintRef{h6.18b}~\HintRef{h6.18c}
+\end{problem}
+
+\vfill
+\begin{problem}[MOP 2006]\label{prob:mop2006b}
+  Let $ABCD$ be a cyclic quadrilateral with circumcenter $O$ and point
+  $P$. Let
+  
+  $O_1,O_2,O_3,O_4$ be the circumcenters of $\triangle PAB$,
+  $\triangle PBC$, $\triangle PCD$, and $\triangle PDA$.
+  Prove that the
+  midpoints of $O_1O_3$, $O_2O_4$, and $OP$ are
+  collinear.
+  \textbf{Hints}: \HintRef{h6.19}~\HintRef{h6.19b}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Shortlist 1998/G6]\label{prob:isl1998g6}
+  Let $ABCDEF$ be a convex hexagon with
+  $\angle B + \angle D + \angle F = 360\dg$ and
+  \[\dfrac{AB\cdot CD\cdot EF}{BC\cdot DE\cdot FA} = 1\].
+
+  Prove $\dfrac{BC\cdot AE\cdot FD}{CA\cdot EF\cdot DB} = 1$.
+  \textbf{Hints}: \HintRef{h6.20}~\HintRef{h6.20b}~\HintRef{h6.20c}~\HintRef{h6.20d}~\HintRef{h6.20e}
+\end{problem}
+
+\vfill
+\begin{problem}[ELMO Shortlist 2013]\label{prob:elmo2013}
+  Let $\triangle ABC$ be inscribed in circle $\omega$, and let the
+  medians from $B$ and $C$ meet $\omega$ at $D$ and $E$.  Let $O_1$ be
+  the center of the circle through $D$ tangent to $AC$ at $C$, and
+  $O_2$ the center of the circle through $E$ tangent to $AB$ at $B$.
+  Prove $O_1$, $O_2$, and the nine-point center of $\triangle ABC$ are
+  collinear.
+  \textbf{Hints}: \HintRef{h6.21}~\HintRef{h6.21b}~\HintRef{h6.21c}~\HintRef{h6.21d}
+\end{problem}
+
+\vfill
+
+\clearpage
+
+\begin{problem}[IMO 2026/2]\label{prob:imo2026p2}
+  Let $ABC$ be a triangle and let points $M$ and $N$ be the midpoints of
+  $AB$ and $AC$, respectively.  Let points $K$ and $L$ be chosen inside
+  triangles $BMC$ and $BNC$, respectively, such that $K$ lies strictly inside
+  triangle $LBA$, and $L$ lies strictly inside triangle $ACK$.  Suppose that
+  \[
+    \angle KBA=\angle ACL,\qquad
+    \angle LBK=\angle LNC,\qquad
+    \angle LCK=\angle BMK.
+  \]
+  Let $O$ be the circumcenter of triangle $AKL$.  Prove that $OM=ON$.
+  \textbf{Hints}: \HintRef{h6.22}~\HintRef{h6.22b}~\HintRef{h6.22c}~\HintRef{h6.22d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\newcommand{\PracticeHintKeyDisplay}[1]{%
+  \expandafter\PracticeHintKeyDisplayAux#1\relax
+}
+\def\PracticeHintKeyDisplayAux h#1.#2\relax{#1.#2}
+\newcommand{\KeyedPracticeHintEntry}[2]{%
+  \begingroup
+  \renewcommand{\thepracticehintctr}{\PracticeHintKeyDisplay{#1}}%
+  \practicehintentry{#1}{#2}%
+  \endgroup
+}
+
+\section*{Hints}
+
+{\small
+\KeyedPracticeHintEntry{h6.1}{The argument of $\dfrac{b-a}{y-x}$ gives the rotation.}
+\KeyedPracticeHintEntry{h6.2}{This is just column operations in the determinant.}
+\KeyedPracticeHintEntry{h6.3}{Determinant is a multilinear function of the columns, so...}
+\KeyedPracticeHintEntry{h6.4}{Suppose we wish to show $\angle BOC = 2\angle BAC$.  Put $A,B,C$
+on the unit circle.}
+\KeyedPracticeHintEntry{h6.4b}{Why does it suffice to prove that $\dfrac{c}{b}\cdot\dfrac{b-a}{c-a}$
+is real?}
+\KeyedPracticeHintEntry{h6.5}{Just expand $p - a$ and substitute $\bar{a} = 1/a$.}
+\KeyedPracticeHintEntry{h6.6}{Use the unit circle to get the orthocenter: $\tfrac12(a+b+c+d)$.}
+\KeyedPracticeHintEntry{h6.7}{Consider the four tangency points $W,X,Y,Z$ and solve in terms
+of them.}
+\KeyedPracticeHintEntry{h6.7b}{Use \Cref{lem:ctangent} and do some calculations.}
+\KeyedPracticeHintEntry{h6.8}{Compute all points directly using $(ABC)$ as the unit circle.}
+\KeyedPracticeHintEntry{h6.8b}{One should get $x = p + a + b + c - bcp$.}
+\KeyedPracticeHintEntry{h6.9}{Why might $\tfrac{1}{\sqrt{3}}(\cos30\dg + \sin30\dg)$ be useful?}
+\KeyedPracticeHintEntry{h6.9b}{$\dfrac{o_A - c}{b-c}$ equals a fixed complex constant.}
+\KeyedPracticeHintEntry{h6.9c}{The center of $O_AO_BO_C$ is $\dfrac{o_A+o_B+o_C}{3}$.}
+\KeyedPracticeHintEntry{h6.10}{First consider $X = P$ and $X = Q$; this gives four candidate
+pairs $(S,T)$.}
+\KeyedPracticeHintEntry{h6.10b}{Identify the center of the circle first.}
+\KeyedPracticeHintEntry{h6.10c}{The key observation is that the circle is the midpoint circle of $AO$.}
+\KeyedPracticeHintEntry{h6.10d}{Compute directly; use $A,S,T$ as free variables.}
+\KeyedPracticeHintEntry{h6.11}{Are there other reflections hidden in this problem?}
+\KeyedPracticeHintEntry{h6.11b}{Why does it suffice to consider the case $d=a$, $e=b$, $f=c$?}
+\KeyedPracticeHintEntry{h6.11c}{At this point $s = b+c-abc$ and so on.  Apply \Cref{thm:concyclic}.}
+\KeyedPracticeHintEntry{h6.12}{You can compute everything.}
+\KeyedPracticeHintEntry{h6.12b}{Use homothety.}
+\KeyedPracticeHintEntry{h6.12c}{If $H_A = a+b+d$ is the orthocenter of $\triangle ABD$, then $W$ is
+the midpoint of the segment from $H$ to $H_A$.}
+\KeyedPracticeHintEntry{h6.13}{Put $A,B,C$ on the unit circle and compute $D,E$ directly.}
+\KeyedPracticeHintEntry{h6.13b}{Note that $X$ and $Y$ are $\pm\!\sqrt{de}$; i.e.\ $x+y=0$ and
+$xy = -de$.}
+\KeyedPracticeHintEntry{h6.13c}{Compute $|p-x|\cdot|p-y|$ directly.  The answer is $BC^2$.}
+\KeyedPracticeHintEntry{h6.14}{How can we use the quantities $1+ri$?}
+\KeyedPracticeHintEntry{h6.14b}{What is the argument of $(1+xi)(1+yi)(1+zi)$?  Answer in two ways.}
+\KeyedPracticeHintEntry{h6.14c}{A complex number $1+i\tan\theta$ has argument $\theta$.}
+\KeyedPracticeHintEntry{h6.14d}{Consider $(1+x_1 i)(1+x_2 i)\cdots(1+x_n i)$ for the general version.}
+\KeyedPracticeHintEntry{h6.15}{What is the best way to characterize the Euler lines of the other
+triangles?}
+\KeyedPracticeHintEntry{h6.15b}{The Euler line of $\triangle AIB$ passes through the circumcenter
+and centroid of $\triangle AIB$.}
+\KeyedPracticeHintEntry{h6.15c}{Find the $\kappa\in\RR$ such that $\kappa(a+b+c)$ lies on the Euler
+line of $\triangle AIB$.}
+\KeyedPracticeHintEntry{h6.16}{Find some synthetic observations first.  Look for parallel lines.}
+\KeyedPracticeHintEntry{h6.16b}{This is equivalent to $p-q$ being purely imaginary times $|p-q|$\ldots}
+\KeyedPracticeHintEntry{h6.16c}{The condition is equivalent to the quadrilateral formed by
+$KL$, $PQ$, $AB$, $AC$ being cyclic.}
+\KeyedPracticeHintEntry{h6.17}{$M$ is the reflection of $B$ across line $CH$.}
+\KeyedPracticeHintEntry{h6.17b}{You can shift $M,N,H$ by $a+b+c$ before applying the circumcenter
+formula.}
+\KeyedPracticeHintEntry{h6.17c}{One should compute the circumcenter as
+$\tfrac{(a+b+c)(b+c-a)}{b+c}$.}
+\KeyedPracticeHintEntry{h6.18}{How can we compute $A_2$ nicely?}
+\KeyedPracticeHintEntry{h6.18b}{Use \Cref{lem:circleintersect} in order to compute
+the points $A_2$, etc.}
+\KeyedPracticeHintEntry{h6.18c}{One gets
+\[
+  a_2=\frac{bb_1-cc_1}{b+b_1-c-c_1},
+\]
+and then compute the determinant in \Cref{thm:csimilar}.}
+\KeyedPracticeHintEntry{h6.19}{You can get away with applying \Cref{lem:ccircum}
+because $a\bar a = 1$.}
+\KeyedPracticeHintEntry{h6.19b}{Show that
+\[
+  \frac{p-(o_1+o_3)}{p-(o_1+o_3)}
+\]
+is symmetric in $a,b,c,d$. It is easiest to evaluate the denominator first.}
+\KeyedPracticeHintEntry{h6.20}{Can you find a nice interpretation of the two given conditions?}
+\KeyedPracticeHintEntry{h6.20b}{Compute
+\[
+  \frac{b-a}{f-a}\cdot\frac{d-c}{b-c}\cdot\frac{f-e}{d-e}.
+\]}
+\KeyedPracticeHintEntry{h6.20c}{It should equal $1$.  Now show
+$(a-b)(c-e)(d-f)+(d-e)(f-b)(a-c) = 0$.}
+\KeyedPracticeHintEntry{h6.20d}{A clean way to do this is by computing
+\[
+  [(a-b)(c-d)(e-f)+(b-c)(d-e)(f-a)]
+\]
+minus
+\[
+  [(a-b)(c-e)(d-f)+(d-e)(f-b)(a-c)].
+\]}
+\KeyedPracticeHintEntry{h6.20e}{Equivalently, the original condition says
+\[
+  \begin{vmatrix}
+    ad & a+d & 1\\
+    be & b+e & 1\\
+    cf & c+f & 1
+  \end{vmatrix}=0,
+\]
+while the desired statement is
+\[
+  \begin{vmatrix}
+    be & b+e & 1\\
+    cf & c+f & 1\\
+    ad & a+d & 1
+  \end{vmatrix}=0.
+\]
+This also explains the symmetry: changing $(AD)$ to $(DA)$ leaves its row
+unchanged, and permuting the three pairs only permutes rows, so the determinant
+is changed at most by a sign.}
+\KeyedPracticeHintEntry{h6.21}{First compute $d$ and $e$ using \Cref{thm:cintersect}.  The
+hard part is computing $o_1$. You want a similar triangle.}
+\KeyedPracticeHintEntry{h6.21b}{Use $\triangle AOD \sim \triangle CO_1D$ to get
+\[
+  \frac{o_1-d}{c-d}=\frac{o-d}{a-d},
+\]
+and then compute $o_1$.}
+\KeyedPracticeHintEntry{h6.21c}{Add in the circumcenter $O$.}
+\KeyedPracticeHintEntry{h6.21d}{One should get
+\[
+  o_1=\frac{c(a+c-2b)}{c-b},
+  \qquad
+  o_2=\frac{b(a+b-2c)}{b-c}.
+\]
+Now what is $\frac12(o_1+o_2)$?}
+\KeyedPracticeHintEntry{h6.22}{Let $X=BK\cap AC$ and $Y=CL\cap AB$.  Translate the
+angle conditions into cyclic quadrilaterals; in particular, use
+$MYXN$, $XNLB$, and $YMKC$.}
+\KeyedPracticeHintEntry{h6.22b}{Let $XK$ and $XC$ meet $(YMKC)$ again at $K'$ and
+$C'$, respectively; define $L'$ and $B'$ analogously using $(XNLB)$.  Apply
+power of a point to show that $C'$ and $B'$ are the midpoints of $AX$ and $AY$.}
+\KeyedPracticeHintEntry{h6.22c}{Let $E$ and $F$ be the midpoints of $BY$ and $CX$.
+Use power of a point once more to prove that $A,K,L,E,F$ are concyclic.}
+\KeyedPracticeHintEntry{h6.22d}{Compare the powers of $M$ and $N$ with respect to
+$(AEF)$ using the midpoint relations.  Since $(AEF)=(AKL)$, the equality of
+these powers is exactly $OM^2=ON^2$.}
+}
+
+\newpage
+\section*{References}
+
+\begin{enumerate}
+\item Evan Chan, \textit{Euclidean Geometry in Mathematical Olympiads} (EGMO).
+\item 李雙言, \textit{Plane Geometry}, \url{https://lii4.github.io/Plane_Geometry.pdf}.
+\item {\SimplifiedChineseFont 赵勇, \textit{完美六边形研究综述}.}
+\end{enumerate}
+
+\end{document}

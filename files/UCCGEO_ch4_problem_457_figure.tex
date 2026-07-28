@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=1.00,font=\small]
+  \coordinate (A) at (6.000000,4.000000);
+  \coordinate (B) at (0.000000,0.000000);
+  \coordinate (C) at (8.000000,0.000000);
+  \coordinate (H) at (6.000000,0.000000);
+  \coordinate (K) at (6.400000,3.200000);
+  \coordinate (L) at (5.538462,3.692308);
+  \coordinate (Azero) at (6.000000,2.000000);
+  \coordinate (Bzero) at (3.200000,1.600000);
+  \coordinate (Czero) at (6.769231,1.846154);
+  \coordinate (D) at (5.369483,0.000000);
+  \coordinate (E) at (6.823597,2.352806);
+  \coordinate (F) at (4.467680,2.978453);
+  \coordinate (I) at (5.369483,1.625749);
+  \coordinate (O) at (4.000000,0.500000);
+  \coordinate (X) at (6.061298,2.194437);
+
+  \clip (-0.40,-0.40) rectangle (8.45,4.45);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[gray!70] (A) -- (H) (B) -- (K) (C) -- (L);
+
+  \draw (I) circle (1.625749);
+  \draw[blue!65!black] (Azero) -- (D) -- (X);
+  \draw[blue!65!black] (Bzero) -- (E);
+  \draw[blue!65!black] (Czero) -- (F);
+  \draw[red!70!black] ($(O)!-0.25!(I)$) -- ($(O)!1.55!(I)$);
+
+  \coordinate (Hc) at ($(H)!5pt!(C)$);
+  \coordinate (Ha) at ($(H)!5pt!(A)$);
+  \draw (Hc) -- ($(Hc)+(Ha)-(H)$) -- (Ha);
+
+  \coordinate (Kc) at ($(K)!5pt!(C)$);
+  \coordinate (Kb) at ($(K)!5pt!(B)$);
+  \draw (Kc) -- ($(Kc)+(Kb)-(K)$) -- (Kb);
+
+  \coordinate (La) at ($(L)!5pt!(A)$);
+  \coordinate (Lc) at ($(L)!5pt!(C)$);
+  \draw (La) -- ($(La)+(Lc)-(L)$) -- (Lc);
+
+  \foreach \P in {A,B,C,H,K,L,Azero,Bzero,Czero,D,E,F,I,O,X}
+    \node[dot,inner sep=0.6pt] at (\P) {};
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (H) {$H$};
+  \node[above right] at (K) {$K$};
+  \node[above left] at (L) {$L$};
+  \node[below ] at (Azero) {$A_0$};
+  \node[below] at (Bzero) {$B_0$};
+  \node[below] at (Czero) {$C_0$};
+  \node[below] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[above left] at (F) {$F$};
+  \node[below] at (I) {$I$};
+  \node[left] at (O) {$O$};
+  \node[above right] at (X) {$X$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Copy this file to config/ucc-user-config.tex.
+% Ask an AI assistant to fill it after checking the fonts on your machine.
+% Do not put API keys or private absolute paths in this file.
+
+% Examples:
+% \renewcommand{\UCCMainFont}{Quicksand}
+% \renewcommand{\UCCSansFont}{Comic Neue}
+% \renewcommand{\UCCCJKFontPath}{../template/fonts/}
+% \renewcommand{\UCCCJKFontFile}{NotoSansTC-Regular.ttf}
+% \renewcommand{\UCCSimplifiedChineseFontPath}{/System/Library/Fonts/Supplemental/}
+% \renewcommand{\UCCSimplifiedChineseFontFile}{Arial Unicode.ttf}

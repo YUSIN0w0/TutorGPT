@@ -1,0 +1,1513 @@
+% !TEX program = xelatex
+
+\documentclass[11pt]{scrartcl}
+
+\newcommand{\ChapterNumber}{5}
+\newcommand{\NoteHeaderLeft}{\footnotesize\textbf{Computational Geometry}}
+\newcommand{\NoteHeaderRight}{\href{https://www.youtube.com/watch?v=qPTd10946jo}
+{\footnotesize {Das war ein Befehl}} \includegraphics[height=0.4cm]{../figures/decorations/nazicat.png}}
+
+\usepackage{../template/ucc}
+
+\newcommand{\chfivewalk}[1]{%
+  \begin{walkthrough}
+    \begin{walk}
+#1
+    \end{walk}
+  \end{walkthrough}
+}
+
+\setlength{\NoteEpigraphWidth}{18ex}
+
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily Chapter 5\quad Simple \sout{Computational} Geometry}
+
+\epigraph{金牛座 \quad 又矮又胖
+}{\textit{星座運勢}}
+
+\bigskip
+
+This chapter lays the foundation for future chapters by presenting
+fundamental relations between the quantities of a triangle. We also
+introduce Cartesian coordinates and trigonometric computation. Most of
+these topics are standard high-school materials, so you are supposed to already be
+quite familiar with them.
+
+一些你該知道的高中直角座標內容不會在這裡提及，比如：垂心外心內心旁心公式、角平分線公式、
+中垂線公式、直線參數式、圓（錐曲線）參數式、
+（共點）直線系、（共軸）圓（錐曲線）系、參數式下的交比、
+圓（錐曲線）的極點極線（台灣高中只教極線並稱為平分法則，which is stupid）
+、點圓、阿波羅尼斯圓、過不在漸近線的一點，做圓（錐曲線）諸弦中點軌跡是另一圓（錐曲線）
+、圓錐曲線一組平行弦的中點共線（稱直徑）、
+拋物線與無窮遠線相切於第二焦點、雙曲線的漸近線是其上兩個無窮遠點的切線、
+圓錐曲線的中心是無窮遠線的極點、五點決定一個圓錐曲線、
+所有圓相交於兩個無窮虛遠點I,J、圓錐曲線的焦點是過I,J的切線的交點...
+
+% ══════════════════════════════════════════════════════════════════
+\section{Cartesian Coordinates}
+% ══════════════════════════════════════════════════════════════════
+
+Unfortunately, as Cartesian coordinates are well-known to most competitors,
+olympiads tend to avoid problems that can be easily solved by coordinates.
+We mention one or two tricks that are less frequently seen, in the
+hopes that they may be helpful in a solution using Cartesian coordinates.
+
+First is the so-called shoelace formula. It involves a determinant; if you
+are unfamiliar with determinants, you suck.
+
+\begin{theorem}[Shoelace Formula]\label{thm:shoelace}
+  Consider three points $A = (x_1, y_1)$, $B = (x_2, y_2)$, and
+  $C = (x_3, y_3)$. The signed area of triangle $ABC$ is given by the
+  determinant
+  \[
+    [ABC] = \tfrac12
+    \begin{vmatrix}
+      x_1 & y_1 & 1 \\
+      x_2 & y_2 & 1 \\
+      x_3 & y_3 & 1
+    \end{vmatrix}.
+  \]
+  In particular, three points are collinear if and only if the area of the
+  ``triangle'' they determine is zero.
+\end{theorem}
+
+In the shoelace formula, we have used the convention of signed areas.
+That means the area of a triangle $ABC$ is considered positive if $A$, $B$,
+$C$ appear in counterclockwise order, and negative otherwise.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,font=\small]
+  \coordinate (A) at (-0.10, 1.60);
+  \coordinate (B) at (-1.25, 1.08);
+  \coordinate (C) at ( 0.12,-0.05);
+  \coordinate (X) at ( 2.55, 1.54);
+  \coordinate (Y) at ( 3.82, 0.08);
+  \coordinate (Z) at ( 2.42, 0.38);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (X) -- (Y) -- (Z) -- cycle;
+
+  \foreach \Pt in {A,B,C,X,Y,Z}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above]      at (A) {$A$};
+  \node[left]       at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above]      at (X) {$X$};
+  \node[below right] at (Y) {$Y$};
+  \node[left]       at (Z) {$Z$};
+\end{tikzpicture}
+\figcaption{On the left, $ABC$ has positive signed area because its vertices are labelled counterclockwise. On the right, $XYZ$ has negative signed area since its vertices are labelled clockwise.}
+\end{center}
+
+The more
+well-known routine to establish collinearity is to
+verify that
+\[
+  \frac{y_2-y_1}{x_2-x_1} = \frac{y_3-y_1}{x_3-x_1},
+\]
+which unnecessarily loses symmetry.
+
+A second occasionally useful trick, which we state without proof:
+
+\begin{proposition}[Point-Line Distance Formula]\label{prop:ptline}
+  Let $\ell$ be the line determined by the equation $Ax + By + C = 0$.
+  The distance from a point $P = (x_1, y_1)$ to $\ell$ is
+  \[
+    \frac{|Ax_1 + By_1 + C|}{\sqrt{A^2 + B^2}}.
+  \]
+\end{proposition}
+
+This allows us to compute distances from points to lines without explicitly
+finding the coordinates of the perpendicular foot.
+
+In olympiad geometry, we are actually not able to use Cartesian
+coordinates directly very often. The method depends heavily on a preferred
+right angle or a rigid frame, and there is usually no natural symmetric
+way to place a general triangle on the plane. In many cases, if a problem
+can be solved by coordinates, then it can also be handled more elegantly
+by complex numbers or barycentric coordinates, which we will discuss in
+the next two chapters.
+
+On the other hand, when Cartesian coordinates really are the right tool,
+the signs are often quite obvious. For example:
+\begin{itemize}
+\item The problem features a prominent right angle which can be situated at
+the origin.
+\item The problem involves intersections or perpendiculars.
+\item After a suitable linear, affine, or homographic transformation, the
+problem becomes extremely ``rectangular'' or rigid, and Cartesian
+coordinates provide a clean way to finish.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Areas}
+% ══════════════════════════════════════════════════════════════════
+
+Let us now answer the question posed at the very beginning of this chapter.
+It turns out that one can link many important quantities of a triangle
+through its area.
+
+\begin{theorem}[Area Formulas]\label{thm:area}
+  The area of a triangle $ABC$ is equal to each of the following.
+  \begin{align*}
+    [ABC] &= \tfrac{1}{2}ab\sin C = \tfrac{1}{2}bc\sin A = \tfrac{1}{2}ca\sin B \\[3pt]
+          &= \frac12\sqrt{\lVert \overrightarrow{AB}\rVert^2\lVert \overrightarrow{AC}\rVert^2
+          - (\overrightarrow{AB}\cdot \overrightarrow{AC})^2} \\[3pt]
+          &= \frac{a^2\sin B\sin C}{2\sin A} \\[3pt]
+          &= \frac{abc}{4R} \\[3pt]
+          &= sr \\[3pt]
+          &= \sqrt{r r_a r_b r_c} \\[3pt]
+          &= \sqrt{s(s-a)(s-b)(s-c)}.
+  \end{align*}
+  Here $s = \tfrac{1}{2}(a+b+c)$ is the semiperimeter of the triangle, and
+  $R$ and $r$ are the circumradius and inradius of $ABC$, respectively,
+  while $r_a$, $r_b$, $r_c$ are the exradii opposite $A$, $B$, $C$.
+  The formula $\sqrt{s(s-a)(s-b)(s-c)}$ is often called \textbf{Heron's
+  formula}. It has the nice property that given $a$, $b$, $c$, one can
+  use it to extract $r$ and $R$.
+\end{theorem}
+
+\begin{proof}
+First, we establish the formula $[ABC] = \tfrac{1}{2}ab\sin C$ (the other
+formulas follow analogously). Seeing the sine, we decide to drop altitudes.
+Let $X$ be the foot of the altitude from $A$ onto $BC$ as in
+Figure~\ref{fig:area-alt}, so that $[ABC] = \tfrac{1}{2}AX\cdot BC
+= \tfrac{1}{2}a\cdot AX$. Now observe that $AX = AC\sin C = b\sin C$
+(regardless of whether $\angle C$ is acute) and hence we obtain
+$[ABC] = \tfrac{1}{2}ab\sin C$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,font=\small,every pic quotes/.append style={font=\scriptsize,inner sep=0.5pt}]
+  \coordinate (A) at (-0.75, 3.35);
+  \coordinate (B) at (-2.35, 0.00);
+  \coordinate (C) at ( 2.80, 0.00);
+  \coordinate (X) at (-0.75, 0.00);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (X);
+
+  \foreach \Pt in {A,B,C,X}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (X) {$X$};
+\end{tikzpicture}
+\figcaption{We obtain $[ABC] = \tfrac12 AX\cdot BC = \tfrac12 ab\sin C$. This is configuration independent.}\label{fig:area-alt}
+\end{center}
+
+The next two lines follow from applying the extended law of sines to
+eliminate $b$ or $\sin C$, respectively. Explicitly,
+\[
+  \tfrac{1}{2}ab\sin C
+  = \frac12\sqrt{a^2b^2\sin^2 C}
+  = \frac12\sqrt{a^2b^2(1-\cos^2 C)}
+  = \frac12\sqrt{a^2b^2-(ab\cos C)^2}
+\]
+and since
+\[
+  a = \lVert \overrightarrow{BC}\rVert,\qquad
+  b = \lVert \overrightarrow{CA}\rVert,\qquad
+  ab\cos C = \overrightarrow{CB}\cdot \overrightarrow{CA},
+\]
+we also obtain
+\[
+  [ABC]
+  = \frac12\sqrt{\lVert \overrightarrow{CB}\rVert^2\lVert \overrightarrow{CA}\rVert^2
+  - (\overrightarrow{CB}\cdot \overrightarrow{CA})^2}.
+\]
+Continuing,
+\[
+  \tfrac{1}{2}ab\sin C
+  = \tfrac{1}{2}a\cdot\frac{a\sin B}{\sin A}\cdot\sin C
+  = \frac{a^2\sin B\sin C}{2\sin A}
+\]
+and
+\[
+  \tfrac{1}{2}ab\sin C = \tfrac{1}{2}ab\cdot\frac{c}{2R} = \frac{abc}{4R}.
+\]
+The proof that $[ABC] = sr$ is a cute exercise, which we leave to the
+reader as \Cref{prob:sr}. By the same argument applied to the excircles,
+one also has
+\[
+  [ABC] = r_a(s-a) = r_b(s-b) = r_c(s-c).
+\]
+
+Now for the least obvious step, the proof of Heron's formula. We present a
+proof using the following trigonometric fact.
+\begin{quote}
+  If $x$, $y$, $z$ satisfy $x + y + z = 180^\circ$, then
+  $\tan x + \tan y + \tan z = \tan x\tan y\tan z$.
+\end{quote}
+Construct the
+contact triangle\footnote{Recall that the contact triangle of $ABC$ was
+defined as the triangle whose vertices are the contact points
+of the incircle with the sides of $ABC$.} $DEF$ of $ABC$, as in
+Figure~\ref{fig:heron}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,font=\small,every pic quotes/.append style={font=\scriptsize,inner sep=0.5pt}]
+  \coordinate (A) at ( 0.000, 3.200);
+  \coordinate (B) at (-2.000, 0.000);
+  \coordinate (C) at ( 2.300, 0.000);
+  \coordinate (I) at ( 0.066, 1.145);
+  \coordinate (D) at ( 0.066, 0.000);
+  \coordinate (E) at ( 0.996, 1.814);
+  \coordinate (F) at (-0.905, 1.752);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (I) circle (1.145);
+  \draw (A) -- (I);
+  \draw (I) -- (E);
+
+  \foreach \Pt in {A,B,C,D,E,F,I}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[left] at (F) {$F$};
+  \node[right=1pt] at (I) {$I$};
+
+  \node[left]  at (-1.16,2.40) {$s-a$};
+  \node[right] at ( 1.18,2.38) {$s-a$};
+  \node[left]  at (-1.85,1.00) {$s-b$};
+  \node[below] at (-0.82,-0.02) {$s-b$};
+  \node[right] at ( 1.92,0.90) {$s-c$};
+  \node[below] at ( 1.18,-0.02) {$s-c$};
+\end{tikzpicture}
+\figcaption{Using the contact triangle to obtain Heron's formula.}\label{fig:heron}
+\end{center}
+
+Applying \cref{ch2-lem:tangents-incircle} we may deduce
+\[
+  \tan\!\left(90^\circ - \tfrac{A}{2}\right) = \tan(\angle AIE)
+  = \frac{s-a}{r}.
+\]
+Similarly,
+\[
+  \tan\!\left(90^\circ - \tfrac{B}{2}\right) = \frac{s-b}{r}
+  \qquad\text{and}\qquad
+  \tan\!\left(90^\circ - \tfrac{C}{2}\right) = \frac{s-c}{r}.
+\]
+The aforementioned trigonometric identity applies (since
+$270^\circ - \tfrac{1}{2}(A+B+C) = 180^\circ$) and yields
+\[
+  \frac{s-a}{r}\cdot\frac{s-b}{r}\cdot\frac{s-c}{r}
+  = \frac{s-a}{r} + \frac{s-b}{r} + \frac{s-c}{r}
+  = \frac{3s-(a+b+c)}{r} = \frac{s}{r}.
+\]
+This gives $(sr)^2 = s(s-a)(s-b)(s-c)$ as desired.
+
+Finally,
+\[
+  r=\frac{[ABC]}s,\qquad
+  r_a=\frac{[ABC]}{s-a},\qquad
+  r_b=\frac{[ABC]}{s-b},\qquad
+  r_c=\frac{[ABC]}{s-c}.
+\]
+Hence
+\[
+  r r_a r_b r_c
+  = \frac{[ABC]^4}{s(s-a)(s-b)(s-c)}.
+\]
+By Heron's formula, the denominator equals \([ABC]^2\), so
+
+\[
+  [ABC] = \sqrt{r r_a r_b r_c},
+\]
+since all four radii are positive.
+\end{proof}
+
+\begin{example}\label{ex:13-14-15}
+  Find the circumradius and inradius of a triangle $ABC$ with side lengths
+  $AB = 13$, $BC = 14$, $CA = 15$.
+\end{example}
+
+\begin{soln}
+  First, we use Heron's formula to compute the area. Letting $a = 14$,
+  $b = 15$, $c = 13$, we have $s = \tfrac{1}{2}(a+b+c) = 21$ and Heron's
+  formula yields
+  \[
+    [ABC] = \sqrt{s(s-a)(s-b)(s-c)} = \sqrt{21\cdot7\cdot6\cdot8} = 84.
+  \]
+  Hence
+  \[
+    [ABC] = \frac{abc}{4R}
+    \implies R = \frac{abc}{4[ABC]}
+    = \frac{13\cdot14\cdot15}{4\cdot84} = \frac{65}{8}.
+  \]
+  Furthermore,
+  \[
+    r = \frac{[ABC]}{s} = \frac{84}{21} = 4.
+  \]
+  Of course, one would never see this type of computation on an olympiad,
+  but this is just to illustrate a point. When doing computation, it is
+  useful to be able to relate the quantities of a triangle to each other
+  quickly. Areas provide a means to do this.
+\end{soln}
+
+\medskip\noindent\textbf{Problems for this Section}
+
+\begin{problem}\label{prob:sr}
+  Show that $[ABC] = sr$.
+  \textbf{Hint}: \HintRef{h5.2}
+\end{problem}
+
+\begin{problem}\label{prob:alt}
+  In $\triangle ABC$ we have $AB = 13$, $BC = 14$, $CA = 15$.
+  Find the length of the altitude from $A$ onto $BC$.
+\end{problem}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Trigonometry}
+% ══════════════════════════════════════════════════════════════════
+
+We have already met the extended law of sines
+(\cref{ch3-thm:lawsines}), which states that
+\[
+  \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R.
+\]
+This is the first main trigonometric relation in a triangle. The second is
+the law of cosines, which we state below.
+
+\begin{theorem}[Law of Cosines]\label{thm:cos}
+  Given a triangle $ABC$, we have
+  \[
+    a^2 = b^2 + c^2 - 2bc\cos A.
+  \]
+  Equivalently,
+  \[
+    \cos A = \frac{b^2 + c^2 - a^2}{2bc}.
+  \]
+\end{theorem}
+
+The law of sines and the law of cosines are the two main workhorses of
+trigonometric geometry. As we will soon see, these two formulas together
+are often enough to break an entire problem open.
+
+The key idea is to think in terms of \alert{degrees of freedom}. In an
+olympiad geometry problem, there are usually some parameters that may be
+chosen freely, after which the rest of the diagram is determined up to
+translation and rotation. A triangle, for example, has three degrees of
+freedom: it may be specified by three sides, by two sides and the included
+angle, or by one side and two angles.
+
+This point of view explains why trigonometry is so useful. Once we
+identify the relevant \alert{degrees of freedom}, we introduce variables
+for them and then force all remaining lengths and angles to be expressed in
+those variables. That is exactly what the law of cosines and the law of
+sines let us do.
+
+The downside is that this process often produces ugly products and sums of
+trigonometric expressions. At that stage, trigonometric identities become
+indispensable. The reader is likely already familiar with formulas such as
+\[
+  1 = \sin^2\theta + \cos^2\theta,\quad
+  \sin(-\theta) = -\sin\theta,\quad
+  \cos(-\theta) = \cos\theta,
+\]
+\[ 
+  \sin(\pi - \theta) = \sin\theta, \quad
+  \cos(\pi - \theta) = -\cos\theta
+\]
+\[
+  \sin(\alpha+\beta) = \sin\alpha\cos\beta + \sin\beta\cos\alpha,\quad
+  \cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta.
+\]
+The trickier identities are the so-called sum-to-product and
+product-to-sum identities, which are indispensable for trigonometric
+calculation.
+
+\begin{proposition}[Sum-Product and Product-Sum Identities]\label{prop:prodsum}
+  For arbitrary $\alpha$ and $\beta$ we have
+  \begin{align*}
+    \sin\alpha + \sin\beta &= 2\sin\left(\frac{\alpha+\beta}{2}\right)\cos\left(\frac{\alpha-\beta}{2}\right), \\
+    \sin\alpha - \sin\beta &= 2\cos\left(\frac{\alpha+\beta}{2}\right)\sin\left(\frac{\alpha-\beta}{2}\right), \\
+    \cos\alpha + \cos\beta &= 2\cos\left(\frac{\alpha+\beta}{2}\right)\cos\left(\frac{\alpha-\beta}{2}\right), \\
+    \cos\alpha - \cos\beta &= -2\sin\left(\frac{\alpha+\beta}{2}\right)\sin\left(\frac{\alpha-\beta}{2}\right), \\
+    2\cos\alpha\cos\beta &= \cos(\alpha-\beta) + \cos(\alpha+\beta), \\
+    2\sin\alpha\sin\beta &= \cos(\alpha-\beta) - \cos(\alpha+\beta), \\
+    2\sin\alpha\cos\beta &= \sin(\alpha+\beta) + \sin(\alpha-\beta).
+  \end{align*}
+\end{proposition}
+
+It is not necessary to memorize these because they are easy to rederive.
+For the sum-to-product identities, just substitute
+\[
+  x=\frac{\alpha+\beta}{2},\qquad y=\frac{\alpha-\beta}{2}
+\]
+into the addition formulas for \(\sin(x\pm y)\) and \(\cos(x\pm y)\), then
+add or subtract the resulting equations. The product-to-sum identities come
+from adding or subtracting the expansions of \(\cos(\alpha-\beta)\),
+\(\cos(\alpha+\beta)\), \(\sin(\alpha+\beta)\), and \(\sin(\alpha-\beta)\).
+
+These identities let us repeatedly pass between unwieldy sums and cleaner
+products. An example is the proof of Ptolemy's theorem, which follows this
+section.
+
+\begin{example}\label{ex:orthocentric-circumradius}
+  Let $H$ be the orthocenter of $\triangle ABC$. Prove that
+  \[
+    R_{ABC} = R_{BHC} = R_{CHA} = R_{AHB},
+  \]
+  where \(R_{XYZ}\) denotes the circumradius of \(\triangle XYZ\).
+\end{example}
+
+\begin{soln}
+  Let \(R\) be the circumradius of \(\triangle ABC\). By the extended law of
+  sines,
+  \[
+    BC = 2R \sin \angle BAC.
+  \]
+  Now in \(\triangle BHC\), the side \(BC\) is opposite \(\angle BHC\), and
+  because \(BH \perp AC\) and \(CH \perp AB\), we have
+  \[
+    \angle BHC = 180^\circ - \angle BAC.
+  \]
+  Hence the circumradius of \(\triangle BHC\) is
+  \[
+    R_{BHC}
+    = \frac{BC}{2\sin \angle BHC}
+    = \frac{BC}{2\sin(180^\circ-\angle BAC)}
+    = \frac{BC}{2\sin \angle BAC}
+    = R.
+  \]
+  The same argument gives
+  \[
+    R_{CHA} = \frac{CA}{2\sin \angle CHA}
+    = \frac{CA}{2\sin \angle ABC}
+    = R
+  \]
+  and
+  \[
+    R_{AHB} = \frac{AB}{2\sin \angle AHB}
+    = \frac{AB}{2\sin \angle ACB}
+    = R.
+  \]
+  Therefore all four triangles have the same circumradius.
+\end{soln}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Ptolemy's Theorem}
+% ══════════════════════════════════════════════════════════════════
+
+When dealing with figures beyond triangles, such as cyclic quadrilaterals, 
+there are several ways to relate their side lengths. 
+One especially useful result for cyclic quadrilaterals is Ptolemy's theorem. 
+This theorem can be established using various methods, including trigonometry, 
+complex numbers, vectors, inversion, or the concept of cross ratios.
+
+\begin{theorem}[Ptolemy's Theorem]\label{thm:ptolemy}
+  Let $ABCD$ be a cyclic quadrilateral. Then
+  \[
+    AB\cdot CD + BC\cdot AD = AC\cdot BD.
+  \]
+\end{theorem}
+
+Before beginning our trigonometric attack, we should think about what to
+set as our variables. One might be tempted to set the lengths as variables,
+but this does little good. A second idea is to look at angles. Angles are
+nice because of the extended law of sines, which we can tie in to the
+circumradius. In fact, if we set $R = \tfrac12$ as the radius of $(ABCD)$, 
+then we immediately get
+\[
+  AB = \sin \angle AXB
+\]
+for any point $X$ on the circumcircle. So it makes sense to use angles as
+variables.
+
+These are important remarks in general. Whenever you begin a calculation
+you need to think about \alert{degrees of freedom}, and pick your variables to
+encompass all of them.
+
+\begin{proof}
+Let us denote $\alpha_1$, $\alpha_2$, $\alpha_3$, and $\alpha_4$ as the
+angles $\angle ADB$, $\angle BAC$, $\angle CBD$ and $\angle DCA$, and for
+convenience let us assume that the circumcircle of $ABCD$ has unit diameter.
+Then by the extended law of sines, we obtain
+\[
+  AB = \sin\alpha_1,\quad
+  BC = \sin\alpha_2,\quad
+  CD = \sin\alpha_3,\quad
+  DA = \sin\alpha_4.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88,font=\small,every pic quotes/.append style={font=\tiny,inner sep=0.2pt}]
+  \coordinate (O) at (0,0);
+  \coordinate (D) at ({2.32*cos(80)},{2.32*sin(80)});
+  \coordinate (A) at ({2.32*cos(150)},{2.32*sin(150)});
+  \coordinate (B) at ({2.32*cos(205)},{2.32*sin(205)});
+  \coordinate (C) at ({2.32*cos(334)},{2.32*sin(334)});
+
+  \draw (O) circle (2.32);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C);
+  \draw (B) -- (D);
+
+  \foreach \Pt in {A,B,C,D}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[left]  at (A) {$A$};
+  \node[left]  at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above right=1.5pt] at (D) {$D$};
+
+  \path
+    pic[draw=none, angle radius=4.5mm, angle eccentricity=1.07, "$\alpha_1$"] {angle = A--D--B}
+    pic[draw=none, angle radius=4.4mm, angle eccentricity=1.10, "$\alpha_2$"] {angle = B--A--C}
+    pic[draw=none, angle radius=4.4mm, angle eccentricity=1.07, "$\alpha_3$"] {angle = C--B--D}
+    pic[draw=none, angle radius=4.5mm, angle eccentricity=1.10, "$\alpha_4$"] {angle = D--C--A};
+\end{tikzpicture}
+\figcaption{A proof of Ptolemy's theorem.}\label{fig:ptolemy}
+\end{center}
+
+Furthermore,
+\[
+  AC = \sin\angle ABC = \sin(\alpha_3 + \alpha_4)
+\]
+and
+\[
+  BD = \sin\angle DAB = \sin(\alpha_2 + \alpha_3).
+\]
+Note that we could have just as easily chosen
+$BD = \sin\angle BCD = \sin(\alpha_1 + \alpha_4)$. The quantities are equal,
+so the choice is irrelevant.
+
+Now we just want to show that
+\[
+  \sin\alpha_1\sin\alpha_3 + \sin\alpha_2\sin\alpha_4
+  = \sin(\alpha_3+\alpha_4)\sin(\alpha_2+\alpha_3)
+\]
+for $\alpha_1 + \alpha_2 + \alpha_3 + \alpha_4 = 180^\circ$.
+
+All the geometry is gone, so we appeal to \cref{prop:prodsum}
+in order to deal with the products. We have that
+\begin{align*}
+  \sin\alpha_1\sin\alpha_3
+    &= \tfrac{1}{2}(\cos(\alpha_1-\alpha_3) - \cos(\alpha_1+\alpha_3)) \\
+  \sin\alpha_2\sin\alpha_4
+    &= \tfrac{1}{2}(\cos(\alpha_2-\alpha_4) - \cos(\alpha_2+\alpha_4)) \\
+  \sin(\alpha_2+\alpha_3)\sin(\alpha_3+\alpha_4)
+    &= \tfrac{1}{2}(\cos(\alpha_2-\alpha_4) - \cos(\alpha_2+2\alpha_3+\alpha_4)).
+\end{align*}
+We appear to be in pretty good shape here, because using our condition we
+find the cancellation
+\[
+  \cos(\alpha_1+\alpha_3) + \cos(\alpha_2+\alpha_4) = 0
+\]
+on the left-hand side. We use the sum condition again to clean up the weird
+$\alpha_2 + 2\alpha_3 + \alpha_4$; we have
+\[
+  \cos(\alpha_2+2\alpha_3+\alpha_4) = \cos(180^\circ - \alpha_1 + \alpha_3)
+  = -\cos(\alpha_1 - \alpha_3),
+\]
+and now everything is clear.
+\end{proof}
+
+It is important to notice the power of trigonometry here. Once all the
+geometry was gone, we knew we had something that had to be true; hence the
+problem reduced to making the expressions meet. Notice how the
+product-to-sum identities were used to deal with these resulting
+expressions.
+
+It is deeply reassuring to know with full confidence that eventually the
+trigonometry will work out. The only downside is that sometimes the
+computations are too unwieldy to do by hand.
+
+Actually, we can even refine Ptolemy's theorem as follows.
+
+\begin{theorem}[Strong Form of Ptolemy's Theorem]\label{thm:ptolemy-strong}
+  In a cyclic quadrilateral $ABCD$ with $AB = a$, $BC = b$, $CD = c$,
+  $DA = d$ we have
+  \[
+    AC^2 = \frac{(ac+bd)(ad+bc)}{ab+cd}
+    \qquad\text{and}\qquad
+    BD^2 = \frac{(ac+bd)(ab+cd)}{ad+bc}.
+  \]
+\end{theorem}
+
+It is not hard to see that Ptolemy's theorem follows immediately from
+\Cref{thm:ptolemy-strong}. There are at least two standard proofs.
+The first is to write
+\[
+  AC^2 = a^2 + b^2 - 2ab\cos\angle ABC = c^2 + d^2 - 2cd\cos\angle ADC
+\]
+and use $\angle ADC + \angle ABC = 180^\circ$. With enough calculation
+this gives the result.
+
+A second proof involves using the original Ptolemy's theorem on three cyclic
+quadrilaterals. We omit the details here.
+
+A consequence of Ptolemy's theorem is the so-called Stewart's theorem,
+which we now record.
+
+\begin{theorem}[Stewart's Theorem]\label{thm:stewart}
+  Let $ABC$ be a triangle, and let $D$ be a point on side $BC$. Then
+  \[
+    BC \cdot \left(AD^2 + BD \cdot DC\right)
+    = AB^2 \cdot DC + AC^2 \cdot BD.
+  \]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  BC = a,\qquad CA = b,\qquad AB = c,
+\]
+\[
+  DB = m,\qquad DC = n,\qquad AD = d.
+\]
+Let ray $AD$ meet $(ABC)$ again at $P$. By similar triangles we obtain
+\[
+  \frac{BP}{m} = \frac{b}{d}
+  \qquad\text{and}\qquad
+  \frac{CP}{n} = \frac{c}{d}.
+\]
+Furthermore, by power of a point we know that
+\[
+  DP = \frac{mn}{d}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ( 0.000, 2.900);
+  \coordinate (B) at (-2.280,-1.620);
+  \coordinate (C) at ( 2.280,-1.620);
+  \coordinate (D) at (-0.320,-1.620);
+  \coordinate (P) at (-0.392,-2.873);
+
+  \draw (O) circle (2.900);
+  \draw (A) -- (B);
+  \draw (A) -- (C);
+  \draw (B) -- (C);
+  \draw (A) -- (D);
+  \draw[densely dotted] (D) -- (P);
+  \draw[densely dotted] (B) -- (P) -- (C);
+
+  \foreach \Pt in {A,B,C,D,P}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[below] at (P) {$P$};
+
+  \node[below] at ($(B)!0.38!(D)$) {$m$};
+  \node[below] at ($(D)!0.56!(C)$) {$n$};
+  \node[right] at ($(A)!0.53!(D)$) {$d$};
+  \node[left] at ($(A)!0.50!(B)$) {$c$};
+  \node[right] at ($(A)!0.50!(C)$) {$b$};
+  \node[below] at ($(B)!0.50!(C)$) {$a$};
+\end{tikzpicture}
+\figcaption{Statement and proof of Stewart's theorem.}\label{fig:stewart}
+\end{center}
+
+Now apply Ptolemy's theorem to obtain
+\[
+  BC \cdot AP = AC \cdot BP + AB \cdot CP
+\]
+whence
+\[
+  a\!\left(d + \frac{mn}{d}\right)
+  = b\cdot\frac{bm}{d} + c\cdot\frac{cn}{d},
+\]
+which yields Stewart's theorem.
+
+Stewart's theorem can also be proved by using the law of cosines. One can
+check that
+\[
+  \frac{n^2+d^2-b^2}{2nd} = \cos\angle ADB = -\cos\angle ADC
+  = -\frac{m^2+d^2-c^2}{2md}
+\]
+and rearranging gives $m(n^2+d^2-b^2) + n(m^2+d^2-c^2) = 0$, or
+$a(mn+d^2) = b^2 m + c^2 n$.
+\end{proof}
+
+The whole argument can be reversed, so Stewart's theorem and Ptolemy's
+theorem are really equivalent. At bottom, they are two ways of packaging
+the same algebraic identity. The same phenomenon appears again in the next
+theorem: Simson's theorem can also be derived from Ptolemy, and conversely
+it can be turned back into Ptolemy. In this sense, these three theorems
+are all different shadows of the same underlying identity.
+
+\begin{theorem}[Simson's Theorem]\label{thm:simson-ptolemy}
+  Let $D$ be a point on the circumcircle $(ABC)$ of triangle $ABC$. Let
+  $X$, $Y$, $Z$ be the feet of the perpendiculars from $D$ to lines
+  $BC$, $CA$, $AB$, respectively. Then $X$, $Y$, $Z$ are collinear.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.45,font=\small]
+  \coordinate (O) at (0, -0.1678787879);
+  \coordinate (A) at (-0.6833333333,  1.9566666667);
+  \coordinate (B) at (-2.05, -1.05);
+  \coordinate (C) at ( 2.05, -1.05);
+  \coordinate (D) at ( 1.3739928106,  1.5907518127);
+  \coordinate (X) at ( 1.3739928106, -1.05);
+  \coordinate (Y) at ( 0.4297130392,  0.7323156569);
+  \coordinate (Z) at (-0.4688960961,  2.4284285885);
+
+  \draw[gray!70] (O) circle (2.2317342657);
+  \draw (B) -- (A) -- (C) -- cycle;
+  \draw[densely dotted] (D) -- (X);
+  \draw[densely dotted] (D) -- (Y);
+  \draw[densely dotted] (D) -- (Z);
+  \draw[color=blue] (Z) -- (X);
+
+  \foreach \Pt in {A,B,C,D,X,Y,Z}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[left=2pt] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[below right] at (X) {$X$};
+  \node[right=2pt] at (Y) {$Y$};
+  \node[right=2pt] at (Z) {$Z$};
+\end{tikzpicture}
+\figcaption{Simson's theorem in the notation of \Cref{thm:simson-ptolemy}.}
+\end{center}
+
+\begin{proof}
+Consider the three right cyclic quadrilaterals
+\[
+  C,D,X,Y;\qquad A,D,Y,Z;\qquad B,D,Z,X.
+\]
+Applying Ptolemy's theorem to each of them gives
+\begin{align*}
+  CD \cdot XY &= -CX \cdot DY + CY \cdot DX, \\
+  AD \cdot YZ &= AY \cdot DZ + AZ \cdot DY, \\
+  BD \cdot XZ &= BZ \cdot DX + BX \cdot DZ.
+\end{align*}
+Now use the right triangles determined by the perpendicular feet. Since
+\[
+  CX = CD \cos \angle DCB,\qquad DX = CD \sin \angle DCB,
+\]
+and
+\[
+  CY = CD \cos \angle DCA,\qquad DY = CD \sin \angle DCA,
+\]
+the first equality becomes
+\begin{align*}
+  CD \cdot XY
+   &= CD^2\bigl(-\cos \angle DCB \sin \angle DCA
+      + \cos \angle DCA \sin \angle DCB\bigr) \\
+   &= CD^2 \sin(-\angle DCA + \angle DCB)
+    = CD^2 \sin C.
+\end{align*}
+Hence
+\[
+  XY = CD \sin C.
+\]
+By the same argument,
+\[
+  YZ = AD \sin A,\qquad XZ = BD \sin B.
+\]
+Since \(D\) lies on \((ABC)\), Ptolemy's theorem on cyclic quadrilateral
+\(ABCD\) gives
+\[
+  AB \cdot CD + BC \cdot AD = AC \cdot BD.
+\]
+Using
+\[
+  AB = 2R \sin C,\qquad BC = 2R \sin A,\qquad AC = 2R \sin B,
+\]
+we obtain
+\[
+  CD \sin C + AD \sin A = BD \sin B.
+\]
+That is,
+\[
+  XY + YZ = XZ.
+\]
+Therefore \(X\), \(Y\), \(Z\) are collinear.
+
+Notice that this whole chain of implications can be reversed. If the feet
+\(X,Y,Z\) are collinear, then \(XY+YZ=XZ\), hence
+\[
+  CD \sin C + AD \sin A = BD \sin B,
+\]
+which is equivalent to
+\[
+  AB \cdot CD + BC \cdot AD = AC \cdot BD.
+\]
+Thus \(A,B,C,D\) satisfy Ptolemy's equality, so \(D\) lies on
+\((ABC)\). This shows that Simson's theorem is equivalent to Ptolemy's
+theorem, and hence also to Stewart's theorem.
+
+Moreover, if \(D\) is arbitrary, then the same formulas
+\[
+  XY = CD \sin C,\qquad YZ = AD \sin A,\qquad XZ = BD \sin B
+\]
+still hold, and the triangle inequality \(XY+YZ \ge XZ\) yields
+\[
+  AB \cdot CD + BC \cdot AD \ge AC \cdot BD.
+\]
+So the inequality form of Ptolemy follows as well, with equality exactly
+when \(D \in (ABC)\).
+\end{proof}
+
+\medskip\noindent\textbf{Problem for this Section}
+
+\begin{problem}\label{prob:strong-ptolemy}
+  Complete the synthetic proof above of \cref{thm:ptolemy-strong},
+  the stronger version of Ptolemy's theorem.
+  \textbf{Hint}: \HintRef{h5.3}
+\end{problem}
+
+\begin{problem}\label{prob:directed-ptolemy-stewart}
+  In the statements of Ptolemy's theorem and Stewart's theorem, we have so
+  far fixed an order on the points and used ordinary lengths. Suppose now
+  that we no longer insist on a particular ordering of \(A,B,C,D\), and we
+  instead work with directed segments on a line. How should Ptolemy's
+  theorem, Stewart's theorem, and Simson's theorem be rewritten in this
+  language? Show that in this form they become three faces of the same
+  underlying identity.
+\end{problem}
+
+\begin{problem}\label{prob:stewart-converse-false}
+  Prove that the converse of \cref{thm:stewart} is false: namely, there
+  exist points \(B,C,D\) not lying in that order on a line segment \(BC\)
+  for which the Stewart identity still holds.
+\end{problem}
+
+\begin{problem}\label{prob:directed-stewart-converse}
+  Now work with directed segments\footnote{For convenience, it is helpful
+  to reserve \(\ol{AD}\) for an ordinary segment length, while
+  \(\overrightarrow{BD}\) denotes a directed segment. Thus
+  \(\overrightarrow{BD} + \overrightarrow{DC}
+  = \overrightarrow{BC}\).}. Show
+  that the converse of Stewart's theorem becomes true in this setting:
+  if the directed-segment version of Stewart's identity holds, then \(D\)
+  lies on line \(BC\).
+\end{problem}
+\vfill
+\begin{center}
+  \includegraphics[width=0.55\textwidth]{../figures/decorations/友情終結者2.jpg}
+\figcaption{邪惡的偉大發明：友情終結者2.0}
+\end{center}
+\clearpage
+\section{Example Problems}
+
+\begin{example}[Harvard-MIT Math Tournament 2014]\label{ex:hmmt2014}
+  Let $ABC$ be an acute triangle with circumcenter $O$ such that $AB=4$,
+  $AC=5$, $BC=6$.  Let $D$ be the foot of the altitude from $A$ to $BC$
+  and $E$ be the intersection of lines $AO$ and $BC$.  Suppose that $X$ is
+  on $BC$ between $D$ and $E$ such that there is a point $Y$ on $AD$
+  satisfying $XY \parallel AO$ and $YO \perp AX$.  Determine the length
+  of $BX$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92,font=\small]
+  \coordinate (A) at ( 0.000, 4.800);
+  \coordinate (B) at (-2.200, 0.000);
+  \coordinate (C) at ( 3.800, 0.000);
+  \coordinate (D) at ( 0.000, 0.000);
+  \coordinate (O) at ( 0.800, 1.529);
+  \coordinate (E) at ( 1.174, 0.000);
+  \coordinate (X) at ( 0.359, 0.000);
+  \coordinate (Y) at ( 0.000, 1.469);
+
+  \draw (O) circle (3.367);
+  \draw (A) -- (B);
+  \draw (A) -- (C);
+  \draw (A) -- (D);
+  \draw (A) -- (X);
+  \draw (A) -- (E);
+  \draw (X) -- (Y);
+  \draw (Y) -- (O);
+  \draw (B) -- (C);
+
+  \foreach \Pt in {A,B,C,D,E,X,Y,O}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below left] at (D) {$D$};
+  \node[below=1pt] at (X) {$X$};
+  \node[below] at (E) {$E$};
+  \node[left] at (Y) {$Y$};
+  \node[right] at (O) {$O$};
+\end{tikzpicture}
+\figcaption{Tossing on the coordinate plane with origin $D$.}
+\end{center}
+
+\chfivewalk{
+\ii Before computing, it is worth noticing what the synthetic solution is
+actually trying to prove. Let ray \(AX\) meet \((ABC)\) again at \(P\).
+First show that the tangent to the circumcircle at \(A\) is concurrent
+with lines \(OY\) and \(BC\). Then show that the tangent at \(P\) passes
+through the same point. This forces \(AX\) to be a symmedian, so
+\[
+  \frac{BX}{CX}=\frac{AB^2}{AC^2}.
+\]
+
+
+\ii For the computational route, the real question is where to put the
+coordinate system. The problem gives us a right angle at \(D\), a point
+\(E\) defined using the circumcenter, and a parallel/perpendicular pair
+involving \(X\) and \(Y\). That already suggests coordinates.
+
+\ii Place the origin at \(D\). Then the points \(A,B,C, O\) are easily to be
+ determined via area, and the condition \(XY \parallel AO\) is encoded cleanly.
+}
+
+\begin{soln}
+With $s = \tfrac{4+5+6}{2} = \tfrac{15}{2}$, Heron's formula gives
+$[ABC] = \frac{15\sqrt{7}}{4}$, so $AD = \frac{5\sqrt{7}}{4}$.
+From $BD^2 = AB^2 - AD^2 = \tfrac{81}{16}$ we get $BD = \tfrac{9}{4}$ and
+$CD = \tfrac{15}{4}$.  Scale all coordinates by~$4$:
+\[
+  D=(0,0),\quad B=(-9,0),\quad C=(15,0),\quad A=(0,\,5\sqrt{7}).
+\]
+The circumradius is $R = \frac{abc}{4[ABC]} = \frac{8}{\sqrt{7}}$, so
+$R_{\mathrm{sc}} = \frac{32}{\sqrt{7}}$ in scaled coordinates.  Since $O$
+lies on the perpendicular bisector of $BC$, its $x$-coordinate is~$3$.
+From $OB^2 = R_{\mathrm{sc}}^2$ we get $O_y = \frac{4\sqrt{7}}{7}$, so
+$O = \bigl(3,\,\frac{4\sqrt{7}}{7}\bigr)$.
+
+The slope of $AO$ is
+$\frac{5\sqrt{7}-\frac{4\sqrt{7}}{7}}{0-3} = -\frac{31\sqrt{7}}{21}$,
+so $E = \bigl(\frac{105}{31},\,0\bigr)$.
+
+Since $XY \parallel AE$ with $X$ on $BC$ and $Y$ on $AD$, write
+$X = \bigl(\frac{105r}{31},\,0\bigr)$ and $Y = (0,\,5\sqrt{7}\,r)$ for
+some ratio $r$.  The condition $AX \perp YO$ gives
+\[
+  -1
+  = \frac{0-5\sqrt{7}}{\,\frac{105r}{31}\,}
+  \cdot\frac{\frac{4\sqrt{7}}{7}-5\sqrt{7}\,r}{3}
+  = \frac{-31(4-35r)}{63r}.
+\]
+Solving: $r = \frac{31}{287}$, so $X = \bigl(\frac{15}{41},\,0\bigr)$, and
+\[
+  BX = \tfrac{1}{4}\!\left(\tfrac{15}{41}+9\right) = \boxed{\dfrac{96}{41}}.
+\]
+\end{soln}
+
+\begin{example}[IMO 2009/4]\label{ex:imo2009p4}
+  Let $ABC$ be a triangle with $AB = AC$.  The angle bisectors of
+  $\angle CAB$ and $\angle ABC$ meet sides $BC$ and $CA$ at $D$ and $E$,
+  respectively.  Let $K$ be the incenter of $\triangle ADC$.  Suppose
+  $\angle BEK = 45\dg$.  Find all possible values of $\angle CAB$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78,font=\small]
+  \coordinate (A) at ( 0.000, 6.500);
+  \coordinate (B) at (-3.000, 0.000);
+  \coordinate (C) at ( 3.000, 0.000);
+  \coordinate (D) at ( 0.000, 0.000);
+  \coordinate (E) at ( 1.632, 2.964);
+  \coordinate (K) at ( 1.171, 1.171);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (D);
+  \draw (B) -- (E);
+  \draw (K) circle (1.171);
+  \draw (E) -- (K);
+  \draw (D) -- (K);
+  \pic[draw,angle radius=10pt,angle eccentricity=1.12] {angle = B--E--K};
+
+  \foreach \Pt in {A,B,C,D,E,K}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above right=1pt] at (E) {$E$};
+  \node[right] at (K) {$K$};
+\end{tikzpicture}
+\figcaption{\Cref{ex:imo2009p4}.}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=1.08,font=\small]
+  \coordinate (A) at ( 0.000, 6.500);
+  \coordinate (D) at ( 0.000, 0.000);
+  \coordinate (C) at ( 3.000, 0.000);
+  \coordinate (E) at ( 1.632, 2.964);
+  \coordinate (I) at ( 0.000, 1.919);
+  \coordinate (K) at ( 1.171, 1.171);
+
+  \draw (A) -- (D) -- (C) -- cycle;
+  \draw (I) -- (E);
+  \draw (I) -- (K) -- (C);
+  \draw (D) -- (K);
+  \draw (K) -- (E);
+
+  \draw ($(I)+(33:12pt)$) arc[start angle=33,end angle=90,radius=12pt];
+  \draw ($(I)+(-33:12pt)$) arc[start angle=-33,end angle=-90,radius=12pt];
+
+  \foreach \Pt in {A,D,C,E,I,K}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[below] at (D) {$D$};
+  \node[right] at (C) {$C$};
+  \node[right] at (E) {$E$};
+  \node[left] at (I) {$I$};
+  \node[below] at (K) {$K$};
+
+  \node at (0.290, 5.181) {$2x$};
+  \node at (1.310, 2.518) {$45^\circ$};
+  \node at (1.693, 2.287) {$3x$};
+  \node[rotate=-49] at (2.4, 0.75) {$45^\circ-x$};
+  \node[rotate=-16] at (2.0, 0.27) {$45^\circ-x$};
+\end{tikzpicture}
+\figcaption{Setup for a trigonometric computation.}
+\end{center}
+
+\chfivewalk{
+\ii This problem is asking to be computed. Once we scale away the size, the
+whole diagram is controlled by one angle, and then the condition
+\(\angle BEK = 45\dg\) pins that angle down. So up to scaling, this
+problem has zero \alert{degrees of freedom}.
+
+\ii So the first move is to label every angle we can. Set
+\(\angle DAC = 2x\). Then
+\[
+  \angle ACI = \angle ICD = 45\dg - x.
+\]
+Let \(I\) denote the incenter. From there one gets
+\(\angle AIE = \angle DIC = x+45\dg\), and a bit more angle chasing gives
+\(\angle KEC = 3x\).
+
+\ii At this point the geometry has been compressed into one variable, so we
+just need one equation. The cleanest choice is the ratio
+\(\frac{IK}{KC}\): one expression comes from triangle \(IDC\) via the angle
+bisector theorem, and another comes from triangle \(IEC\). Equating them
+gives a trigonometric equation in \(x\).
+}
+
+\begin{soln}
+Let $I$ be the incenter of $\triangle ABC$ and set $\angle DAC = 2x$,
+so $0\dg < x < 45\dg$.  Since the triangle is isosceles,
+$\angle ABC = \angle ACB = 90\dg - 2x$.  Angle chasing yields
+\[
+  \angle KIE = 90\dg-2x,\quad \angle ECI = 45\dg-x,\quad
+  \angle IEK = 45\dg,\quad \angle KEC = 3x.
+\]
+Note that $K$ lies on segment $CI$ (both $K$ and $I$ lie on the angle
+bisector of $\angle ACD$ from $C$).  Applying the law of sines in
+triangles $IEK$ and $KEC$:
+\[
+  \frac{IK}{KC}
+  = \frac{\sin 45\dg \cdot \sin(45\dg-x)}{\sin(3x)\cdot\sin(90\dg-2x)}.
+\]
+The angle bisector theorem on $\triangle IDC$ (with $K$ on $CI$) gives
+\[
+  \frac{IK}{KC} = \frac{\sin(45\dg-x)}{\sin(45\dg+x)}.
+\]
+Equating and cancelling $\sin(45\dg-x)\neq 0$:
+\[
+  \sin 45\dg\cdot\sin(45\dg+x) = \sin 3x\cdot\sin(90\dg-2x).
+\]
+Applying the product-to-sum identity to both sides:
+\[
+  \cos x - \cos(90\dg+x) = \cos(5x-90\dg) - \cos(90\dg+x),
+\]
+so $\cos x = \cos(5x-90\dg)$, or equivalently
+\[
+  0 = \cos x - \cos(5x-90\dg) = 2\sin(3x-45\dg)\sin(2x-45\dg).
+\]
+For $0\dg < x < 45\dg$: $\sin(3x-45\dg)=0\Rightarrow x=15\dg$, and
+$\sin(2x-45\dg)=0\Rightarrow x=22.5\dg$.  Since $\angle CAB = 4x$:
+\[
+  \angle CAB \in \{60\dg,\; 90\dg\}.
+\]
+Conversely, direct substitution shows that both $\angle CAB = 60\dg$ and
+$\angle CAB = 90\dg$ indeed satisfy the original condition.
+\end{soln}
+
+\begin{example}[CGMO 2004/6]\label{ex:cgmo2004p6}
+  Let $ABC$ be an acute triangle with circumcenter $O$.  Line $AO$
+  intersects $BC$ at $D$.  Points $E$ and $F$ are on $AB$ and $AC$
+  respectively such that $A$, $E$, $D$, $F$ are concyclic.  Prove that
+  the length of the projection of $EF$ onto side $BC$ does not depend
+  on the positions of $E$ and $F$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82,font=\small]
+  \coordinate (A) at ( 0.000, 4.800);
+  \coordinate (B) at (-3.800, 0.000);
+  \coordinate (C) at ( 4.200, 0.000);
+  \coordinate (O) at ( 0.200, 0.738);
+  \coordinate (D) at ( 0.200, 0.000);
+  \coordinate (E) at (-1.596, 2.784);
+  \coordinate (F) at ( 3.141, 1.211);
+  \coordinate (X) at (-1.596, 0.000);
+  \coordinate (Y) at ( 3.141, 0.000);
+  \coordinate (Q) at ( 0.917, 2.434);
+
+  \draw (A) -- (B);
+  \draw (A) -- (C);
+  \draw (B) -- (C);
+  \draw (A) -- (D);
+  \draw (E) -- (F);
+  \draw[densely dotted] (E) -- (X);
+  \draw[densely dotted] (F) -- (Y);
+  \draw (Q) circle (2.538);
+
+  \foreach \Pt in {A,B,C,D,E,F,X,Y,O}
+    \node[dot,inner sep=1.15pt] at (\Pt) {};
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[left] at (E) {$E$};
+  \node[right] at (F) {$F$};
+  \node[below] at (X) {$X$};
+  \node[below] at (Y) {$Y$};
+  \node[right] at (O) {$O$};
+\end{tikzpicture}
+\figcaption{Show that $XY$ depends only on $\triangle ABC$.}
+\end{center}
+
+\chfivewalk{
+\ii Let \(X\) and \(Y\) be the projections of \(E\) and \(F\) onto \(BC\),
+respectively.
+
+\ii This is another problem where computation makes sense because the
+diagram has only one \alert{degree of freedom}. So the job is to encode
+that freedom cleanly and rewrite everything in ordinary triangle language.
+
+\ii Since the quantity we want is \(XY\), the natural place to start is
+\[
+  XY = BC - (BX + CY).
+\]
+The point is that \(BX\) and \(CY\) are just legs of right triangles, so
+we can immediately write
+\[
+  BX = BE \cos B
+  \qquad\text{and}\qquad
+  CY = CF \cos C.
+\]
+
+\ii So the trigonometric factors are harmless, and the real issue is to
+understand \(BE\) and \(CF\). Power of a point then suggests the correct
+parameterization: if \(T\) is the second intersection of \((AEFD)\) with
+\(BC\), set \(u = BT\) and \(v = CT\), so \(u+v = a\). These variables
+encode the one free choice in the diagram, and then we can check whether
+\(BX+CY\) actually depends on them.
+}
+
+\begin{soln}
+Since $AO$ makes angle $\angle BAO = 90\dg - C$ with $AB$, the law of
+sines in $\triangle ABD$ and $\triangle ACD$ gives
+\[
+  \frac{BD}{CD} = \frac{c\cos C}{b\cos B}.
+\]
+Let $T$ be the second intersection of circle $AEDF$ with $BC$, and set
+$u = BT$, $v = CT$, so $u+v=a$.  Power of a point gives $BE\cdot BA =
+BT\cdot BD$, hence $BE = \frac{u\cdot BD}{c}$; similarly $CF = \frac{v\cdot CD}{b}$.
+Thus
+\[
+  BX + CY
+  = BE\cos B + CF\cos C
+  = \frac{BD\cos B}{c}\,u + \frac{CD\cos C}{b}\,v
+  = \cos B\cos C\left(\frac{BD}{c\cos C}\,u + \frac{CD}{b\cos B}\,v\right).
+\]
+From $BD/CD = c\cos C/(b\cos B)$, the two coefficients are equal; call
+their common value $\kappa$.  Then $BX + CY = \kappa\cos B\cos C(u+v) =
+\kappa a\cos B\cos C$, which is independent of $u$ and $v$.
+\end{soln}
+
+\clearpage
+\section{Practice Problems}
+\vspace{0pt}
+\begin{problem}[Newton--Gauss Line]\label{prob:newton-line}
+  Let \((AC)(BD)(EF)\) be a complete quadrilateral, where each pair in
+  parentheses denotes a pair of opposite vertices.  Prove that the midpoints
+  of \(AC\), \(BD\), and \(EF\) are collinear.  This line is called the
+  Newton--Gauss line of the complete quadrilateral.
+  \textbf{Hints}: \HintRef{h5.1}~\HintRef{h5.1b}~\HintRef{h5.1c}~\HintRef{h5.1d}
+\end{problem}
+\vfill
+\clearpage
+\begin{center}
+\begin{tikzpicture}[scale=0.92,font=\small]
+  \coordinate (A1) at ( 1.35, 2.25);
+  \coordinate (A2) at ( 2.05, 1.25);
+  \coordinate (A3) at ( 1.10, 0.52);
+  \coordinate (A4) at ( 0.10, 1.05);
+  \coordinate (A5) at ( 0.55, 2.05);
+  \coordinate (X1) at (-0.793,-0.935);
+  \coordinate (X2) at (-1.038, 1.653);
+  \coordinate (X3) at ( 0.918, 2.867);
+  \coordinate (X4) at ( 4.316, 2.992);
+  \coordinate (X5) at ( 3.423,-0.711);
+
+  \draw[dashed] (X1) -- (A4);
+  \draw[dashed] (X2) -- (A5);
+  \draw[dashed] (X3) -- (A1);
+  \draw[dashed] (X4) -- (A2);
+  \draw[dashed] (X5) -- (A3);
+
+  \draw[dotted] (X1) -- (A3);
+  \draw[dotted] (X2) -- (A4);
+  \draw[dotted] (X3) -- (A5);
+  \draw[dotted] (X4) -- (A1);
+  \draw[dotted] (X5) -- (A2);
+
+  \draw[line width=1.0pt] (A1) -- (A2) -- (A3) -- (A4) -- (A5) -- cycle;
+
+  \foreach \Pt in {A1,A2,A3,A4,A5,X1,X2,X3,X4,X5}
+    \node[dot,inner sep=1.1pt] at (\Pt) {};
+
+  \node[above] at (A1) {$A_1$};
+  \node[right] at (A2) {$A_2$};
+  \node[below] at (A3) {$A_3$};
+  \node[left] at (A4) {$A_4$};
+  \node[left] at (A5) {$A_5$};
+  \node[below left] at (X1) {$X_1$};
+  \node[left] at (X2) {$X_2$};
+  \node[above] at (X3) {$X_3$};
+  \node[right] at (X4) {$X_4$};
+  \node[below right] at (X5) {$X_5$};
+\end{tikzpicture}
+\figcaption{Star theorem---the product of the dashed segments is the product of the dotted ones.}
+\end{center}
+\begin{problem}[Star Theorem]\label{prob:star}
+  Let $A_1A_2A_3A_4A_5$ be a convex pentagon.  Suppose rays $A_2A_3$ and
+  $A_5A_4$ meet at $X_1$.  Define $X_2,X_3,X_4,X_5$ similarly.  Prove
+  \[
+    \prod_{i=1}^{5} X_i A_{i+2} = \prod_{i=1}^{5} X_i A_{i+3}
+  \]
+  (indices mod~$5$).
+  \textbf{Hints}: \HintRef{h5.4}~\HintRef{h5.4b}
+\end{problem}
+\vfill
+\begin{problem}[Bulgarian Math Olympiad 2024/2]\label{prob:exradii}
+  In $\triangle ABC$, points $M$ and $P$ lie on sides $AB$ and $BC$
+  respectively, with $AM = BC$ and $CP = BM$. Let $AP$ and $CM$
+  intersect at $O$. Given that $2\angle AOM = \angle ABC$, determine
+  $\angle ABC$.
+  \textbf{Hint}: \HintRef{h5.5}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[APMO 2013/1]\label{prob:apmo2013}
+  Let $ABC$ be an acute triangle with altitudes $AD$, $BE$, $CF$ and
+  circumcenter $O$.  Show that $OA$, $OF$, $OB$, $OD$, $OC$, $OE$ dissect
+  $\triangle ABC$ into three pairs of triangles of equal areas.
+  \textbf{Hints}: \HintRef{h5.6}~\HintRef{h5.6b}
+\end{problem}
+\vfill
+\begin{problem}[EGMO 2013/1]\label{prob:egmo2013p1}
+  Side $BC$ of $\triangle ABC$ is extended beyond $C$ to $D$ with $CD=BC$.
+  Side $CA$ is extended beyond $A$ to $E$ with $AE=2CA$.  Prove that if
+  $AD = BE$ then $\triangle ABC$ is right-angled.
+  \textbf{Hints}: \HintRef{h5.7}~\HintRef{h5.7b}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[Harvard-MIT Math Tournament 2013]\label{prob:hmmt2013}
+  Let $\triangle ABC$ satisfy $2BC = AB+AC$ and have incenter $I$ and
+  circumcircle $\omega$.  Let $D$ be the intersection of $AI$ and $\omega$
+  (with $A,D$ distinct).  Prove that $I$ is the midpoint of $AD$.
+  \textbf{Hints}: \HintRef{h5.8}~\HintRef{h5.8b}
+\end{problem}
+\vfill
+\begin{problem}[USAMO 2010/4]\label{prob:usamo2010p4}
+  Let $\triangle ABC$ have $\angle A = 90\dg$.  Points $D$ and $E$ lie on
+  $AC$ and $AB$ with $\angle ABD = \angle DBC$ and $\angle ACE = \angle ECB$.
+  Segments $BD$ and $CE$ meet at $I$.  Determine whether $AB$, $AC$, $BI$,
+  $ID$, $CI$, $IE$ can all be integers.
+  \textbf{Hints}: \HintRef{h5.9}~\HintRef{h5.9b}~\HintRef{h5.9c}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[Iran Olympiad 1999]\label{prob:iran1999}
+  Let $I$ be the incenter of $\triangle ABC$ and ray $AI$ meet the
+  circumcircle at $D$.  Let $E$ and $F$ be feet of perpendiculars from
+  $I$ to $BD$ and $CD$.  If $IE+IF = \tfrac{1}{2}AD$, find $\angle BAC$.
+  \textbf{Hints}: \HintRef{h5.10}~\HintRef{h5.10b}~\HintRef{h5.10c}~\HintRef{h5.10d}
+\end{problem}
+\vfill
+\begin{problem}[CGMO 2002/4]\label{prob:cgmo2002p4}
+  Circles $\omega_1,\omega_2$ meet at $B,C$ with $BC$ a diameter of
+  $\omega_1$.  A tangent to $\omega_1$ at $C$ meets $\omega_2$ at $A$.
+  Line $AB$ meets $\omega_1$ again at $E$; line $CE$ meets $\omega_2$ again
+  at $F$.  Let $H$ be arbitrary on $AF$; line $HE$ meets $\omega_1$
+  again at $G$, and $BG$ meets $AC$ at $D$.  Prove $AH/HF = AC/CD$.
+  \textbf{Hints}: \HintRef{h5.11}~\HintRef{h5.11b}~\HintRef{h5.11c}~\HintRef{h5.11d}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[IMO 2007/4]\label{prob:imo2007p4}
+  In $\triangle ABC$ the bisector of $\angle BCA$ meets the circumcircle
+  again at $R$, the perpendicular bisector of $BC$ at $P$, and the
+  perpendicular bisector of $AC$ at $Q$.  Let $K$ and $L$ be midpoints of
+  $BC$ and $AC$.  Prove $[RPK] = [RQL]$.
+  \textbf{Hints}: \HintRef{h5.12}~\HintRef{h5.12b}~\HintRef{h5.12c}~\HintRef{h5.12d}
+\end{problem}
+\vfill
+\begin{problem}[JMO 2013/5]\label{prob:jmo2013p5}
+  Quadrilateral $XABY$ is inscribed in semicircle $\omega$ with diameter
+  $XY$.  Segments $AY$ and $BX$ meet at $P$.  Point $Z$ is the foot
+  of the perpendicular from $P$ to $XY$.  Point $C$ on $\omega$ satisfies
+  $XC \perp AZ$.  Let $Q = AY\cap XC$.  Prove
+  \[
+    \frac{BY}{XP}+\frac{CY}{XQ} = \frac{AY}{AX}.
+  \]
+  \textbf{Hints}: \HintRef{h5.13}~\HintRef{h5.13b}~\HintRef{h5.13c}~\HintRef{h5.13d}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[CGMO 2007/5]\label{prob:cgmo2007p5}
+  Point $D$ lies inside $\triangle ABC$ with $\angle DAC = \angle DCA =
+  30\dg$ and $\angle DBA = 60\dg$.  Point $E$ is the midpoint of $BC$.
+  Point $F$ lies on $AC$ with $AF = 2FC$.  Prove $DE \perp EF$.
+  \textbf{Hints}: \HintRef{h5.14}~\HintRef{h5.14b}~\HintRef{h5.14c}
+\end{problem}
+\vfill
+\begin{problem}[ISL 2011/G1]\label{prob:isl2011g1}
+  Let $ABC$ be acute.  A circle $\omega$ with center $L$ on $BC$ is
+  tangent to $AB$ at $B'$ and $AC$ at $C'$.  The circumcenter $O$ of
+  $\triangle ABC$ lies on the shorter arc $B'C'$ of $\omega$.  Prove that
+  the circumcircle of $\triangle ABC$ and $\omega$ meet at two points.
+  \textbf{Hints}: \HintRef{h5.15}~\HintRef{h5.15b}~\HintRef{h5.15c}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[IMO 2001/1]\label{prob:imo2001p1}
+  Let $ABC$ be acute, $P$ the foot of the altitude from $A$, and $O$ the
+  circumcenter.  Assume $\angle C \geq \angle B + 30\dg$.  Prove
+  $\angle A + \angle COP < 90\dg$.
+  \textbf{Hints}: \HintRef{h5.16}~\HintRef{h5.16b}~\HintRef{h5.16c}
+\end{problem}
+\vfill
+\begin{problem}[IMO 2001/5]\label{prob:imo2001p5}
+  In $\triangle ABC$ let $AP$ bisect $\angle BAC$ ($P$ on $BC$) and $BQ$
+  bisect $\angle ABC$ ($Q$ on $AC$).  If $AB+BP = AQ+QB$ and
+  $\angle BAC = 60\dg$, find all angles of the triangle.
+  \textbf{Hints}: \HintRef{h5.17}~\HintRef{h5.17b}~\HintRef{h5.17c}~\HintRef{h5.17d}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[IMO 2001/6]\label{prob:imo2001p6}
+  Let $a>b>c>d$ be positive integers with
+  $ac+bd = (b+d+a-c)(b+d-a+c)$.  Prove $ab+cd$ is not prime.
+  \textbf{Hints}: \HintRef{h5.18}~\HintRef{h5.18b}~\HintRef{h5.18c}
+\end{problem}
+\vfill
+\clearpage
+
+\newcommand{\PracticeHintKeyDisplay}[1]{%
+  \expandafter\PracticeHintKeyDisplayAux#1\relax
+}
+\def\PracticeHintKeyDisplayAux h#1.#2\relax{#1.#2}
+\newcommand{\KeyedPracticeHintEntry}[2]{%
+  \begingroup
+  \renewcommand{\thepracticehintctr}{\PracticeHintKeyDisplay{#1}}%
+  \practicehintentry{#1}{#2}%
+  \endgroup
+}
+
+\section*{Hints}
+
+{\small
+\KeyedPracticeHintEntry{h5.1}{For a coordinate proof, one convenient affine normalization is
+$A=(0,0)$, $B=(1,0)$, $D=(0,1)$, and $C=(u,v)$.}
+\KeyedPracticeHintEntry{h5.1b}{Compute $E=AB\cap CD$ and $F=AD\cap BC$, then use a
+$3\times3$ determinant to test collinearity of the three midpoints.}
+\KeyedPracticeHintEntry{h5.1c}{For a synthetic route, work in $\triangle ABF$ and let
+$N_1,N_2,N_3$ be its midpoint triangle, where $N_1$ is the midpoint of
+$BF$, $N_2$ is the midpoint of $AF$, and $N_3$ is the midpoint of $AB$.
+The three sides of this midpoint triangle pass through the three required
+midpoints.}
+\KeyedPracticeHintEntry{h5.1d}{If $M_2$ is the midpoint of $BD$, then
+$N_1M_2/M_2N_3 = FD/DA$.  Use the analogous ratios and Menelaus' theorem
+in $\triangle N_1N_2N_3$.}
+\KeyedPracticeHintEntry{h5.2}{Write this as $[ABC] = [AIB] + [BIC] + [CIA]$, with $I$ the incenter.}
+\KeyedPracticeHintEntry{h5.3}{If $x = BD$, $y = AC$, and $z$ is a third diagonal, one should obtain
+$xy = ac + bd$, $yz = ad + bc$, and $zx = ab + cd$.}
+\KeyedPracticeHintEntry{h5.4}{Law of sines.}
+\KeyedPracticeHintEntry{h5.4b}{Use the law of sines on the five triangles.  Vertical angles cancel.}
+\KeyedPracticeHintEntry{h5.5}{There are at least two possible starting points, both based on building an isosceles triangle to handle the doubled angle: (1) choose $D$ on $CB$ such that $BD = BM$, then $D,M,O,P$ are concyclic; (2) construct $D$ so that $DC \parallel AB$ and $DC = BC = AM$, then $B,P,D,A$ are concyclic.}
+\KeyedPracticeHintEntry{h5.6}{Show that $[AOE] = [BOD]$ directly.}
+\KeyedPracticeHintEntry{h5.6b}{Use the $\tfrac{1}{2}ab\sin C$ area formula.}
+\KeyedPracticeHintEntry{h5.7}{Law of cosines.}
+\KeyedPracticeHintEntry{h5.7b}{Evaluate $BE^2$ in terms of $a,b,c$ using $\cos\angle BAE = -\cos\angle BAC$.
+Do the same for $AD$ and then show $a^2 = b^2+c^2$.}
+\KeyedPracticeHintEntry{h5.8}{Recall \Cref{ch1-lem:incenter-excenter}.}
+\KeyedPracticeHintEntry{h5.8b}{Ptolemy's theorem.}
+\KeyedPracticeHintEntry{h5.9}{You do not even need $ID$, $IE$.  The answer is no.}
+\KeyedPracticeHintEntry{h5.9b}{Use the law of cosines.}
+\KeyedPracticeHintEntry{h5.9c}{Express $BC^2$ in two ways.}
+\KeyedPracticeHintEntry{h5.10}{Borrow some ideas from the HMMT problem (\Cref{ex:hmmt2014}).}
+\KeyedPracticeHintEntry{h5.10b}{Letting $x = ID = BD = CD$, what is $IE$?}
+\KeyedPracticeHintEntry{h5.10c}{Use $IE = x\sin C = 2R\sin C\sin\angle{IBC}$.}
+\KeyedPracticeHintEntry{h5.10d}{The answers are $30\dg$ and $150\dg$.}
+\KeyedPracticeHintEntry{h5.11}{Repeatedly use the law of sines and power of a point.}
+\KeyedPracticeHintEntry{h5.11b}{Can you get rid of the points $F$ and $H$ in the expressions?}
+\KeyedPracticeHintEntry{h5.11c}{One can also get rid of $A$ quickly; view the problem in terms of the
+quantities in quadrilateral $BGCE$.}
+\KeyedPracticeHintEntry{h5.11d}{The two sides can be found to equal $\dfrac{BG\cdot CE}{BE\cdot CG}$.}
+\KeyedPracticeHintEntry{h5.12}{First compute $PK$ and $QL$.}
+\KeyedPracticeHintEntry{h5.12b}{One can also compute $CR$ by evaluating $AR = BR$ and applying Ptolemy.}
+\KeyedPracticeHintEntry{h5.12c}{It is also possible to compute the heights of the triangles.}
+\KeyedPracticeHintEntry{h5.12d}{The areas should come out to $\tfrac{1}{8}ab\tan\tfrac{1}{2}C$.}
+\KeyedPracticeHintEntry{h5.13}{This is asking for trigonometry; the extended law of sines is helpful
+since everything is in a central circle with right angles everywhere.}
+\KeyedPracticeHintEntry{h5.13b}{First compute $\angle CYX$ in terms of angles at $X$.}
+\KeyedPracticeHintEntry{h5.13c}{You should get $\angle CXY = \angle AXP$.  Use cyclic quadrilateral
+$APZX$ to prove this.}
+\KeyedPracticeHintEntry{h5.13d}{One working setup: $\alpha = \angle CXY = \angle AXB$, $\beta = \angle BXY$.}
+\KeyedPracticeHintEntry{h5.14}{Some lengths are computable.  Try $AC = 3$ and compute all lengths
+explicitly.}
+\KeyedPracticeHintEntry{h5.14b}{Try to show that $E$ lies on a circle with diameter $DF$.}
+\KeyedPracticeHintEntry{h5.14c}{Let $O'$ be the circumcenter of $\triangle ABD$.  Show that $O'DCF$ is a
+parallelogram.}
+\KeyedPracticeHintEntry{h5.15}{It suffices to prove $OL \geq \tfrac{1}{2}R$.}
+\KeyedPracticeHintEntry{h5.15b}{It is enough to show that the distance from $O$ to $BC$ is at least
+$\tfrac{1}{2}R$.}
+\KeyedPracticeHintEntry{h5.15c}{This is true whenever $\angle A \leq 60\dg$.}
+\KeyedPracticeHintEntry{h5.16}{What happens in the limiting case $\angle A + \angle COP = 90\dg$?}
+\KeyedPracticeHintEntry{h5.16b}{It is equivalent to show that $PC < PO$.}
+\KeyedPracticeHintEntry{h5.16c}{Use the law of cosines; $PO$ can be found by the law of cosines on
+$\triangle PCO$.}
+\KeyedPracticeHintEntry{h5.17}{Let $x = \angle ABQ$ and use trigonometry.  Here $0\dg < x < 60\dg$.}
+\KeyedPracticeHintEntry{h5.17b}{If all goes well, you should get
+$1 + \sin(150\dg - 2x) = \sin(120\dg - x)$.}
+\KeyedPracticeHintEntry{h5.17c}{You can simplify $\sin x + \sin 60\dg$ to cancel with something in the
+denominator.}
+\KeyedPracticeHintEntry{h5.17d}{You should get $\cos\bigl(\tfrac{3}{2}x + 30\dg\bigr) = 0$.}
+\KeyedPracticeHintEntry{h5.18}{The condition can be rewritten as $a^2+c^2-ac = b^2+bd+d^2$.}
+\KeyedPracticeHintEntry{h5.18b}{Construct a quadrilateral.}
+\KeyedPracticeHintEntry{h5.18c}{Use the law of cosines to show the quadrilateral is cyclic, then apply
+\Cref{thm:ptolemy}.}
+}
+\newpage
+\section*{References}
+
+\begin{enumerate}
+\item Evan Chan, \textit{Euclidean Geometry in Mathematical Olympiads} (EGMO).
+\item 李雙言, \textit{Plane Geometry}, \url{https://lii4.github.io/Plane_Geometry.pdf}.
+\end{enumerate}
+
+\end{document}

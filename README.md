@@ -1,0 +1,31 @@
+# UCCGEO Lecture Kit
+
+UCCGEO is a XeLaTeX lecture-note template and a small AI authoring Harness for teachers who want to create bilingual mathematics notes.
+
+This first GitHub draft contains:
+
+- a portable lecture style and macOS editor configuration;
+- a one-file personalization workflow for fonts and local preferences;
+- PDF-to-TeX and PDF-cache skills;
+- GeoGebra-first geometry guidance;
+- student-facing Chapters 4--7, their final PDFs, and the figure assets they reference.
+
+## Quick smoke test
+
+Install MacTeX, then run from this repository root:
+
+```bash
+bash harness/check_lecture.sh files/example_minimal_note.tex
+```
+
+The example should produce a one-page PDF with English and Traditional Chinese text. To compile the released chapters:
+
+```bash
+for n in 4 5 6 7; do
+  bash harness/check_lecture.sh "files/UCCGEO_ch${n}.tex"
+done
+```
+
+Read [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) before changing the workflow. Use [docs/CUSTOMIZATION_PROMPT.md](docs/CUSTOMIZATION_PROMPT.md) to let an AI assistant create `config/ucc-user-config.tex` instead of editing every chapter.
+
+The chapter sources use relative paths to `figures/` and `template/`; keep the repository layout intact.

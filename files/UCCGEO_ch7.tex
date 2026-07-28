@@ -1,0 +1,2623 @@
+% !TEX program = xelatex
+
+\documentclass[11pt]{scrartcl}
+
+\def\showsolutionsflag{1}
+\newcommand{\ChapterNumber}{7}
+\renewcommand{\thetable}{\ChapterNumber.\arabic{table}}
+\newcommand{\NoteHeaderLeft}{\footnotesize\textbf{Barycentric Coordinates}}
+\newcommand{\NoteHeaderRight}{\href{https://www.bilibili.com/video/BV1mx4y1k7cQ/?spm_id_from=333.337.search-card.all.click&vd_source=06f115a440b870bd37d52e62405ddc04}{\footnotesize 巴巴博弈} \includegraphics[height=0.4cm]{../figures/decorations/巴巴.jpeg}}
+
+\usepackage{../template/ucc}
+
+\setlength{\NoteEpigraphWidth}{30ex}
+
+\providecommand{\SA}{S_A}
+\providecommand{\SB}{S_B}
+\providecommand{\SC}{S_C}
+\providecommand{\SAB}{S_{AB}}
+\providecommand{\SBC}{S_{BC}}
+\providecommand{\SCA}{S_{CA}}
+\providecommand{\SABC}{S_{ABC}}
+
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily Chapter 7\quad Barycentric Coordinates}
+
+\epigraph{meow meow meow}{\textit{喵喵}}
+
+\bigskip
+
+We now present another technique, barycentric coordinates.
+It is basically the projective coordinate $(A,B,C;G)$.
+This is a skill 
+from Convex Optimization, where we consider every vertex evenly and use convex combination to represent inner points.
+
+\begin{definition*}[Linear and Affine Combinations in \(\RR^n\)]
+  Let \(v_1,\dots,v_m\in\RR^n\). A \vocab{linear combination} of these
+  vectors is an expression
+  \[
+    c_1v_1+\cdots+c_mv_m,
+  \]
+  where \(c_1,\dots,c_m\in\RR\). The vectors \(v_1,\dots,v_m\) are
+  \vocab{linearly independent} if
+  \[
+    c_1v_1+\cdots+c_mv_m=\mathbf 0
+    \implies
+    c_1=\cdots=c_m=0.
+  \]
+
+  Let \(P_0,\dots,P_m\in\RR^n\). An \vocab{affine combination} of these
+  points is an expression
+  \[
+    \lambda_0P_0+\cdots+\lambda_mP_m,
+    \qquad
+    \lambda_0+\cdots+\lambda_m=1.
+  \]
+  The points \(P_0,\dots,P_m\) are \vocab{affinely independent} if
+  \(P_1-P_0,\dots,P_m-P_0\) are linearly independent.
+\end{definition*}
+
+\begin{corollary*}[Coordinates from Bases and Affine Frames]
+  If \(v_1,\dots,v_n\) are linearly independent vectors in \(\RR^n\), then
+  they span all of \(\RR^n\). In particular, every point \(P\in\RR^n\) can
+  be written uniquely as
+  \[
+    P=c_1v_1+\cdots+c_nv_n.
+  \]
+
+  If \(P_0,\dots,P_n\) are affinely independent points in \(\RR^n\), then
+  they affinely span all of \(\RR^n\). In particular, every point
+  \(P\in\RR^n\) can be written uniquely as
+  \[
+    P=\lambda_0P_0+\cdots+\lambda_nP_n,
+    \qquad
+    \lambda_0+\cdots+\lambda_n=1.
+  \]
+\end{corollary*}
+
+In this chapter, the area notation $[XYZ]$ refers to signed areas. 
+That means that the area $[XYZ]$ is positive if the
+points $X$, $Y$, $Z$ are oriented in counterclockwise order, and negative
+otherwise.
+
+\section{What's a Bary?}
+% ══════════════════════════════════════════════════════════════════
+
+Throughout this section we fix a nondegenerate triangle $ABC$, called the
+reference triangle. This is much like selecting an origin and 2 unit vectors in a
+Cartesian coordinate system.
+
+\begin{lemma*}[Areal Identity]
+  For any point $P$ in the plane,
+  \[
+    [PBC]\overrightarrow{PA} + [PCA]\overrightarrow{PB} + [PAB]\overrightarrow{PC} = \vec 0.
+  \]
+  Consequently,
+  \[
+    [ABC]\vec P = [PBC]\vec A + [PCA]\vec B + [PAB]\vec C.
+  \]
+\end{lemma*}
+
+\begin{proof}
+  Ask a toddler on the street.
+\end{proof}
+
+\begin{definition*}[Barycentric Coordinates]
+  The normalized barycentric coordinates of a point $P$ with respect to
+  $\triangle ABC$ are
+  \[
+    P = (x,y,z) =
+    \left(
+      \frac{[PBC]}{[ABC]},\,
+      \frac{[PCA]}{[ABC]},\,
+      \frac{[PAB]}{[ABC]}
+    \right).
+  \]
+  Equivalently,
+  \[
+    \vec P = x\vec A + y\vec B + z\vec C
+    \qquad\text{and}\qquad
+    x+y+z = 1.
+  \]
+  We also use the homogeneous notation
+  \[
+    (x:y:z)
+    =
+    \left(
+      \frac{x}{x+y+z},\,
+      \frac{y}{x+y+z},\,
+      \frac{z}{x+y+z}
+    \right)
+  \]
+  whenever $x+y+z \ne 0$. Equivalently, $(x:y:z)$ and $(kx:ky:kz)$ denote
+  the same point for every nonzero real number $k$.
+  These are also called areal coordinates. The areas are signed, so points
+  outside the triangle are allowed as well.
+\end{definition*}
+
+%% FIGURE 7.1A
+\begin{center}
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \coordinate (A) at (0.0,3.0);
+  \coordinate (B) at (-2.4,0.0);
+  \coordinate (C) at (2.5,0.0);
+  \coordinate (P) at (0.35,1.1);
+  \coordinate (D) at (0.552632,0.0);
+  \coordinate (E) at (1.275000,1.470000);
+  \coordinate (F) at (-0.976898,1.778878);
+
+  \draw[line width=0.9pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.45pt] (A) -- (P);
+  \draw[line width=0.45pt] (B) -- (P);
+  \draw[line width=0.45pt] (C) -- (P);
+  \draw[dotted, line width=0.45pt] (P) -- (D);
+  \draw[dotted, line width=0.45pt] (P) -- (E);
+  \draw[dotted, line width=0.45pt] (P) -- (F);
+
+  \foreach \Pt in {A,B,C,P,D,E,F}
+    \filldraw (\Pt) circle (1.2pt);
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[left] at (F) {$F$};
+  \node[above right] at (P) {$P$};
+  \node at (0.15,0.55) {$x$};
+  \node at (1.15,1.10) {$y$};
+  \node at (-0.55,1.28) {$z$};
+\end{tikzpicture}
+\figcaption{Regions corresponding to the areas of $ABC$ when $P$ is inside the triangle.}
+\end{center}
+
+\begin{problem}
+Mark the coordinates above. The vertices are both simple and symmetric!
+\end{problem}
+
+\begin{problem}
+  Let \(A,B,C\) be noncollinear points. Suppose
+  \[
+    \vec P = x\vec A + y\vec B + z\vec C
+    \qquad\text{and}\qquad
+    x+y+z = 1.
+  \]
+  Prove that \(x,y,z\) are uniquely determined by \(P\).
+\end{problem}
+
+\begin{problem}
+  Show that the barycentric coordinate system with respect to
+  $\triangle ABC$ is the projective coordinate system
+  \[
+    (A,B,C;G),
+  \]
+  that is, if a point $P$ has barycentric coordinates $(x:y:z)$, and
+  \[
+    P_1=BP\cap CA,\qquad G_1=BG\cap CA,\qquad
+    P_2=AP\cap CB,\qquad G_2=AG\cap CB,
+  \]
+  then
+  \[
+    x = (P_1, G_1; C, A)z, \qquad y = (P_2, G_2; C, B)z.
+  \]
+\end{problem}
+
+\begin{proposition}[Section Formula]\label{prop:bary-section-formula}
+  Let \(P=(p_1,p_2,p_3)\) and \(Q=(q_1,q_2,q_3)\) be normalized
+  barycentric coordinates. If \(R\) lies on \(PQ\) and
+  \[
+    PR:QR=m:n,
+  \]
+  then
+  \[
+    \vec R=\frac{n\vec P+m\vec Q}{m+n}.
+  \]
+  Expanding with respect to \(A,B,C\), this becomes
+  \[
+    R=
+    \left(
+      \frac{np_1+mq_1}{m+n},
+      \frac{np_2+mq_2}{m+n},
+      \frac{np_3+mq_3}{m+n}
+    \right).
+  \]
+  In homogeneous barycentric coordinates, we may simply write
+  \[
+    R=nP+mQ
+    =
+    (np_1+mq_1:np_2+mq_2:np_3+mq_3).
+  \]
+  The last expression does not need to be normalized.
+\end{proposition}
+\begin{proof}
+  The usual section formula in vectors gives
+  \[
+    \vec R=\frac{n\vec P+m\vec Q}{m+n}.
+  \]
+  Now substitute
+  \[
+    \vec P=p_1\vec A+p_2\vec B+p_3\vec C,\qquad
+    \vec Q=q_1\vec A+q_2\vec B+q_3\vec C
+  \]
+  and compare the coefficients of \(\vec A,\vec B,\vec C\).
+\end{proof}
+
+The soul of barycentric coordinates derives from the following result.
+
+\begin{theorem}[Barycentric Area Formula]\label{thm:baryarea}
+  Let $P_1, P_2, P_3$ be points with barycentric coordinates
+  $P_i = (x_i, y_i, z_i)$ for $i = 1,2,3$.  Then the signed area of
+  $P_1P_2P_3$ is given by the determinant
+  \[
+    \frac{[P_1P_2P_3]}{[ABC]} =
+    \begin{vmatrix} x_1 & y_1 & z_1 \\ x_2 & y_2 & z_2 \\ x_3 & y_3 & z_3 \end{vmatrix}.
+  \]
+\end{theorem}
+\begin{proof}
+  Since the coordinates are normalized,
+  \[
+    x_i+y_i+z_i=1
+  \]
+  for \(i=1,2,3\). Also,
+  \[
+    \vec P_i=x_i\vec A+y_i\vec B+z_i\vec C.
+  \]
+  Hence
+  \[
+    \overrightarrow{P_1P_i}
+    =
+    (y_i-y_1)\overrightarrow{AB}
+    +(z_i-z_1)\overrightarrow{AC},
+    \qquad i=2,3.
+  \]
+  Therefore the signed area ratio is the determinant of the two coefficient
+  vectors:
+  \[
+    \frac{[P_1P_2P_3]}{[ABC]}
+    =
+    \begin{vmatrix}
+      y_2-y_1 & z_2-z_1\\
+      y_3-y_1 & z_3-z_1
+    \end{vmatrix}.
+  \]
+  On the other hand,
+  \[
+    \begin{vmatrix}
+      x_1 & y_1 & z_1\\
+      x_2 & y_2 & z_2\\
+      x_3 & y_3 & z_3
+    \end{vmatrix}
+    =
+    \begin{vmatrix}
+      1 & y_1 & z_1\\
+      1 & y_2 & z_2\\
+      1 & y_3 & z_3
+    \end{vmatrix}
+    =
+    \begin{vmatrix}
+      y_2-y_1 & z_2-z_1\\
+      y_3-y_1 & z_3-z_1
+    \end{vmatrix}.
+  \]
+  This proves the formula.
+\end{proof}
+
+\begin{theorem}[Equation of a Line]\label{thm:baryline}
+  The equation of a line takes the form $ux + vy + wz = 0$ where $u,v,w$
+  are real numbers, unique up to scaling.
+\end{theorem}
+\begin{proof}
+  Three points are collinear if and only if the signed
+  area of their ``triangle'' is zero. Just use the determinant.
+\end{proof}
+
+\begin{example}[Ceva's Theorem]\label{ex:bary-ceva}
+  Let $D,E,F$ be points in the interiors of sides $BC,CA,AB$ of $\triangle ABC$.
+  Then cevians $AD,BE,CF$ are concurrent if and only if
+  \[
+    \frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = 1.
+  \]
+\end{example}
+\begin{proof}
+  Write
+  \[
+    D = (0, d, 1-d),\quad E = (1-e, 0, e),\quad F = (f, 1-f, 0)
+  \]
+  with $0<d,e,f<1$. The three cevian equations are
+  \[
+    AD\colon dz = (1-d)y,\quad
+    BE\colon ex = (1-e)z,\quad
+    CF\colon fy = (1-f)x.
+  \]
+  Also
+  \[
+    \frac{BD}{DC}=\frac{1-d}{d},\qquad
+    \frac{CE}{EA}=\frac{1-e}{e},\qquad
+    \frac{AF}{FB}=\frac{1-f}{f}.
+  \]
+  Hence Ceva's ratio condition is equivalent to
+  \[
+    def-(1-d)(1-e)(1-f)=0.
+  \]
+
+  Now $AD,BE,CF$ are concurrent exactly when the above homogeneous system has a
+  nonzero solution $(x:y:z)$. By Cramer's rule, this is
+  equivalent to the coefficient determinant being zero:
+  \[
+    \begin{vmatrix}
+      0 & -(1-d) & d \\
+      e & 0 & -(1-e) \\
+      -(1-f) & f & 0
+    \end{vmatrix}
+    =
+    def-(1-d)(1-e)(1-f)
+    =
+    0.
+  \]
+  This is exactly the Ceva ratio condition above.
+\end{proof}
+
+This shorthand is convenient because such coordinates may still be plugged
+in to the line formula, often saving computations. For example, we have the
+following convenient corollary.
+
+\begin{theorem}[Barycentric Cevian]\label{thm:barycevian}
+  Let $P = (x_1 : y_1 : z_1)$ be any point other than $A$.  The points on
+  line $AP$ (other than $A$) are parametrized by $(t : y_1 : z_1)$ where
+  $t \in \RR$ \footnote{Of course we can set $t \in \RR \cup \{\infty\}$ so $A$ is included.
+  } and $t, y_1, z_1 \text{ are not all } 0$.
+\end{theorem}
+\begin{proof}
+  The line through \(A=(1,0,0)\) and \(P=(x_1:y_1:z_1)\) is
+  \[
+    \begin{vmatrix}
+      x & y & z\\
+      1 & 0 & 0\\
+      x_1 & y_1 & z_1
+    \end{vmatrix}
+    = y z_1 - z y_1 = 0.
+  \]
+  Thus a point lies on \(AP\) exactly when \(y:z = y_1:z_1\), i.e. exactly
+  when it has the form \((t:y_1:z_1)\) for some real \(t\).
+\end{proof}
+
+\begin{problem}\label{prob:midpointAB}
+  Find the coordinates for the midpoint of $AB$, the infinity point on $AP$
+  and the equation of line $AB$.
+  \textbf{Hint}: \HintRef{h7.1}
+\end{problem}
+
+\begin{lemma}[Barycentric Conjugates]\label{lem:baryconj}
+  Let $P = (x:y:z)$ with $x,y,z \ne 0$.  Show that the isogonal conjugate
+  of $P$ is given by
+  \[
+    P^* = \left(\frac{a^2}{x} : \frac{b^2}{y} : \frac{c^2}{z}\right)
+  \]
+  and the isotomic conjugate is given by
+  \[
+    P^t = \left(\frac{1}{x} : \frac{1}{y} : \frac{1}{z}\right).
+  \]
+  \textbf{Hint}: \HintRef{h7.2}
+\end{lemma}
+
+\begin{example}[Conjugates of a Line]\label{ex:bary-line-conj}
+  Let \(\ell\) be a line passing through none of \(A,B,C\). For the ordinary
+  geometric definitions, ignore the three points where \(\ell\) meets the
+  sidelines \(AB,BC,CA\). Show that the isogonal conjugates of the remaining
+  points on \(\ell\) lie on a conic through \(A,B,C\). The same is true for
+  the isotomic conjugates.
+\end{example}
+\begin{soln}
+  Write
+  \[
+    \ell\colon ux+vy+wz=0.
+  \]
+  Since \(\ell\) passes through none of \(A,B,C\), we have \(u,v,w\ne0\).
+
+  First consider isotomic conjugacy. Let
+  \(Q=(X:Y:Z)\) be the isotomic conjugate of \(P=(x:y:z)\). Then
+  \[
+    Q=\left(\frac1x:\frac1y:\frac1z\right),
+    \qquad
+    P=\left(\frac1X:\frac1Y:\frac1Z\right).
+  \]
+  Since \(P\in\ell\), we get
+  \[
+    \frac{u}{X}+\frac{v}{Y}+\frac{w}{Z}=0.
+  \]
+  Multiplying by \(XYZ\), the locus of \(Q\) is
+  \[
+    \Gamma_t\colon uYZ+vZX+wXY=0.
+  \]
+  This is a conic, and it passes through \(A=(1:0:0)\),
+  \(B=(0:1:0)\), and \(C=(0:0:1)\).
+
+  The isogonal case is the same calculation with weights. If
+  \(Q=(X:Y:Z)\) is the isogonal conjugate of \(P=(x:y:z)\), then
+  \[
+    Q=\left(\frac{a^2}{x}:\frac{b^2}{y}:\frac{c^2}{z}\right),
+    \qquad
+    P=\left(\frac{a^2}{X}:\frac{b^2}{Y}:\frac{c^2}{Z}\right).
+  \]
+  Substituting \(P\in\ell\) gives
+  \[
+    \frac{ua^2}{X}+\frac{vb^2}{Y}+\frac{wc^2}{Z}=0,
+  \]
+  so the locus is
+  \[
+    \Gamma_*\colon ua^2YZ+vb^2ZX+wc^2XY=0.
+  \]
+  Again this is a conic through \(A,B,C\).
+\end{soln}
+
+\begin{insight*}[Extended Conjugacy]
+  The usual geometric definition has missing values on the sidelines. In
+  barycentric coordinates, those missing values are just limiting values.
+  For example, if
+  \[
+    T=\ell\cap BC=(0:t:s),
+  \]
+  then the polynomial form of isogonal conjugacy gives
+  \[
+    (a^2yz:b^2zx:c^2xy)\big|_T=(a^2ts:0:0)=A,
+  \]
+  and the polynomial form of isotomic conjugacy gives
+  \[
+    (yz:zx:xy)\big|_T=(ts:0:0)=A.
+  \]
+  Thus we may extend both conjugacies by
+  \[
+    \ell\cap BC\mapsto A,\qquad
+    \ell\cap CA\mapsto B,\qquad
+    \ell\cap AB\mapsto C.
+  \]
+  After adding these three values, \(\ell\) and the corresponding conic
+  \(\Gamma\) are in bijection.
+  More is true: this bijection preserves cross-ratios. 
+\end{insight*}
+% ══════════════════════════════════════════════════════════════════
+\section{Some Projective Properties: Collinearity, Concurrence, and Points at Infinity}
+% ══════════════════════════════════════════════════════════════════
+
+\Cref{thm:baryarea} can often be applied to show that three points are
+collinear. Specifically, we have the following result.
+
+\begin{theorem}[Collinearity]\label{thm:barycollinear}
+  Consider points $P_1, P_2, P_3$ with $P_i = (x_i:y_i:z_i)$ for
+  $i=1,2,3$.  The three points are collinear if and only if
+  \[
+    0 =
+    \begin{vmatrix}
+      x_1 & y_1 & z_1 \\[4pt]
+      x_2 & y_2 & z_2 \\[4pt]
+      x_3 & y_3 & z_3
+    \end{vmatrix}.
+  \]
+  The coordinates need not be normalized.
+\end{theorem}
+\begin{proof}
+  The points are collinear if and only if the area $[P_1P_2P_3]$ is zero.
+  \[
+    \begingroup
+    \renewcommand{\arraystretch}{1.55}
+    0 =
+    \begin{vmatrix}
+      \dfrac{x_1}{x_1+y_1+z_1} & \dfrac{y_1}{x_1+y_1+z_1} & \dfrac{z_1}{x_1+y_1+z_1} \\
+      \dfrac{x_2}{x_2+y_2+z_2} & \dfrac{y_2}{x_2+y_2+z_2} & \dfrac{z_2}{x_2+y_2+z_2} \\
+      \dfrac{x_3}{x_3+y_3+z_3} & \dfrac{y_3}{x_3+y_3+z_3} & \dfrac{z_3}{x_3+y_3+z_3}
+    \end{vmatrix}
+    \endgroup
+    \cdot [ABC]
+    =\begin{vmatrix}
+      x_1 & y_1 & z_1 \\[4pt]
+      x_2 & y_2 & z_2 \\[4pt]
+      x_3 & y_3 & z_3
+    \end{vmatrix}\frac{[ABC]}{\prod_{i=1}^{3} (x_i+y_i+z_i)}.
+  \]
+  Because $[ABC] \ne 0$ the conclusion follows.
+\end{proof}
+
+\begin{proposition}[Equation of a Line]\label{prop:linethrough2}
+  The line through $P = (x_1:y_1:z_1)$ and $Q = (x_2:y_2:z_2)$ is
+  \[
+    0 =
+    \begin{vmatrix}
+      x & y & z \\[4pt]
+      x_1 & y_1 & z_1 \\[4pt]
+      x_2 & y_2 & z_2
+    \end{vmatrix}.
+  \]
+\end{proposition}
+Using this in combination with \Cref{thm:barycevian} allow us to
+intersect a cevian with an arbitrary line through two points.
+
+Let's now introduce the line at infinity $L_\infty$.
+Consider two parallel lines
+\[
+  0 = u_1x + v_1y + w_1z,
+  \qquad
+  0 = u_2x + v_2y + w_2z.
+\]
+Because they are parallel, we can't find any point $(x,y,z)$ with $x+y+z=1$.
+Hence the system
+\[
+  0 = u_1x + v_1y + w_1z,\qquad
+  0 = u_2x + v_2y + w_2z,\qquad
+  1 = x+y+z
+\]
+has no solutions $(x,y,z)$. This is only possible when
+\[
+  0 =
+  \begin{vmatrix}
+    u_1 & v_1 & w_1 \\[4pt]
+    u_2 & v_2 & w_2 \\[4pt]
+    1 & 1 & 1
+  \end{vmatrix}.
+\]
+This implies that the system of equations
+\[
+  0 = u_1x + v_1y + w_1z,\qquad
+  0 = u_2x + v_2y + w_2z,\qquad
+  0 = x+y+z
+\]
+has a nontrivial solution. We define the equation of 
+the line at infinity as $L_\infty: x+y+z=0,$ so any two parallel lines 
+and $L_\infty$ intersect. 
+\begin{definition}\label{def:infinity}
+  The point $P = (x:y:z)$ is at infinity if and only if
+  \[
+    x+y+z=0.
+  \]
+\end{definition}
+
+We also have a similar criterion for when three lines are concurrent.
+\begin{example}\label{ex:inf-bisector}
+  The point at infinity along the internal bisector of angle $A$ is
+  $(-(b+c) : b : c)$.
+\end{example}
+\begin{soln}
+  The point at infinity is $(-(b+c):b:c)$. After all, it lies on the
+  equation of the angle bisector, and the sum of its coordinates is zero.
+\end{soln}
+
+\begin{theorem}[Concurrence]\label{thm:baryconcur}
+  Consider three lines
+  \[
+    \ell_i\colon u_i x + v_i y + w_i z = 0
+  \]
+  for $i=1,2,3$. They are concurrent or all parallel if and only if
+  \[
+    0 =
+    \begin{vmatrix}
+      u_1 & v_1 & w_1 \\[4pt]
+      u_2 & v_2 & w_2 \\[4pt]
+      u_3 & v_3 & w_3
+    \end{vmatrix}.
+  \]
+\end{theorem}
+\begin{proof}
+  Consider the system of equations
+  \[
+    0 = u_1x+v_1y+w_1z,\qquad
+    0 = u_2x+v_2y+w_2z,\qquad
+    0 = u_3x+v_3y+w_3z.
+  \]
+  This has an solution other than $(x,y,z) = (0,0,0)$ if
+  and only if the lines concur, possibly at a point at infinity, which
+  occurs precisely when the determinant is zero.
+\end{proof}
+
+\section{Centers of the Triangle}
+% ══════════════════════════════════════════════════════════════════
+
+In the following table we give explicit forms for several centers
+of the reference triangle. 
+Remember we are \alert{not} normalizing the coordinates.
+
+
+Here $G$, $I$, $H$, $O$ denote the usual centroid, incenter, orthocenter,
+and circumcenter, while $I_A$ denotes the $A$-excenter and $K$ denotes the
+symmedian point. Notice that $O$ and $H$ are not particularly nice in
+barycentric coordinates, but $I$ and $K$ are particularly elegant.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.38\textwidth}|>{\raggedright\arraybackslash}p{0.42\textwidth}|}
+\hline
+\textbf{Point/Coordinates} & \textbf{Sketch of Proof} \\
+\hline
+$G = (1:1:1)$ & Blah \\
+\hline
+$I = (a:b:c)$ & Area \\
+\hline
+$I_A = (-a:b:c)$, etc. & Area \\
+\hline
+$K = (a^2:b^2:c^2)$ & Isogonal conjugates \\
+\hline
+$H = (\tan A:\tan B:\tan C)$ & Area, $AH = 2R \cos A$ \\
+\hline
+$O = (\sin 2A:\sin 2B:\sin 2C)$ & Area \\
+\hline
+$H = (\SBC:\SCA:\SAB)$ &  $\tan A = S/\SA$ \\
+\hline
+$O = (a^2\SA:b^2\SB:c^2\SC)$ &  $\sin 2A = 2 \sin A \cos A$, $a = 2R\sin A$ and $\SA = bc\cos A$ \\
+\hline
+\end{tabular}
+\caption{Barycentric Coordinates of the Centers of a Triangle}
+\end{table}
+Once we know $a,b,c$, the angle data become redundant. 
+I con way to rewrite them in the language of lengths.
+\begin{definition*}[Conway's Notations]
+  Let $S$ denote twice the area of $\triangle ABC$,
+  \[
+    S = bc\sin A = ca\sin B = ab\sin C.
+  \]
+  Define
+  \[
+    \SA = \frac{b^2+c^2-a^2}{2} = bc\cos A = \overrightarrow{AB}\cdot\overrightarrow{AC}.
+  \]
+  Define \(\SB\) and \(\SC\) cyclically. We also abbreviate
+  \[
+    \SAB = \SA\SB,\qquad
+    \SBC = \SB\SC,\qquad
+    \SCA = \SC\SA,\qquad
+    \SABC = \SA\SB\SC.
+  \]
+\end{definition*}
+
+It is often more useful to convert the trigonometric forms of $H$ and $O$
+into expressions entirely in terms of the side lengths:
+\begin{example}\label{ex:bary-HO}
+  Show that barycentric coordinates for $H$ and $O$ are
+\[
+  O = (a^2S_A : b^2S_B : c^2S_C)
+  \qquad\text{and}\qquad
+  H = (\SBC:\SCA:\SAB).
+\]
+\end{example}
+
+\begin{example}\label{ex:bary-centers}
+  Find the barycentric coordinates for the intersection of the internal
+  angle bisector from $A$ and the symmedian from $B$.
+\end{example}
+
+
+\begin{soln}
+  Suppose the desired intersection is $P = (x:y:z)$. It is the
+  intersection of cevians $AI$ and $BK$. Because
+  $I = (a:b:c)$ we deduce that $y:z = b:c$. Similarly, because
+  $K = (a^2:b^2:c^2)$ we deduce that $x:z = a^2:c^2$. So...
+  \[
+    P = (a^2 : bc : c^2).
+  \]
+\end{soln}
+
+
+\begin{problem}\label{prob:incenter-area}
+  Using the areal definition, show that $I = (a:b:c)$.  Deduce the angle
+  bisector theorem.
+  \textbf{Hint}: \HintRef{h7.3}
+\end{problem}
+
+\begin{problem}\label{prob:sym-med}
+  Find the barycentric coordinates for the intersection of the symmedian
+  from $A$ and the median from $B$.
+  \textbf{Hint}: \HintRef{h7.4}
+\end{problem}
+\begin{insight*}
+  Cevians are extremely good in barycentric coordinates. Also, do not
+  be afraid to use the law of sines if you have angles instead of side ratios.
+\end{insight*}
+
+Conway's notations are friendlier than they look. They satisfy
+a surprising number of useful identities and simplify
+barycentric calculations.
+
+\begin{proposition}\label{prop:conway-linear}
+  We have $\SB+\SC = a^2$ and cyclically. 
+\end{proposition}
+\begin{proposition}[Conway Identities]\label{prop:conway}
+  Let $S$ denote twice the area of $\triangle ABC$. Then
+  \begin{align*}
+    S^2 &= \SAB+\SBC+\SCA, \\
+    &= (bc)^2-\SA^2,\\
+    &= \SBC+a^2\SA, \\
+    &= \tfrac{1}{2}(a^2\SA+b^2\SB+c^2\SC).
+  \end{align*}
+  In particular,
+  \[
+    a^2\SA + b^2\SB - c^2\SC = 2\SAB.
+  \]
+\end{proposition}
+\begin{proof}
+  Recall that
+  \[
+    S=bc\sin A,\qquad \SA=bc\cos A, \qquad
+    b^2=\SC+\SA,\qquad c^2=\SA+\SB.
+  \]
+  Hence
+  \[
+    S^2
+    =b^2c^2(1-\cos^2 A)
+    =\boxed{b^2c^2-\SA^2}
+    =(\SC+\SA)(\SA+\SB)-\SA^2
+    =\boxed{\SAB+\SBC+\SCA.}
+  \]
+  Next, using \(\SB+\SC=a^2\), the first identity gives
+  \[
+    S^2
+    =\SAB+\SBC+\SCA
+    =\SBC+\SA(\SB+\SC)
+    =\boxed{\SBC+a^2\SA.}
+  \]
+  Cyclically,
+  \[
+    S^2=\SBC+a^2\SA,\qquad
+    S^2=\SCA+b^2\SB,\qquad
+    S^2=\SAB+c^2\SC.
+  \]
+  Summing these three equalities and using the first identity once more,
+  \[
+    3S^2
+    =(\SAB+\SBC+\SCA)+(a^2\SA+b^2\SB+c^2\SC)
+    =S^2+a^2\SA+b^2\SB+c^2\SC.
+  \]
+  Therefore
+  \[
+    \boxed{S^2=\frac12(a^2\SA+b^2\SB+c^2\SC).}
+  \]
+  Also, 
+  \[
+    a^2\SA + b^2\SB - c^2\SC = 2S - 2c^2\SC = 2\SAB.
+  \]
+\end{proof}
+
+One quickly notices that terms such as $a^2\SA$ and $\SAB$ appear
+in the coordinates of the circumcenter and the
+orthocenter.
+
+\begin{definition}[Directed Conway Quantity]
+  If $S$ again denotes twice the area of $\triangle ABC$, define
+  \[
+    S_\theta = S\cot\theta,
+  \]
+  where the angle $\theta$ is directed modulo $180\dg$. The special case
+  $\theta=\angle A$ recovers
+  \[
+    \SA = \frac{b^2+c^2-a^2}{2}.
+  \]
+\end{definition}
+
+With this notation, we have the following occasionally useful result.
+
+\begin{theorem}[Conway's Formula]\label{thm:conway}
+  Let $P \notin BC$ be an arbitrary point.  If $\beta = \dang PBC$ and
+  $\gamma = \dang BCP$, then
+  \[
+    P = \bigl(-a^2 : \SC + S_\gamma : \SB + S_\beta\bigr).
+  \]
+\end{theorem}
+\begin{proof}
+  \[
+    \frac{[PCA]}{[PBC]}
+      = \frac{b \cdot PC\sin(C+\gamma)}{a \cdot (-PB\sin\beta)}
+      = -\frac{b\sin(C+\gamma)}{a\sin\gamma}
+      = -\frac{ab(\cos C+\sin C\cot\gamma)}{a^2}
+      = \frac{\SC+S_\gamma}{-a^2}.
+  \]
+  Similarly
+  \[
+    \frac{[PAB]}{[PBC]} = \frac{\SB+S_\beta}{-a^2}
+  \]
+  Therefore
+  \[
+    P = \bigl([PBC]:[PCA]:[PAB]\bigr)
+      = \bigl(-a^2 : \SC + S_\gamma : \SB + S_\beta\bigr).
+  \]
+\end{proof}
+% ══════════════════════════════════════════════════════════════════
+\section{Aha! Inner Product}
+% ══════════════════════════════════════════════════════════════════
+Note: we don't have length and angle in general projective coordinates.
+In this section, we develop the notion of distance and direction through the
+use of inner products. This gives us a distance formula, and hence a circle formula,
+as well as a formula for the distance between two lines.
+
+\begin{definition*}[Displacement Vector]
+  Let $P = (p_1,p_2,p_3)$ and $Q = (q_1,q_2,q_3)$ be normalized points.
+  Their \alert{displacement vector} is
+  \[
+    \overrightarrow{PQ} = (q_1-p_1,\ q_2-p_2,\ q_3-p_3).
+  \]
+  In particular, if $\overrightarrow{PQ} = (x,y,z)$ then $x+y+z = 0$.
+\end{definition*}
+We can translate the circumcenter $O$ to the zero
+vector $\mathbf{0}$. For a normalized point $P=(x,y,z)$, this causes no trouble
+because
+\[
+  P - O = x(A-O) + y(B-O) + z(C-O)
+\]
+and $x+y+z = 1$.
+
+\begin{lemma*}[Inner Product via the Circumcenter]
+  Suppose two vectors can be written as
+  \[
+    \vec u = x_1\overrightarrow{OA} + y_1\overrightarrow{OB} + z_1\overrightarrow{OC},
+    \qquad
+    \vec v = x_2\overrightarrow{OA} + y_2\overrightarrow{OB} + z_2\overrightarrow{OC}.
+  \]
+  Then
+  \begin{align*}
+    \vec u \cdot \vec v
+      ={}& R^2(x_1+y_1+z_1)(x_2+y_2+z_2) \\
+      &- \frac12\Bigl(
+        a^2(y_1z_2+z_1y_2)
+        + b^2(z_1x_2+x_1z_2)
+        + c^2(x_1y_2+y_1x_2)
+      \Bigr).
+  \end{align*}
+\end{lemma*}
+\begin{proof}
+  Since \(OA=OB=OC=R\), we have
+  \[
+    \overrightarrow{OA}\cdot\overrightarrow{OA}
+    = \overrightarrow{OB}\cdot\overrightarrow{OB}
+    = \overrightarrow{OC}\cdot\overrightarrow{OC}
+    = R^2.
+  \]
+  Also, by the Law of Cosines in \(\triangle AOB\), \(\triangle BOC\), and
+  \(\triangle COA\),
+  \[
+    \overrightarrow{OA}\cdot\overrightarrow{OB} = R^2-\frac{c^2}{2},\qquad
+    \overrightarrow{OB}\cdot\overrightarrow{OC} = R^2-\frac{a^2}{2},\qquad
+    \overrightarrow{OC}\cdot\overrightarrow{OA} = R^2-\frac{b^2}{2}.
+  \]
+  Therefore
+  \begin{align*}
+    \vec u \cdot \vec v
+      ={}& R^2(x_1x_2+y_1y_2+z_1z_2) \\
+      &+ \left(R^2-\frac{c^2}{2}\right)(x_1y_2+y_1x_2) \\
+      &+ \left(R^2-\frac{a^2}{2}\right)(y_1z_2+z_1y_2) \\
+      &+ \left(R^2-\frac{b^2}{2}\right)(z_1x_2+x_1z_2),
+  \end{align*}
+  which factors into the stated expression.
+\end{proof}
+
+\begin{remark*}
+  The first term cancels out if one of $\vec u, \vec v$ is a displacement vector.
+\end{remark*}
+
+Our first major result is the distance formula.
+
+\begin{theorem}[Distance Formula]\label{thm:barydist}
+  Let $\overrightarrow{PQ} = (x,y,z)$ be a displacement vector.  Then
+  \[
+    PQ^2 = -a^2 yz - b^2 zx - c^2 xy.
+  \]
+\end{theorem}
+\begin{proof}
+  Apply the circumcenter inner-product formula to
+  \[
+    \vec u = \vec v = \overrightarrow{PQ}
+    = x\overrightarrow{OA}+y\overrightarrow{OB}+z\overrightarrow{OC}.
+  \]
+  Since $x+y+z=0$ for a displacement vector, the \(R^2\)-term vanishes and
+  we obtain
+  \[
+    PQ^2
+    = \overrightarrow{PQ}\cdot\overrightarrow{PQ}
+    = -\frac12\bigl(2a^2yz+2b^2zx+2c^2xy\bigr)
+    = -a^2 yz - b^2 zx - c^2 xy.
+  \]
+\end{proof}
+
+\begin{theorem}[Barycentric Circle]\label{thm:barycircle}
+  The general equation of a circle is
+  \[
+    -a^2 yz - b^2 zx - c^2 xy + (ux + vy + wz)(x+y+z) = 0
+  \]
+  for reals $u,v,w$.
+\end{theorem}
+\begin{proof}
+  Assume the circle has center $(j,k,l)$ and radius $r$. Then applying the
+  distance formula, we see that the circle is given by
+  \[
+    -a^2(y-k)(z-l) - b^2(z-l)(x-j) - c^2(x-j)(y-k) - r^2 = 0.
+  \]
+  Expand everything, and homogenized constant terms with $x+y+z = 1$. We have
+  \[
+    -a^2 yz - b^2 zx - c^2 xy + (ux+vy+wz)(x+y+z) = 0.
+  \]
+\end{proof}
+\begin{lemma}[Barycentric Power of a Point]\label{lem:barypow}
+  Let $\omega$ be the circle given by
+  $-a^2yz - b^2zx - c^2xy + (x+y+z)(ux+vy+wz) = 0$.
+  For any normalized point $P = (x,y,z)$,
+  \[
+    \mathrm{Pow}_\omega(P) = -a^2yz - b^2zx - c^2xy + (x+y+z)(ux+vy+wz).
+  \]
+\end{lemma}
+\begin{proof}
+  By the proof of \Cref{thm:barycircle}, the circle equation can be rewritten as
+  \[
+    OP^2-r^2 = -a^2yz - b^2zx - c^2xy +(x+y+z)(ux+vy+wz),
+  \]
+  where \(O\) is the center of \(\omega\) and \(r\) its radius. 
+
+  For a triple \((tx:ty:tz)\), the power scales
+  by \(t^2\).
+\end{proof}
+\begin{lemma}[Barycentric Radical Axis]\label{lem:baryradax}
+  Suppose two non-concentric circles are given by
+  \begin{align*}
+    \omega_1 &: -a^2yz - b^2zx - c^2xy + (x+y+z)(u_1x+v_1y+w_1z) = 0,\\
+    \omega_2 &: -a^2yz - b^2zx - c^2xy + (x+y+z)(u_2x+v_2y+w_2z) = 0.
+  \end{align*}
+  Their radical axis is $(u_1-u_2)x + (v_1-v_2)y + (w_1-w_2)z = 0$.
+\end{lemma}
+\begin{proof}
+  Just set the powers equal to each other and remark $x+y+z \ne 0$. Notice
+  that this equation is homogeneous.
+\end{proof}
+
+\begin{definition}[Barycentric Conic]\label{def:baryconic}
+  A general conic in barycentric coordinates has equation
+  \[
+    Ayz + Bzx + Cxy + (ux+vy+wz)(x+y+z) = 0
+  \]
+  for real numbers \(A,B,C,u,v,w\), not all zero. If we write
+  \(L_\infty\colon x+y+z=0\) for the line at infinity, then this has the
+  shape
+  \[
+    (\text{conic through }A,B,C) + (L_\infty)(\text{line}) = 0.
+  \]
+  Indeed, the first three terms vanish at \(A=(1,0,0)\), \(B=(0,1,0)\), and
+  \(C=(0,0,1)\).
+\end{definition}
+
+\begin{proposition}[Type of a Barycentric Conic]\label{prop:baryconic-type}
+  Assume
+  \[
+    \mathcal C\colon Ayz + Bzx + Cxy + (ux+vy+wz)(x+y+z) = 0
+  \]
+  is a nondegenerate real conic, and
+  \(
+    \Delta = A^2+B^2+C^2-2AB-2BC-2CA,
+  \)\\
+  then
+  \begin{align*}
+    \Delta < 0 &\iff \mathcal C \text{ is an ellipse},\\
+    \Delta = 0 &\iff \mathcal C \text{ is a parabola},\\
+    \Delta > 0 &\iff \mathcal C \text{ is a hyperbola}.
+  \end{align*}
+Also, $A:B:C = a^2:b^2:c^2 \iff \mathcal C \text{ is a circle}.$
+\end{proposition}
+\begin{proof}
+  On the line at infinity we have \(x+y+z=0\), so \(z=-x-y\). Substituting
+  into the equation of \(\mathcal C\), the linear-factor term disappears and
+  we get
+  \[
+    Ay(-x-y) + B(-x-y)x + Cxy = 0,
+  \]
+  which simplifies to
+  \[
+    Bx^2 + (A+B-C)xy + Ay^2 = 0.
+  \]
+  The discriminant is exactly \((A+B-C)^2 - 4AB
+           = A^2+B^2+C^2-2AB-2BC-2CA\).
+\end{proof}
+\begin{proposition}[Barycentric Circumcircle]\label{lem:barycircumcircle}
+  The circumcircle of the reference triangle has equation
+  $a^2 yz + b^2 zx + c^2 xy = 0$.\\
+  A circumconic of the reference triangle has equation
+  $A yz + B zx + C xy = 0$.
+  \textbf{Hint}: \HintRef{h7.5}
+\end{proposition}
+\begin{example}[Bary也有配極]\label{ex:tangent-circ}
+  The tangent to $(ABC)$ at $A$ is given by $b^2 z + c^2 y = 0$.
+\end{example}
+
+
+\begin{theorem}[Barycentric Perpendiculars]\label{thm:baryperp}
+  Let $\overrightarrow{MN} = (x_1,y_1,z_1)$ and $\overrightarrow{PQ} = (x_2,y_2,z_2)$
+  be displacement vectors. Then $MN \perp PQ$ if and only if
+  \[
+    0 = a^2(z_1y_2 + y_1z_2) + b^2(x_1z_2 + z_1x_2) + c^2(y_1x_2 + x_1y_2).
+  \]
+\end{theorem}
+\begin{theorem}[Generalized Perpendicularity]\label{thm:baryperpgen}
+  Suppose $\overrightarrow{MN} = x_1\overrightarrow{OA} + y_1\overrightarrow{OB} +
+  z_1\overrightarrow{OC}$ and $\overrightarrow{PQ} = x_2\overrightarrow{OA} +
+  y_2\overrightarrow{OB} + z_2\overrightarrow{OC}$ with either $x_1+y_1+z_1=0$
+  or $x_2+y_2+z_2=0$. Then $MN \perp PQ$ if and only if
+  \[
+    0 = a^2(z_1y_2+y_1z_2) + b^2(x_1z_2+z_1x_2) + c^2(y_1x_2+x_1y_2).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Perpendicularity is equivalent to
+  \[
+    \overrightarrow{MN}\cdot\overrightarrow{PQ} = 0,
+  \]
+  Apply the circumcenter inner-product formula to
+  \[
+    \overrightarrow{MN}
+    = x_1\overrightarrow{OA}+y_1\overrightarrow{OB}+z_1\overrightarrow{OC},
+    \qquad
+    \overrightarrow{PQ}
+    = x_2\overrightarrow{OA}+y_2\overrightarrow{OB}+z_2\overrightarrow{OC}.
+  \]
+  Since one of them is a displacement vector, the \(R^2\)-term vanishes, and
+  \[
+    \overrightarrow{MN}\cdot\overrightarrow{PQ}
+    = -\frac12\Bigl(
+      a^2(y_1z_2+z_1y_2)
+      + b^2(z_1x_2+x_1z_2)
+      + c^2(x_1y_2+x_2y_1)
+    \Bigr).
+  \]
+  Therefore \(\overrightarrow{MN}\cdot\overrightarrow{PQ}=0\) if and only if
+  \[
+    0 = a^2(y_1z_2+z_1y_2) + b^2(z_1x_2+x_1z_2) + c^2(x_1y_2+x_2y_1).
+  \]
+\end{proof}
+If $\overrightarrow{MN} = x_1\overrightarrow{OA} + y_1\overrightarrow{OB} +
+  z_1\overrightarrow{OC}$ and $x_1+y_1+z_1\neq0$, 
+  we call $(x_1,y_1,z_1)$ a \alert{pseudo displacement vector}.
+
+
+\begin{problem}\label{prob:perpBC}
+  Consider a displacement vector $\overrightarrow{PQ} = (x_1,y_1,z_1)$.  Show that
+  $PQ \perp BC$ if and only if $0 = a^2(z_1 - y_1) + x_1(c^2 - b^2)$.
+\end{problem}
+
+\begin{lemma}[Barycentric Perpendicular Bisector]\label{lem:baryperpbis}
+  The perpendicular bisector of $BC$ has equation
+  $0 = a^2(z - y) + x(c^2 - b^2)$.
+\end{lemma}
+
+\begin{example}[Bary配極]\label{ex:tangent-circ2}
+  The tangent to $(ABC)$ at $A$ is given by $b^2 z + c^2 y = 0$.
+\end{example}
+\begin{proof}
+  Let $P = (x,y,z)$ be a point on the tangent and assume as usual that
+  $O = \mathbf{0}$. The displacement vector $\overrightarrow{PA}$ is
+  \[
+    \overrightarrow{PA} = (x-1,y,z).
+  \]
+  We can also use the pseudo displacement vector
+  \[
+    \overrightarrow{OA} = 1\cdot \overrightarrow{OA} + 0\cdot\overrightarrow{OB} +
+    0\cdot\overrightarrow{OC} = (1,0,0).
+  \]
+  Substituting $(x_1,y_1,z_1) = (x-1,y,z)$ and $(x_2,y_2,z_2) = (1,0,0)$ into
+  \Cref{thm:baryperpgen} yields the result.
+\end{proof}
+
+
+
+% ══════════════════════════════════════════════════════════════════
+\section{How Good is the Bary?}
+% ══════════════════════════════════════════════════════════════════
+There are many synthetic properties in this problem, 
+you missed them because you are stupid. Here comes a
+more practical question: is barycentric coordinates the right tool here?
+What is a good choice of reference triangle?
+
+\begin{example}[Shortlist 2011/G6]\label{ex:sl2011g6}
+  Let $ABC$ be a triangle with $AB = AC$ and let $D$ be the midpoint of
+  $AC$.  The angle bisector of $\angle BAC$ intersects $(DBC)$ at the point $E$ 
+  inside $\triangle ABC$.  The line $BD$ intersects $(AEB)$ 
+  in two points $B$ and $F$.  The lines $AF$ and
+  $BE$ meet at a point $I$, and the lines $CI$ and $BD$ meet at a point $K$.
+  Show that $I$ is the incenter of triangle $KAB$.
+\end{example}
+
+%% FIGURE 7.5A
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \coordinate (O) at (0.0,-2.005357);
+  \def\R{3.006308}
+  \def\Raefb{4.645105}
+  \coordinate (A) at (0.0,3.4);
+  \coordinate (B) at (-3.0,-2.2);
+  \coordinate (C) at (3.0,-2.2);
+  \coordinate (D) at (1.5,0.6);
+  \coordinate (Dp) at (-1.5,0.6);
+  \coordinate (E) at (0.0,1.000951);
+  \coordinate (F) at (-1.197008,-1.078138);
+  \coordinate (I) at (-0.897134,0.043723);
+  \coordinate (K) at (-0.116412,-0.405767);
+
+  \draw[densely dashed, line width=0.45pt] (O) circle (\R);
+  \draw[line width=0.95pt] (A) -- (B);
+  \draw[line width=0.95pt] (A) -- (C);
+  \draw[dotted, line width=0.35pt] (B) -- (C);
+  \draw[line width=0.45pt] (B) -- (D);
+  \draw[line width=0.45pt] (A) -- (F);
+  \draw[line width=0.45pt] (B) -- (E);
+  \draw[line width=0.45pt] (C) -- (I);
+  \draw[densely dashed, line width=0.35pt]
+    (A) arc[start angle=14.965305, end angle=-71.322485, radius=\Raefb];
+  \draw[dotted, line width=0.35pt] (Dp) -- (D);
+
+  \foreach \Pt in {A,B,C,D,Dp,E,F,I,K}
+    \filldraw (\Pt) circle (1.2pt);
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[left] at (Dp) {$D'$};
+  \node[above right] at (E) {$E$};
+  \node[below] at (F) {$F$};
+  \node[left] at (I) {$I$};
+  \node[below right] at (K) {$K$};
+\end{tikzpicture}
+\figcaption{IMO Shortlist 2011, Problem G6 (\Cref{ex:sl2011g6}).}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii To utilize angle bisectoes $BI$ and $AE$ and lots of points on $BD.$ 
+    \ii Use barycentrics on $\triangle ABD$, not on $\triangle ABC$.
+    \ii Compute $E$ first. In these coordinates, the two circles still pass
+    through two reference vertices, so their equations stay clean, and $E$ turns
+    out to be the incenter of $\triangle ABD$.
+    \ii $F$ should be known after we have $A,E,B$, then $\frac{BF}{FD}$ is known, 
+    and $AD = DF.$ (HA! Chicken Attack!)
+    \ii Compute $I = AF \cap BE.$ Just two cevians.
+    \ii Compute $K$, of course. $DK\cdot DB = DA^2$. Ask a kid in mid high to finish the rest.
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+  Take barycentric
+  coordinates on $\triangle ABD$. Set $A = (1,0,0)$, $B = (0,1,0)$, and
+  $D = (0,0,1)$, and let $a = BD$, $b = AD$, and $c = AB = 2b$ even it's weird. Since
+  \(D\) is the midpoint of \(AC\), we have
+  \[
+    C=(-1,0,2).
+  \]
+
+  First find \(E\). The angle bisector of \(\angle BAD\) meets \(BD\) in the
+  ratio \(AB:AD=c:b\), so its equation is
+  \[
+    cy-bz=0.
+  \]
+  By the barycentric circle formula, a circle through \(B\) and \(D\) has
+  equation
+  \[
+    -a^2yz-b^2zx-c^2xy+ux(x+y+z)=0.
+  \]
+  Requiring it to pass through \(C=(-1,0,2)\) gives \(u=2b^2\). Hence
+  \((DBC)\) is
+  \[
+    -a^2yz-b^2zx-c^2xy+2b^2x(x+y+z)=0.
+  \]
+  Put \(E=(x:b:c)\) on the angle bisector. Substituting into this circle and
+  using \(c=2b\), we get
+  \[
+    0
+    =
+    -a^2bc-b^2cx-c^2xb+2b^2x(x+b+c)
+    =
+    2b^2(x^2-a^2).
+  \]
+  Since \(E\) is inside the triangle, \(x=a\), and therefore
+  \[
+    E=(a:b:c).
+  \]
+  In particular, \(E\) is the incenter of \(\triangle ABD\).
+
+  Next find \(F\). A circle through \(A\) and \(B\) has equation
+  \[
+    -a^2yz-b^2zx-c^2xy+wz(x+y+z)=0.
+  \]
+  Substituting \(E=(a:b:c)\) and using \(c=2b\) gives \(w=ab\), so \((AEB)\)
+  is
+  \[
+    -a^2yz-b^2zx-c^2xy+abz(x+y+z)=0.
+  \]
+  Since \(F\) lies on \(BD\), write \(F=(0:y:z)\). Substitution gives
+  \[
+    0
+    =
+    -a^2yz+abz(y+z)
+    =
+    z\bigl(-a^2y+ab(y+z)\bigr).
+  \]
+  The root \(z=0\) gives \(B\). The second intersection satisfies
+  \(abz=a(a-b)y\), hence
+  \[
+    F=(0:b:a-b).
+  \]
+  These two coordinates give
+  \[
+    I = (a(a-b):bc:c(a-b)) = (a(a-b):2b^2:2b(a-b)).
+  \]
+  Hence if $K = (0:y:z)$ then we have
+  \[
+    0 =
+    \begin{vmatrix}
+      0 & y & z \\[4pt]
+      -1 & 0 & 2 \\[4pt]
+      a(a-b) & 2b^2 & 2b(a-b)
+    \end{vmatrix}
+    =
+    \begin{vmatrix}
+      0 & y & z \\[4pt]
+      -1 & 0 & 2 \\[4pt]
+      0 & 2b^2 & 2(a^2-b^2)
+    \end{vmatrix}.
+  \]
+  So $y:z = b^2:(a^2-b^2)$, so
+  \[
+    K = (0:b^2:a^2-b^2).
+  \]
+  It follows immediately that
+  \[
+    DK = \frac{b^2}{a}
+  \]
+  as desired.
+
+  Now remark that
+  \[
+    DK \cdot DB = DA^2 \implies \triangle DAK \sim \triangle DBA
+    \implies \angle FAD = \angle B.
+  \]
+  So $\angle BAK = \angle A - \angle B$. But $\angle EAD = \tfrac12\angle A$
+  and $\angle FAE = \angle FBE = \tfrac12\angle B$ imply
+  \[
+    \angle BAF = \frac{1}{2}(\angle A - \angle B),
+  \]
+  and we are done.
+  You may use angle bisector theorem to finish it once $\overline{AK}$ known.
+\end{soln}
+
+\begin{example}[Pascal's Theorem]\label{ex:pascal}
+  Let $A,B,C,D,E,F$ be six distinct points on a circle $\ell$.  Prove that
+  the three intersections of lines $AB\cap DE$, $BC\cap EF$, and $CD\cap FA$
+  are collinear.
+\end{example}
+
+%% FIGURE 7.8A
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \coordinate (O) at (0,0);
+  \def\R{2.18}
+  \coordinate (A) at (-1.669977,1.401277);
+  \coordinate (D) at (-2.168058,-0.227872);
+  \coordinate (B) at (-0.265675,-2.163751);
+  \coordinate (F) at (1.620056,-1.458705);
+  \coordinate (C) at (1.828302,1.187313);
+  \coordinate (E) at (0.673657,2.073303);
+  \coordinate (X) at (-1.303892,0.471916);
+  \coordinate (Y) at (1.186337,0.159955);
+  \coordinate (Z) at (-0.482497,0.369016);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.45pt] (A) -- (B);
+  \draw[line width=0.45pt] (D) -- (E);
+  \draw[line width=0.45pt] (B) -- (C);
+  \draw[line width=0.45pt] (E) -- (F);
+  \draw[line width=0.45pt] (C) -- (D);
+  \draw[line width=0.45pt] (F) -- (A);
+  \draw[line width=0.3pt] (X) -- (Y);
+
+  \foreach \Pt in {A,B,C,D,E,F}
+    \filldraw (\Pt) circle (1.15pt);
+
+  \node[above left] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[left] at (D) {$D$};
+  \node[above] at (E) {$E$};
+  \node[right] at (F) {$F$};
+\end{tikzpicture}
+\figcaption{Pascal's theorem (or one case thereof).}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Use reference triangle $\triangle ACE$, then 
+    all the other six points are intersections of cevians.
+    \ii Write
+    \[
+      B=(x_1:y_1:z_1),\quad D=(x_2:y_2:z_2),\quad F=(x_3:y_3:z_3)
+    \]
+    on the circumcircle $(ACE)$, so each point satisfies
+    \[
+      -a^2y_iz_i-b^2z_ix_i-c^2x_iy_i=0.
+    \]
+    \ii Compute the three intersections explicitly:
+    \[
+      AB \cap ED = \left(\frac{x_2}{y_2} : 1 : \frac{z_1}{y_1}\right),
+      \quad
+      EF \cap CB = \left(1 : \frac{y_3}{x_3} : \frac{z_1}{x_1}\right),
+    \]
+    \[
+      CD \cap AF = \left(\frac{x_2}{z_2} : \frac{y_3}{z_3} : 1\right).
+    \]
+    \ii The partial goal is now a collinearity determinant. Rewrite the
+    circle condition as
+    \[
+      a^2\cdot\frac1{x_i}+b^2\cdot\frac1{y_i}+c^2\cdot\frac1{z_i}=0,
+    \]
+    and compare the resulting determinant with the one above.
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+  Use barycentric coordinates with respect to \(\triangle ACE\). Let
+  \(a=CE\), \(b=EA\), and \(c=AC\), and set
+  \[
+    A=(1,0,0),\qquad C=(0,1,0),\qquad E=(0,0,1).
+  \]
+  Write
+  \[
+    B = (x_1:y_1:z_1),\qquad
+    D = (x_2:y_2:z_2),\qquad
+    F = (x_3:y_3:z_3)
+  \]
+  on the circumcircle \((ACE)\). By the barycentric equation of the
+  circumcircle,
+  \[
+    -a^2y_iz_i-b^2z_ix_i-c^2x_iy_i=0,
+    \qquad i=1,2,3.
+  \]
+
+  We compute the three intersections. On \(AB\) we have \(y:z=y_1:z_1\),
+  while on \(ED\) we have \(x:y=x_2:y_2\). Taking \(y=1\), this gives
+  \[
+    AB \cap ED = \left(\frac{x_2}{y_2} : 1 : \frac{z_1}{y_1}\right).
+  \]
+  Similarly (you know why \(\triangle ACE\), huh), 
+  \[
+    CD \cap AF = \left(\frac{x_2}{z_2} : \frac{y_3}{z_3} : 1\right),
+    \qquad
+    EF \cap CB = \left(1 : \frac{y_3}{x_3} : \frac{z_1}{x_1}\right).
+  \]
+  Therefore the required collinearity is equivalent to
+  \[
+    \begin{vmatrix}
+      1 & \dfrac{y_3}{x_3} & \dfrac{z_1}{x_1} \\[10pt]
+      \dfrac{x_2}{y_2} & 1 & \dfrac{z_1}{y_1} \\[10pt]
+      \dfrac{x_2}{z_2} & \dfrac{y_3}{z_3} & 1
+    \end{vmatrix}
+    =0.
+  \]
+ Dividing the circle equation by \(x_iy_iz_i \neq 0\), we get
+  \[
+    a^2\cdot\frac1{x_i}
+    +b^2\cdot\frac1{y_i}
+    +c^2\cdot\frac1{z_i}=0,
+    \qquad i=1,2,3.
+  \]
+  Since this system has nontrivial solutions
+  \[
+    \begin{pmatrix}
+      \dfrac1{x_1} & \dfrac1{y_1} & \dfrac1{z_1} \\[10pt]
+      \dfrac1{x_2} & \dfrac1{y_2} & \dfrac1{z_2} \\[10pt]
+      \dfrac1{x_3} & \dfrac1{y_3} & \dfrac1{z_3}
+    \end{pmatrix}
+    \begin{pmatrix}
+      a^2 \\[10pt]
+      b^2 \\[10pt]
+      c^2 
+    \end{pmatrix}
+    = 0.
+  \]
+  We obtain
+  \[
+    \begin{vmatrix}
+      \dfrac1{x_1} & \dfrac1{y_1} & \dfrac1{z_1} \\[10pt]
+      \dfrac1{x_2} & \dfrac1{y_2} & \dfrac1{z_2} \\[10pt]
+      \dfrac1{x_3} & \dfrac1{y_3} & \dfrac1{z_3}
+    \end{vmatrix}
+    =0.
+  \]
+  Finally,
+  \[
+    \begin{vmatrix}
+      1 & \dfrac{y_3}{x_3} & \dfrac{z_1}{x_1} \\[10pt]
+      \dfrac{x_2}{y_2} & 1 & \dfrac{z_1}{y_1} \\[10pt]
+      \dfrac{x_2}{z_2} & \dfrac{y_3}{z_3} & 1
+    \end{vmatrix}
+    =
+    x_2z_1y_3
+    \begin{vmatrix}
+      \dfrac1{x_1} & \dfrac1{y_1} & \dfrac1{z_1} \\[10pt]
+      \dfrac1{x_2} & \dfrac1{y_2} & \dfrac1{z_2} \\[10pt]
+      \dfrac1{x_3} & \dfrac1{y_3} & \dfrac1{z_3}
+    \end{vmatrix}.
+  \]
+  The right-hand side is \(0\), so the three intersection points are
+  collinear.
+\end{soln}
+
+\begin{example}\label{ex:bary-incircles}
+  Let $ABC$ be a triangle and $D$ a point on $BC$.  Let $I_1$ and $I_2$
+  denote the incenters of $\triangle ABD$ and $\triangle ACD$, respectively.
+  Lines $BI_2$ and $CI_1$ meet at $K$.  Prove that $K$ lies on $AD$ if and
+  only if $AD$ is the angle bisector of $\angle A$.
+\end{example}
+
+%% FIGURE 7.8B
+\begin{center}
+\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (A) at (-0.5,4.7);
+  \coordinate (B) at (-2.7,0.0);
+  \coordinate (C) at (3.8,0.0);
+  \coordinate (D) at (0.218062,0.0);
+  \coordinate (Ione) at (-1.024084,1.066110);
+  \coordinate (Itwo) at (1.201417,1.144665);
+  \coordinate (K) at (0.092517,0.819799);
+  \def\rone{1.066110}
+  \def\rtwo{1.144665}
+
+  \draw[line width=0.85pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.45pt] (A) -- (D);
+  \draw[line width=0.5pt] (Ione) circle (\rone);
+  \draw[line width=0.5pt] (Itwo) circle (\rtwo);
+  \draw[line width=0.45pt] (B) -- (Itwo);
+  \draw[line width=0.45pt] (C) -- (Ione);
+
+  \foreach \Pt in {A,B,C,D,Ione,Itwo,K}
+    \filldraw (\Pt) circle (1.2pt);
+
+  \node[above left] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above] at (Ione) {$I_1$};
+  \node[above right] at (Itwo) {$I_2$};
+  \node[above right] at (K) {$K$};
+\end{tikzpicture}
+\figcaption{Using barycentric coordinates to tame incircles.}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Use reference triangle $\triangle ABC$. The condition \(K\in AD\) is a
+    cevian condition, so these coordinates fit naturally.
+    \ii Locate \(I_2\) as the intersection of two angle bisectors: the
+    \(C\)-bisector, and the line \(DI_2\). $I_1$ is similar, don't reinvent the wheel.
+    \ii Let $d=AD$, $p=CD$, $q=BD$, and let $C_1=DI_2 \cap AC$. By the angle
+    bisector theorem,
+    \[
+      C_1=(p:0:d).
+    \]
+    This gives
+    \[
+      I_2=(ap:bp:ad+bq),
+      \qquad
+      I_1=(aq:ad+cp:cq).
+    \]
+    \ii Hence
+    \[
+      K=(apq:p(ad+cp):q(ad+bq)).
+    \]
+    Requiring \(K\in AD\) gives \(cp=bq\), which is exactly the
+    angle-bisector theorem for \(AD\).
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+  Use barycentric coordinates with respect to $\triangle ABC$. Put $AD = d$,
+  $CD = p$, $BD = q$.
+
+  Let ray $DI_2$ meet $AC$ at $C_1$. By the angle-bisector theorem in
+  \(\triangle ACD\),
+  \[
+    C_1=(p:0:d),
+    \qquad
+    D=(0:p:q).
+  \]
+  Since \(I_2\) also lies on the \(C\)-angle bisector, write
+  \(I_2=(a:b:t)\). The collinearity of \(C_1,D,I_2\) gives
+  \[
+    \begin{vmatrix}
+      p & 0 & d \\[4pt]
+      0 & p & q \\[4pt]
+      a & b & t
+    \end{vmatrix}
+    = 0
+    \implies
+    t = \frac{ad+bq}{p},
+  \]
+  which yields
+  \[
+    I_2 = (ap : bp : ad+bq).
+  \]
+
+  The same computation in \(\triangle ABD\) gives
+  \[
+    I_1 = (aq : ad+cp : cq).
+  \]
+  Therefore
+  \[
+    K=BI_2\cap CI_1=(apq : p(ad+cp) : q(ad+bq)).
+  \]
+
+  A point on \(AD\) has its last two coordinates in the ratio \(p:q\). Hence
+  \(K\in AD\) if and only if
+  \[
+    \frac{p}{q} = \frac{p(ad+cp)}{q(ad+bq)}.
+  \]
+  This is equivalent to \(cp=bq\), i.e.
+  \[
+    \frac{BD}{DC}=\frac{q}{p}=\frac{c}{b}=\frac{AB}{AC}.
+  \]
+  By the angle-bisector theorem, \(AD\) is the
+  angle bisector of \(\angle A\).
+\end{soln}
+
+\begin{example}[USAMO 2008/2]\label{ex:usamo2008p2}
+  Let $ABC$ be an acute, scalene triangle, and let $M,N,P$ be the midpoints
+  of $BC, CA, AB$, respectively.  Let the perpendicular bisectors of $AB$
+  and $AC$ intersect ray $AM$ in points $D$ and $E$, and let lines $BD$ and
+  $CE$ intersect in point $F$, inside $\triangle ABC$.  Prove that $A,N,F,P$
+  lie on one circle.
+\end{example}
+
+%% FIGURE 7.8C
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \coordinate (Oc) at (-0.2,2.5375);
+  \def\Rc{1.803859}
+  \coordinate (A) at (-0.9,4.2);
+  \coordinate (B) at (-3.0,0.0);
+  \coordinate (C) at (4.0,0.0);
+  \coordinate (M) at (0.5,0.0);
+  \coordinate (N) at (1.55,2.1);
+  \coordinate (P) at (-1.95,2.1);
+  \coordinate (F) at (-0.6375,0.7875);
+  \coordinate (D) at (0.15,1.05);
+  \coordinate (E) at (0.29,0.63);
+
+  \draw[densely dotted, line width=0.45pt] (Oc) circle (\Rc);
+  \draw[line width=0.85pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.45pt] (A) -- (M);
+  \draw[line width=0.45pt] (B) -- (F) -- (D);
+  \draw[line width=0.45pt] (C) -- (F) -- (E);
+  \draw[line width=0.45pt] (P) -- (D);
+  \draw[line width=0.45pt] (N) -- (E);
+  \foreach \Pt in {A,B,C,M,N,P,D,E,F}
+    \filldraw (\Pt) circle (1.15pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (M) {$M$};
+  \node[above left] at (P) {$P$};
+  \node[above right] at (N) {$N$};
+  \node[above right] at (D) {$D$};
+  \node[below left] at (E) {$E$};
+  \node[above left] at (F) {$F$};
+\end{tikzpicture}
+\figcaption{Show that $A$, $N$, $F$, $P$ are concyclic.}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Use reference triangle $\triangle ABC$. This is mostly a clean
+    computation, but there are two nontrivial moves.
+    \ii First compute the points on ray $AM$:
+    \[
+      D=(2\SA:c^2:c^2),
+      \qquad
+      E=(2\SA:b^2:b^2).
+    \]
+    Therefore
+    \[
+      F=BD \cap CE=(2\SA:b^2:c^2).
+    \]
+    \ii Do not test the cyclicity of $A,N,F,P$ directly. Instead reflect $A$
+    across $F$ and. The important partial conclusion is
+    \[
+      2F-A=(-a^2:2b^2:2c^2).
+    \]
+    \ii Show this reflected point lies on $(ABC)$. That is cleaner.
+  \end{walk}
+\end{walkthrough}
+
+\begin{soln}
+  Use barycentric coordinates with respect to \(\triangle ABC\). Since
+  \(M=(0:1:1)\), every point on \(AM\) has the form
+  \[
+    (t:1:1).
+  \]
+
+  We first locate \(D\). The perpendicular bisector of \(AB\) has equation
+  \[
+    c^2(y-x)+(b^2-a^2)z=0.
+  \]
+  Substituting \(D=(t:1:1)\), we get
+  \[
+    c^2(1-t)+b^2-a^2=0,
+    \qquad
+    t=\frac{b^2+c^2-a^2}{c^2}=\frac{2\SA}{c^2}.
+  \]
+  Hence
+  \[
+    D=(2\SA:c^2:c^2).
+  \]
+  Similarly, 
+  \[
+    E=(2\SA:b^2:b^2).
+  \]
+
+  Now compute \(F=BD\cap CE\). The line \(BD\) has equation
+  \[
+    c^2x=2\SA z,
+  \]
+  and the line \(CE\) has equation
+  \[
+    b^2x=2\SA y.
+  \]
+  Therefore
+  \[
+    F=(2\SA:b^2:c^2).
+  \]
+
+  Let \(G\) be the reflection of \(A\) across \(F\), so \(F\) is the midpoint
+  of \(AG\). Since \(F=(2\SA:b^2:c^2)\), and
+  \(2\SA=b^2+c^2-a^2\), we obtain
+  \[
+    G=2F-A=(-a^2:2b^2:2c^2).
+  \]
+  Check that \(G\) lies on the circumcircle of \(\triangle ABC\):
+  \[
+    a^2(2b^2)(2c^2)
+    +b^2(2c^2)(-a^2)
+    +c^2(-a^2)(2b^2)
+    =0.
+  \]
+
+  Finally, apply the homothety centered at \(A\) with ratio \(\frac12\).
+  It sends
+  \[
+    B\mapsto P,\qquad C\mapsto N,\qquad G\mapsto F.
+  \]
+  Hence the circumcircle \((ABC)\) is sent to the circle through
+  \(A,P,N,F\). Therefore \(A,N,F,P\) are concyclic.
+\end{soln}
+
+\begin{example}[USA TSTST 2011/4]\label{ex:tstst2011p4}
+  Acute triangle $ABC$ is inscribed in circle $\omega$.  Let $H$ and $O$
+  denote its orthocenter and circumcenter.  Let $M,N$ be the midpoints of
+  $AB,AC$.  Rays $MH$ and $NH$ meet $\omega$ at $P,Q$.  Lines $MN$ and
+  $PQ$ meet at $R$.  Prove that $OA \perp RA$.
+\end{example}
+
+%% FIGURE 7.8D
+\begin{center}
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \coordinate (O) at (0.582995,0.401269);
+  \def\R{2.1782}
+  \coordinate (A) at (0.0,2.5);
+  \coordinate (B) at (-1.4,-0.5);
+  \coordinate (C) at (2.4,-0.8);
+  \coordinate (H) at (-0.165990,0.397462);
+  \coordinate (M) at (-0.7,1.0);
+  \coordinate (N) at (1.2,0.85);
+  \coordinate (P) at (1.557243,-1.546908);
+  \coordinate (Q) at (-1.545874,-0.059679);
+  \coordinate (R) at (-4.359754,1.288928);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.85pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.45pt] (R) -- (A);
+  \draw[line width=0.45pt] (R) -- (N);
+  \draw[line width=0.45pt] (M) -- (P);
+  \draw[line width=0.45pt] (Q) -- (N);
+  \draw[line width=0.45pt] (R) -- (P);
+
+  \foreach \Pt in {A,B,C,M,N,H,P,Q,R}
+    \filldraw (\Pt) circle (1.15pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above left] at (M) {$M$};
+  \node[above] at (N) {$N$};
+  \node[below] at (H) {$H$};
+  \node[below right] at (P) {$P$};
+  \node[below left] at (Q) {$Q$};
+  \node[left] at (R) {$R$};
+\end{tikzpicture}
+\figcaption{Show that $RA$ is a tangent.}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Step back before computing. Once \(P\) and \(Q\) are known,
+    intersecting \(MN\) and \(PQ\) and proving tangency is manageable; the
+    real obstacle is to find \(P\) and \(Q\) cleanly.
+    \ii First write down the line equations. Since
+    \(M=(1:1:0)\), \(N=(1:0:1)\), and
+    \(H=(\SBC:\SCA:\SAB)\),
+    \[
+      MH\colon \SAB(x-y)+(\SCA-\SBC)z=0,
+    \]
+    \[
+      NH\colon \SCA(z-x)+(\SBC-\SAB)y=0.
+    \]
+    \ii Use the reflected points \(P'\) and \(Q'\) only as known roots. For
+    instance, \(P'\), the reflection of \(H\) across \(M\), is
+    \[
+      P'=(a^2\SA:b^2\SB:-\SAB),
+    \]
+    and lies on \((ABC)\). Thus after writing \(P=(x:y:-\SAB)\), the line
+    equation gives \(y=x+\SBC-\SCA\), and the circumcircle equation gives a
+    quadratic in \(x\) with one known root.
+    \ii Vieta gives
+    \[
+      P=(\SBC(\SB-\SA):-\SCA(\SB-\SA):c^2\SAB),
+    \]
+    and similarly
+    \[
+      Q=(\SBC(\SC-\SA):b^2\SCA:-\SAB(\SC-\SA)).
+    \]
+    Then compare \(PQ\) with the tangent point
+    \[
+      R'=(b^2-c^2:b^2:-c^2)
+    \]
+    on line \(MN\).
+  \end{walk}
+\end{walkthrough}
+
+%% FIGURE 7.8E
+\begin{center}
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \coordinate (O) at (0.582995,0.401269);
+  \def\R{2.1782}
+  \coordinate (A) at (0.0,2.5);
+  \coordinate (B) at (-1.4,-0.5);
+  \coordinate (C) at (2.4,-0.8);
+  \coordinate (H) at (-0.165990,0.397462);
+  \coordinate (M) at (-0.7,1.0);
+  \coordinate (N) at (1.2,0.85);
+  \coordinate (P) at (1.557243,-1.546908);
+  \coordinate (Q) at (-1.545874,-0.059679);
+  \coordinate (Pp) at (-1.234010,1.602538);
+  \coordinate (Qp) at (2.565990,1.302538);
+
+  \draw[line width=0.55pt] (O) circle (\R);
+  \draw[line width=0.85pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.45pt] (M) -- (P);
+  \draw[line width=0.45pt] (Q) -- (N);
+  \draw[line width=0.45pt] (B) -- (C);
+  \draw[densely dotted, line width=0.35pt] (Pp) -- (M);
+  \draw[densely dotted, line width=0.35pt] (N) -- (Qp);
+
+  \foreach \Pt in {A,B,C,M,N,H,P,Q,Pp,Qp}
+    \filldraw (\Pt) circle (1.15pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[left] at (M) {$M$};
+  \node[above] at (N) {$N$};
+  \node[below] at (H) {$H$};
+  \node[below] at (P) {$P$};
+  \node[left] at (Q) {$Q$};
+  \node[left] at (Pp) {$P'$};
+  \node[right] at (Qp) {$Q'$};
+\end{tikzpicture}
+\figcaption{Vieta jumping, anyone?}
+\end{center}
+
+\begin{soln}
+  Use barycentric coordinates with respect to \(\triangle ABC\). We have
+  \[
+    M=(1:1:0),\qquad N=(1:0:1),
+    \qquad H=(\SBC:\SCA:\SAB).
+  \]
+  Therefore
+  \[
+    MH\colon
+    \begin{vmatrix}
+      x&y&z\\
+      1&1&0\\
+      \SBC&\SCA&\SAB
+    \end{vmatrix}=0,
+  \]
+  or
+  \[
+    \boxed{\SAB(x-y)+(\SCA-\SBC)z=0.}
+  \]
+  Similarly,
+  \[
+    \boxed{NH\colon \SCA(z-x)+(\SBC-\SAB)y=0.}
+  \]
+
+  Now find \(P=MH\cap (ABC)\), other than the point already on the
+  circumcircle. The reflection of \(H\) across \(M\) is
+  \[
+    P'
+    =
+    (\SAB+\SCA:\SAB+\SBC:-\SAB)
+    =
+    (a^2\SA:b^2\SB:-\SAB),
+  \]
+  and \(P'\in(ABC)\). Since \(P'\) has third coordinate \(-\SAB\), write the
+  other intersection in the same scale as
+  \[
+    P=(x:y:-\SAB).
+  \]
+  The line equation of \(MH\) gives
+  \[
+    y=x+\SBC-\SCA.
+  \]
+  The circumcircle equation is
+  \[
+    a^2yz+b^2zx+c^2xy=0.
+  \]
+  Substituting \(z=-\SAB\) and \(y=x+\SBC-\SCA\), we get a quadratic in \(x\).
+  \alert{One root is the \(x\)-coordinate of \(P'\)}, namely \(a^2\SA\). By Vieta, the
+  other root is
+  \[
+    x=-\frac{\SBC(\SB-\SA)}{c^2}.
+  \]
+  Then
+  \[
+    y=\frac{\SCA(\SB-\SA)}{c^2}.
+  \]
+  Multiplying the triple by \(-c^2\), we obtain
+  \[
+    P=(\SBC(\SB-\SA):-\SCA(\SB-\SA):c^2\SAB).
+  \]
+  Equivalently, after dividing the coordinates by \(\SABC\),
+  \[
+    P=
+    \left(
+      \frac{\SB-\SA}{\SA}:
+      -\frac{\SB-\SA}{\SB}:
+      \frac{c^2}{\SC}
+    \right).
+  \]
+
+  The computation for \(Q\) is the same, but now we use the line \(NH\). The
+  reflected point is
+  \[
+    Q'=(a^2\SA:-\SCA:c^2\SC),
+  \]
+  so write \(Q=(x:-\SCA:z)\). The equation of \(NH\) gives
+  \[
+    z=x+\SBC-\SAB.
+  \]
+  Substituting into the circumcircle equation and using Vieta with the known
+  root \(x=a^2\SA\), we get
+  \[
+    Q=(\SBC(\SC-\SA):b^2\SCA:-\SAB(\SC-\SA)).
+  \]
+  Again dividing by \(\SABC\), we may use
+  \[
+    Q=
+    \left(
+      \frac{\SC-\SA}{\SA}:
+      \frac{b^2}{\SB}:
+      -\frac{\SC-\SA}{\SC}
+    \right).
+  \]
+
+  Now locate the point where the tangent at \(A\) meets \(MN\). Since
+  \[
+    MN\colon x-y-z=0
+  \]
+  and the tangent at \(A\) is
+  \[
+    b^2z+c^2y=0,
+  \]
+  this point is
+  \[
+    R'=(b^2-c^2:b^2:-c^2).
+  \]
+
+  It remains to prove \(P,Q,R'\) are collinear. Use the scaled coordinates of
+  \(P,Q\) above. Since \(ABC\) is acute, \(\SA,\SB,\SC\ne0\), so we may also
+  multiply the three determinant columns by \(\SA,\SB,\SC\). Thus it is enough
+  to check
+  \[
+    \begin{vmatrix}
+      \SB-\SA & \SA-\SB & c^2\\
+      \SC-\SA & b^2 & \SA-\SC\\
+      \SA(b^2-c^2) & b^2\SB & -c^2\SC
+    \end{vmatrix}
+    =0.
+  \]
+  Using \(b^2=\SA+\SC\) and \(c^2=\SA+\SB\), the determinant equals
+  \[
+    (\SB-\SA)(\SA+\SC)
+    \bigl[
+      -\SA(\SB+\SC)
+      -\SB(\SC-\SA)
+      +\SC(\SA+\SB)
+    \bigr]
+    =0.
+  \]
+  Hence \(P,Q,R'\) are collinear. Since \(R'\in MN\) as well, the intersection
+  \(R=MN\cap PQ\) is exactly \(R'\). Therefore \(RA\) is the tangent to
+  \((ABC)\) at \(A\), so \(OA\perp RA\).
+\end{soln}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Polynomial Degree Trick}
+
+Sometimes the calculation is not meant to be finished directly. If a point
+or a line depends on one parameter \(t\), barycentric coordinates often turn
+the desired statement into
+\[
+  F(t)=0
+\]
+for some polynomial \(F\).  Once we know \(\deg F\le d\), it is enough to
+check \(d+1\) convenient values of \(t\), because a nonzero polynomial of
+degree at most \(d\) cannot have more than \(d\) roots.
+
+The recipe is:
+\begin{enumerate}
+  \ii Parametrize the moving object, for example
+  \(S(t)=(\alpha(t):\beta(t):\gamma(t))\).
+  \ii Translate the target into a determinant, a Ceva condition, a circle
+  equation, or a power equality.
+  \ii Clear denominators carefully, and record a degree bound for the
+  resulting polynomial \(F(t)\).
+  \ii Check enough special positions. Pick positions where the geometry
+  collapses into something obvious: a vertex, a midpoint, the centroid, the
+  orthocenter, a point at infinity, or a symmetric case.
+\end{enumerate}
+
+For instance, suppose \(S\) moves on a fixed line and the three cevians
+we care about have traces
+\[
+  X(t)=(0:Y_1(t):Z_1(t)),\quad
+  Y(t)=(X_2(t):0:Z_2(t)),\quad
+  Z(t)=(X_3(t):Y_3(t):0),
+\]
+where all six coordinate functions have degree at most \(2\).  The
+concurrence condition is
+\[
+  Y_1(t)Z_2(t)X_3(t)=Z_1(t)X_2(t)Y_3(t).
+\]
+Thus, after moving everything to one side, we get a polynomial of degree at
+most \(6\).  So seven good choices of \(S\) prove the identity for every
+position of \(S\).
+
+This is not a replacement for understanding the geometry. It is more like a
+legal escape hatch: when the family is low-degree and the special cases are
+honest, the polynomial does the bookkeeping for us.
+\begin{example}[OTIS: USA TST 2015/6]
+  Let \(ABC\) be a non-equilateral triangle, and let \(M_a,M_b,M_c\) be
+  the midpoints of \(BC,CA,AB\), respectively. Let \(S\) move on the Euler
+  line. If \(X,Y,Z\) are the second intersections of
+  \(M_aS,M_bS,M_cS\) with the nine-point circle, prove that
+  \(AX,BY,CZ\) are concurrent.
+\end{example}
+\begin{soln}
+
+  Let \(N\) be the nine-point center and \(R\) the circumradius of
+  \(\triangle ABC\). Suppose
+  \[
+    S=(\alpha(s),\beta(s),\gamma(s)),
+    \qquad \alpha(s)+\beta(s)+\gamma(s)=1,
+  \]
+  where \(s\) is an affine parameter on the Euler line. Since \(S\) moves on
+  a \alert{line}, \(\alpha,\beta,\gamma\) are linear functions of \(s\).
+
+  Write
+  \[
+    \vec X=(1-t_a)\vec M_a+t_a\vec S.
+  \]
+  Since \(X\) lies on the nine-point circle,
+  \[
+    \frac14R^2=\lvert \vec X-\vec N\rvert^2.
+  \]
+  But \(M_a\) also lies on the nine-point circle, so
+  \(\lvert \vec M_a-\vec N\rvert^2=\frac14R^2\).  After subtracting, we get
+  \[
+    t_a
+    =
+    -\frac{2(\vec M_a-\vec N)\cdot(\vec S-\vec M_a)}
+    {\lvert \vec S-\vec M_a\rvert^2}.
+  \]
+  Hence \(t_a=f_a(s)/g_a(s)\), where \(f_a\) is linear and \(g_a\) is
+  quadratic. Therefore
+  \[
+    X
+    =
+    \bigl(
+      2f_a\alpha:
+      g_a-f_a+2f_a\beta:
+      g_a-f_a+2f_a\gamma
+    \bigr),
+  \]
+  so the coordinates of \(X\) are quadratic polynomials in \(s\). The same is
+  true for \(Y\) and \(Z\).
+
+  Now apply Ceva to \(AX,BY,CZ\). After clearing denominators, the
+  concurrence condition becomes one polynomial equation in \(s\) of degree
+  at most \(6\). Thus it is enough to check seven positions of \(S\):
+  \begin{itemize}
+    \ii \(S=N\). Then \(AX,BY,CZ\) are the altitudes.
+    \ii \(S=G\), the centroid. Then \(AX,BY,CZ\) are the medians.
+    \ii The two intersections of the Euler line with the nine-point circle.
+    Then \(S=X=Y=Z\).
+    \ii The three intersections of the Euler line with
+    \(M_aM_b,M_bM_c,M_cM_a\). In each case, two of the cevians already meet at
+    a vertex, and the third passes through the same point.
+  \end{itemize}
+  These seven checks force the degree-\(\le6\) polynomial to be identically
+  zero, so the concurrence holds for every \(S\) on the Euler line.
+\end{soln}
+
+
+% ══════════════════════════════════════════════════════════════════
+\section{When (Not) to Use Barycentric Coordinates}
+% ══════════════════════════════════════════════════════════════════
+
+Barycentric coordinates shine when one triangle quietly controls the picture:
+its vertices carry the important lines, its sides carry the important ratios,
+and its centers or areas appear naturally.
+
+\begin{itemize}
+  \item Cevian: If several important lines pass
+  through the vertices of one triangle, choose that triangle as the reference
+  triangle and let line equations do the work.
+  \item Centers: Points such as \(G,I,H,K,O\) often have clean barycentric forms.
+  \item Intersections of lines, collinearity, and concurrence usually become
+  determinant computations, especially after the configuration is rewritten in
+  cevian language.
+  \item Symmetry in the vertices, or a final target involving ratios, lengths,
+  or areas, is a good sign.
+  \item Fewer moving points means cleaner algebra. Once too many points need
+  coordinates, the computation starts to fight back.
+\end{itemize}
+
+There are also warning signs.
+
+\begin{itemize}
+  \item Many unrelated circles are suspicious. Radical axes and powers can
+  still be efficient, but raw circle equations often bloat quickly.
+  \item A circle through three arbitrary points or arbitrary circumcenters
+  \item Pure angle conditions need translation first. Sine law, angle bisector
+  theorem, isogonal conjugacy, or length ratios are the usual bridges.
+\end{itemize}
+
+\clearpage
+\section{Practice Problems}
+
+% ══════════════════════════════════════════════════════════════════
+
+\begin{problem}\label{prob:bary-incenter-median}
+  In triangle $ABC$, the perimeter is $100$. Let $I$ be its incenter and let
+  $M$ be the midpoint of $BC$. Through $I$, draw the line parallel to $AB$,
+  meeting the median $AM$ at $P$. If
+  \[
+    PA:PM=7:3,
+  \]
+  find the length of $AB$.
+\end{problem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80,font=\small]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (8,0);
+  \coordinate (M) at (4,0);
+  \coordinate (A) at (5.5,4.3301);
+  \coordinate (P) at (4.45,1.2990);
+  \coordinate (I) at (5.00,1.7321);
+  \coordinate (Q) at (3.57,0.6062);
+  \coordinate (R) at (5.77,2.3382);
+
+  \draw[line width=0.62pt] (A)--(B)--(C)--cycle;
+  \draw[line width=0.52pt] (A)--(M);
+  \draw[blue!72!black,line width=0.62pt] (Q)--(R);
+
+  \draw[line width=0.45pt] (1.95,0.08)--(2.05,-0.08);
+  \draw[line width=0.45pt] (5.95,0.08)--(6.05,-0.08);
+  \node[blue!72!black,right] at (5.55,2.20) {$PI\parallel AB$};
+
+  \foreach \Pt in {A,B,C,M,P,I}
+    \filldraw (\Pt) circle (1.35pt);
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (M) {$M$};
+  \node[left] at (P) {$P$};
+  \node[right] at (I) {$I$};
+  \node[left] at ($(A)!0.50!(P)$) {$7$};
+  \node[left] at ($(P)!0.50!(M)$) {$3$};
+\end{tikzpicture}
+
+\figcaption{The line through the incenter parallel to $AB$ meets the median $AM$ at $P$.}
+\end{center}
+
+\vfill
+\clearpage
+
+\begin{problem}\label{lem:bary731}
+  Let $ABC$ be a triangle with altitude $AL$ and let $M$ be the midpoint of
+  $AL$.  If $K$ is the symmedian point of $\triangle ABC$, prove that $KM$
+  bisects $BC$.
+  \textbf{Hints}: \HintRef{h7.6}~\HintRef{h7.6b}
+\end{problem}
+
+\vfill
+\begin{problem}\label{prob:nagelline}
+  Let $I$ and $G$ denote the incenter and centroid of $\triangle ABC$ and
+  let $N$ denote the Nagel point.  Prove that $I,G,N$ are collinear and
+  $NG = 2GI$.
+  \textbf{Hints}: \HintRef{h7.7}~\HintRef{h7.7b}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[IMO 2014/4]\label{prob:imo2014p4}
+  Let $P$ and $Q$ be on segment $BC$ of an acute triangle $ABC$ such that
+  $\angle PAB = \angle BCA$ and $\angle CAQ = \angle ABC$.  Let $M$ and $N$
+  be the points on $AP$ and $AQ$, respectively, such that $P$ is the midpoint
+  of $AM$ and $Q$ is the midpoint of $AN$.  Prove that the intersection of
+  $BM$ and $CN$ is on the circumference of triangle $ABC$.
+  \textbf{Hints}: \HintRef{h7.8}~\HintRef{h7.8b}~\HintRef{h7.8c}
+\end{problem}
+
+\vfill
+\begin{problem}[EGMO 2013/1]\label{prob:egmo2013p1}
+  The side $BC$ of $\triangle ABC$ is extended beyond $C$ to $D$ so that
+  $CD = BC$.  The side $CA$ is extended beyond $A$ to $E$ so that $AE = 2CA$.
+  Prove that if $AD = BE$, then $\triangle ABC$ is right-angled.
+  \textbf{Hint}: \HintRef{h7.9}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[ELMO Shortlist 2013]\label{prob:elmosol2013}
+  In $\triangle ABC$, a point $D$ lies on line $BC$.  The circumcircle of
+  $ABD$ meets $AC$ at $F$ (other than $A$), and the circumcircle of $ADC$
+  meets $AB$ at $E$ (other than $A$).  Prove that as $D$ varies, the
+  circumcircle of $AEF$ always passes through a fixed point other than $A$,
+  and that this point lies on the median from $A$ to $BC$.
+  \textbf{Hints}: \HintRef{h7.10}~\HintRef{h7.10b}
+\end{problem}
+
+\vfill
+\begin{problem}[IMO 2012/1]\label{prob:imo2012p1}
+  Given $\triangle ABC$ the point $J$ is the center of the excircle opposite
+  $A$.  This excircle is tangent to side $BC$ at $M$, and to lines $AB$ and
+  $AC$ at $K$ and $L$, respectively.  Lines $LM$ and $BJ$ meet at $F$, and
+  lines $KM$ and $CJ$ meet at $G$.  Let $S$ be the intersection of $AF$ and
+  $BC$, and let $T$ be the intersection of $AG$ and $BC$.  Prove that $M$ is
+  the midpoint of $ST$.
+  \textbf{Hints}: \HintRef{h7.11}~\HintRef{h7.11b}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Shortlist 2001/G1]\label{prob:sl2001g1}
+  Let $A_1$ be the center of the square inscribed in acute triangle $ABC$
+  with two vertices on side $BC$.  Points $B_1, C_1$ are defined similarly
+  for inscribed squares with two vertices on sides $AC$ and $AB$.  Prove
+  that lines $AA_1, BB_1, CC_1$ are concurrent.
+  \textbf{Hints}: \HintRef{h7.12}~\HintRef{h7.12b}
+\end{problem}
+
+\vfill
+\begin{problem}[USA TST 2008/7]\label{prob:ust2008p7}
+  Let $ABC$ be a triangle with $G$ as its centroid.  Let $P$ be a variable
+  point on segment $BC$.  Points $Q$ and $R$ lie on sides $AC$ and $AB$
+  such that $PQ \parallel AB$ and $PR \parallel AC$.  Prove that as $P$
+  varies, the circumcircle of $\triangle AQR$ passes through a fixed point
+  $X$ such that $\angle BAG = \angle CAX$.
+  \textbf{Hints}: \HintRef{h7.13}~\HintRef{h7.13b}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[USAMO 2001/2]\label{prob:usamo2001p2}
+  Let $ABC$ be a triangle and let $\omega$ be its incircle.  Denote by $D_1$
+  and $E_1$ the points where $\omega$ is tangent to sides $BC$ and $AC$.
+  Denote by $D_2$ and $E_2$ the points on sides $BC$ and $AC$ such that
+  $CD_2 = BD_1$ and $CE_2 = AE_1$, and denote by $P$ the intersection of
+  $AD_2$ and $BE_2$.  Circle $\omega$ intersects segment $AD_2$ at two
+  points; the closer one to $A$ is $Q$.  Prove that $AQ = D_2P$.
+  \textbf{Hints}: \HintRef{h7.14}~\HintRef{h7.14b}
+\end{problem}
+
+\vfill
+\begin{problem}[USA TSTST 2012/7]\label{prob:tstst2012p7}
+  Triangle $ABC$ is inscribed in circle $\ell$.  The interior angle bisector
+  of $\angle A$ intersects $BC$ and $\ell$ at $D$ and $L$.  Let $M$ be the
+  midpoint of $BC$.  The circumcircle of $\triangle ADM$ intersects sides
+  $AB$ and $AC$ again at $Q$ and $P$.  Let $N$ be the midpoint of $PQ$ and
+  $H$ the foot of the perpendicular from $L$ to $ND$.  Prove that $ML$ is
+  tangent to the circumcircle of $\triangle HMN$.
+  \textbf{Hints}: \HintRef{h7.15}~\HintRef{h7.15b}~\HintRef{h7.15c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}\label{prob:pq-perp-oi}
+  Let $ABC$ be a triangle with incenter $I$.  Let $P$ and $Q$ denote the
+  reflections of $B$ and $C$ across $CI$ and $BI$, respectively.  Show that
+  $PQ \perp OI$, where $O$ is the circumcenter of $ABC$.
+  \textbf{Hints}: \HintRef{h7.16}~\HintRef{h7.16b}
+\end{problem}
+
+\vfill
+\begin{problem}\label{lem:mixtilinear}
+  Let $ABC$ be a triangle with circumcircle $\ell$ and let $T_A$ denote the
+  tangency point of the $A$-mixtilinear incircle to $\ell$.  Define $T_B$
+  and $T_C$ similarly.  Prove that lines $AT_A, BT_B, CT_C, IO$ are
+  concurrent, where $I$ and $O$ denote the incenter and circumcenter of
+  $\triangle ABC$.
+  \textbf{Hints}: \HintRef{h7.17}~\HintRef{h7.17b}~\HintRef{h7.17c}~\HintRef{h7.17d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[USA December TST for IMO 2012]\label{prob:tstimoaug2012}
+  In acute triangle $ABC$, $\angle A < \angle B$ and $\angle A < \angle C$.
+  Let $P$ be a variable point on side $BC$.  Points $D$ and $E$ lie on
+  sides $AB$ and $AC$, respectively, such that $BP = PD$ and $CP = PE$.
+  Prove that as $P$ moves along $BC$, the circumcircle of $\triangle ADE$
+  passes through a fixed point other than $A$.
+  \textbf{Hints}: \HintRef{h7.18}~\HintRef{h7.18b}~\HintRef{h7.18c}
+\end{problem}
+
+\vfill
+\begin{problem}[Sharygin 2013]\label{prob:sharygin2013}
+  Let $C_1$ be an arbitrary point on side $AB$ of $\triangle ABC$, distinct
+  from $A$ and $B$.  Points
+  $A_1$ and $B_1$ are on rays $BC$ and $AC$ such that $\angle AC_1B_1 =
+  \angle BC_1A_1 = \angle ACB$.  The lines $AA_1$ and $BB_1$ meet at $C_2$.
+  Prove that all lines $C_1C_2$ have a common point.
+  \textbf{Hints}: \HintRef{h7.19}~\HintRef{h7.19b}~\HintRef{h7.19c}~\HintRef{h7.19d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[APMO 2013/5]\label{prob:apmo2013p5}
+  Let $ABCD$ be a quadrilateral inscribed in circle $\omega$, and let $P$
+  be a point on the extension of $AC$ such that $PB$ and $PD$ are tangent
+  to $\omega$.  The tangent at $C$ intersects $PD$ at $Q$ and line $AD$ at
+  $R$.  Let $E$ be the second intersection of $AQ$ and $\omega$.  Prove
+  that $B,E,R$ are collinear.
+  \textbf{Hints}: \HintRef{h7.20}~\HintRef{h7.20b}~\HintRef{h7.20c}
+\end{problem}
+
+\vfill
+\begin{problem}[USAMO 2005/3]\label{prob:usamo2005p3}
+  Let $ABC$ be an acute-angled triangle, and let $P$ and $Q$ be two points
+  on side $BC$.  Construct a point $C_1$ such that the convex quadrilateral
+  $APBC_1$ is cyclic, $QC_1 \parallel CA$, and $C_1$ and $Q$ lie on
+  opposite sides of line $AB$.  Construct $B_1$ similarly.  Prove that
+  $B_1, C_1, P, Q$ lie on a circle.
+  \textbf{Hints}: \HintRef{h7.21}~\HintRef{h7.21b}~\HintRef{h7.21c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Shortlist 2011/G2]\label{prob:sl2011g2}
+  Let $A_1A_2A_3A_4$ be a non-cyclic quadrilateral.  For $1 \le i \le 4$,
+  let $O_i$ and $r_i$ be the circumcenter and circumradius of triangle
+  $A_{i+1}A_{i+2}A_{i+3}$ (indices mod 4).  Prove that
+  \[
+    \sum_{i=1}^{4} \frac{1}{O_iA_i^2 - r_i^2} = 0.
+  \]
+  \textbf{Hints}: \HintRef{h7.22}~\HintRef{h7.22b}~\HintRef{h7.22c}~\HintRef{h7.22d}
+\end{problem}
+
+\vfill
+\begin{problem}[Romania TST 2010]\label{prob:romania2010}
+  Let $ABC$ be a scalene triangle with incenter $I$, and let $A_1, B_1, C_1$
+  be the points of contact of the excircles with sides $BC, CA, AB$.  Prove
+  that the circumcircles of $\triangle AIA_1$, $\triangle BIB_1$,
+  $\triangle CIC_1$ have a common point different from $I$.
+  \textbf{Hints}: \HintRef{h7.23}~\HintRef{h7.23b}~\HintRef{h7.23c}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[ELMO 2012/5]\label{prob:elmo2012p5}
+  Let $ABC$ be an acute triangle with $AB < AC$, and let $D,E$ be points on
+  $BC$ with $BD = CE$ and $D$ between $B$ and $E$.  Suppose there exists a
+  point $P$ inside $ABC$ with $PD \parallel AE$ and $\angle PAB = \angle EAC$.
+  Prove that $\angle PBA = \angle PCA$.
+  \textbf{Hints}: \HintRef{h7.24}~\HintRef{h7.24b}
+\end{problem}
+
+\vfill
+\begin{problem}[USA TST 2004/4]\label{prob:usatst2004p4}
+  Let $ABC$ be a triangle.  Choose $D$ in its interior.  Let $\omega_1$ pass
+  through $B$ and $D$, and $\omega_2$ through $C$ and $D$, such that the
+  other intersection of $\omega_1$ and $\omega_2$ lies on $AD$.  Let
+  $\omega_1, \omega_2$ intersect $BC$ at $E,F$.  Let $X = DF\cap AB$ and
+  $Y = DE\cap AC$.  Show that $XY \parallel BC$.
+  \textbf{Hints}: \HintRef{h7.25}~\HintRef{h7.25b}~\HintRef{h7.25c}~\HintRef{h7.25d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[USA TSTST 2012/2]\label{prob:tstst2012p2}
+  Let $ABCD$ be a quadrilateral with $AC = BD$.  Diagonals $AC$ and $BD$
+  meet at $P$.  Let $\omega_1, O_1$ and $\omega_2, O_2$ be the circumcircle
+  and circumcenter of $\triangle ABP$ and $\triangle CDP$, respectively.
+  Segment $BC$ meets $\omega_1$ and $\omega_2$ again at $S$ and $T$.  Let
+  $M$ and $N$ be the midpoints of minor arcs $\arc{SP}$ (not containing $B$)
+  and $\arc{TP}$ (not containing $C$).  Prove that $MN \parallel O_1O_2$.
+  \textbf{Hints}: \HintRef{h7.26}~\HintRef{h7.26b}~\HintRef{h7.26c}~\HintRef{h7.26d}
+\end{problem}
+
+\vfill
+\begin{problem}[IMO 2004/5]\label{prob:imo2004p5}
+  In convex quadrilateral $ABCD$, diagonal $BD$ bisects neither $\angle ABC$
+  nor $\angle CDA$.  Point $P$ lies inside $ABCD$ with $\angle PBC = \angle DBA$
+  and $\angle PDC = \angle BDA$.  Prove that $ABCD$ is cyclic iff $AP = CP$.
+  \textbf{Hints}: \HintRef{h7.27}~\HintRef{h7.27b}~\HintRef{h7.27c}~\HintRef{h7.27d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[Shortlist 2006/G4]\label{prob:sl2006g4}
+  Let $ABC$ be a triangle with $\angle C < \angle A < 90\dg$.  Select $D$
+  on side $AC$ so that $BD = BA$.  The incircle of $ABC$ is tangent to $AB$
+  and $AC$ at $K$ and $L$.  Let $J$ be the incenter of $\triangle BCD$.
+  Prove that $KL$ bisects $AJ$.
+  \textbf{Hints}: \HintRef{h7.28}~\HintRef{h7.28b}~\HintRef{h7.28c}~\HintRef{h7.28d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\begin{problem}[IMO 2026/2]\label{prob:imo2026p2}
+  Let $ABC$ be a triangle and let points $M$ and $N$ be the midpoints of
+  $AB$ and $AC$, respectively.  Let points $K$ and $L$ be chosen inside
+  triangles $BMC$ and $BNC$, respectively, such that $K$ lies strictly inside
+  triangle $LBA$, and $L$ lies strictly inside triangle $ACK$.  Suppose that
+  \[
+    \angle KBA=\angle ACL,\qquad
+    \angle LBK=\angle LNC,\qquad
+    \angle LCK=\angle BMK.
+  \]
+  Let $O$ be the circumcenter of triangle $AKL$.  Prove that $OM=ON$.
+  \textbf{Hints}: \HintRef{h7.29}~\HintRef{h7.29b}~\HintRef{h7.29c}~\HintRef{h7.29d}
+\end{problem}
+
+\vfill
+\clearpage
+
+\newcommand{\PracticeHintKeyDisplay}[1]{%
+  \expandafter\PracticeHintKeyDisplayAux#1\relax
+}
+\def\PracticeHintKeyDisplayAux h#1.#2\relax{#1.#2}
+\newcommand{\KeyedPracticeHintEntry}[2]{%
+  \begingroup
+  \renewcommand{\thepracticehintctr}{\PracticeHintKeyDisplay{#1}}%
+  \practicehintentry{#1}{#2}%
+  \endgroup
+}
+
+\section*{Hints}
+% ══════════════════════════════════════════════════════════════════
+{\small
+\KeyedPracticeHintEntry{h7.1}{$(\frac{1}{2},\frac{1}{2},0)$, or equivalently $(1:1:0)$.
+The latter is usually easier to work with for computations.}
+\KeyedPracticeHintEntry{h7.2}{The first part follows from \Cref{ch4-thm:isogonal-ratios}.}
+\KeyedPracticeHintEntry{h7.3}{The area of triangle $BIC$ is $\frac{1}{2}ar$.}
+\KeyedPracticeHintEntry{h7.4}{Answer is $(c^2:b^2:c^2)$, up to scaling.}
+\KeyedPracticeHintEntry{h7.5}{Plug in $A=(1,0,0)$ to get $u=0$, then do the same with $B$ and $C$.}
+\KeyedPracticeHintEntry{h7.6}{Write down the relevant points explicitly, then compute the determinant.}
+\KeyedPracticeHintEntry{h7.6b}{One should find $K=(a^2:b^2:c^2)$, the midpoint
+$D=(0:1:1)$ of \(BC\), and $M=(a^2:\SC:\SB)$.}
+\KeyedPracticeHintEntry{h7.7}{Try to compute $N$ directly.}
+\KeyedPracticeHintEntry{h7.7b}{Show that $N=(s-a:s-b:s-c)$.  Normalize coordinates to check $NG=2GI$.}
+\KeyedPracticeHintEntry{h7.8}{Compute the lengths $BP$, $CP$, $BQ$, $CQ$ using similar triangles,
+and then compute all four points directly.}
+\KeyedPracticeHintEntry{h7.8b}{Points $M$ and $N$ can be computed by normalizing coordinates and
+then using \(\vec M=2\vec P-\vec A\) and \(\vec N=2\vec Q-\vec A\).}
+\KeyedPracticeHintEntry{h7.8c}{One should find that the resulting intersection is $(-a^2:2b^2:2c^2)$.}
+\KeyedPracticeHintEntry{h7.9}{Apply \Cref{thm:barydist} directly to $AD = BE$ with reference triangle $ABC$.}
+\KeyedPracticeHintEntry{h7.10}{Let $D=(0:u:v)$ with $u+v=a$ and compute the circles directly.}
+\KeyedPracticeHintEntry{h7.10b}{You are asked to show the fixed point has form $(m:1:1)$.
+Use this to your advantage by computing \(m\) and showing it does not depend on \(u,v\).}
+\KeyedPracticeHintEntry{h7.11}{One can compute the points $K$, $G$, $T$ first, then use symmetry.}
+\KeyedPracticeHintEntry{h7.11b}{One can compute $MS=MT$ explicitly.  Just compute all the points directly.}
+\KeyedPracticeHintEntry{h7.12}{First take the homotheties sending the squares outside the triangle.}
+\KeyedPracticeHintEntry{h7.12b}{Now use Conway's formula (\Cref{thm:conway}).}
+\KeyedPracticeHintEntry{h7.13}{Set $P=(0,s,t)$ with $s+t=1$, then compute directly.}
+\KeyedPracticeHintEntry{h7.13b}{The condition $\angle BAG = \angle CAX$ just means the fixed point
+has the form $(k:b^2:c^2)$ for some $k$; this is a symmedian condition.}
+\KeyedPracticeHintEntry{h7.14}{Do you recognize where the point $D_2$ has to be?}
+\KeyedPracticeHintEntry{h7.14b}{Recall \Cref{ch4-lem:incirc-diam}.}
+\KeyedPracticeHintEntry{h7.15}{The condition ``\(ML\) tangent to \((HMN)\)'' is an abomination;
+perform some simplifying transformations.}
+\KeyedPracticeHintEntry{h7.15b}{Angle chasing can get rid of $H$ and $L$ completely.}
+\KeyedPracticeHintEntry{h7.15c}{It suffices to show $MN \parallel AD$.}
+\KeyedPracticeHintEntry{h7.16}{The use of ``reflection'' in this problem is a little misleading.
+Draw a good diagram and reinterpret the reflected points.}
+\KeyedPracticeHintEntry{h7.16b}{Use \Cref{thm:baryperpgen} to handle the circumcenter.}
+\KeyedPracticeHintEntry{h7.17}{Show without barycentrics that the cevians concur.  Name the
+concurrency point.}
+\KeyedPracticeHintEntry{h7.17b}{\Cref{ch4-lem:mixtilinear} is likely to be very helpful.}
+\KeyedPracticeHintEntry{h7.17c}{The desired concurrency point is the isogonal conjugate of the
+Nagel point.  The calculations can be made very clean.}
+\KeyedPracticeHintEntry{h7.17d}{The determinant can be rewritten so that all terms are degree 2.}
+\KeyedPracticeHintEntry{h7.18}{Find the fixed point first.  A nice diagram helps here.}
+\KeyedPracticeHintEntry{h7.18b}{Use trigonometry to express the lengths $BD$ and $CE$, which
+give the coordinates of all points.}
+\KeyedPracticeHintEntry{h7.18c}{The fixed point is the orthocenter.}
+\KeyedPracticeHintEntry{h7.19}{How do we handle the angle condition?}
+\KeyedPracticeHintEntry{h7.19b}{Let $A_0$ be the intersection of lines $B_1C_1$ and $BC$.}
+\KeyedPracticeHintEntry{h7.19c}{Note that $B_1$ is the intersection of lines $C_1A_0$ and $AC$,
+and check the cyclic quadrilateral.}
+\KeyedPracticeHintEntry{h7.19d}{The fixed point is $K = (2\SB : 2\SA : -c^2)$.}
+\KeyedPracticeHintEntry{h7.20}{There are symmedians in this problem.}
+\KeyedPracticeHintEntry{h7.20b}{Use triangle $ACD$ as the reference triangle.}
+\KeyedPracticeHintEntry{h7.20c}{Now $AE$ and $DB$ are symmedians, so one can compute $B$, $E$.
+In addition, compute \(R\) as the intersection of the tangent at \(C\) and
+the extension of side \(AD\).}
+\KeyedPracticeHintEntry{h7.21}{Rewrite the end condition without circles.}
+\KeyedPracticeHintEntry{h7.21b}{Draw a good diagram.  Which three points look collinear?}
+\KeyedPracticeHintEntry{h7.21c}{Show with computation that $A$, $B_1$, $C_1$ are collinear.  Then
+\[
+  \angle C_1QP=\angle ACP=\angle AB_1P=\angle C_1B_1P.
+\]}
+\KeyedPracticeHintEntry{h7.22}{Power of a point.}
+\KeyedPracticeHintEntry{h7.22b}{Now use \Cref{lem:barypow}.}
+\KeyedPracticeHintEntry{h7.22c}{One choice of reference triangle is $A_1A_2A_3$, with
+$A_4 = (p:q:r)$.}
+\KeyedPracticeHintEntry{h7.22d}{Put $T = a^2qr + b^2rp + c^2pq$ to simplify calculations.}
+\KeyedPracticeHintEntry{h7.23}{Avoid intersecting quadratics.  Find a better way.}
+\KeyedPracticeHintEntry{h7.23b}{Radical axis.}
+\KeyedPracticeHintEntry{h7.23c}{It suffices to show the circles are coaxial; equivalently, that
+they share the same radical axis.  Use \Cref{lem:baryradax}.}
+\KeyedPracticeHintEntry{h7.24}{Isogonal conjugates.}
+\KeyedPracticeHintEntry{h7.24b}{Where does the isogonal conjugate of $P$ lie?}
+\KeyedPracticeHintEntry{h7.25}{Look at all those circles. Can you get them to pass through more vertices?}
+\KeyedPracticeHintEntry{h7.25b}{Pick reference triangle $DEF$, with $a=EF$, $b=FD$, $c=DE$.}
+\KeyedPracticeHintEntry{h7.25c}{There are still degrees of freedom left.  How might we handle
+them?}
+\KeyedPracticeHintEntry{h7.25d}{Let $D_1=(u:m:n)$ and $A=(v:m:n)$, where $D_1$ is the second
+intersection of \(\omega_1\) and \(\omega_2\).  This encodes all conditions.}
+\KeyedPracticeHintEntry{h7.26}{Pick a reference triangle that makes the circles nice.}
+\KeyedPracticeHintEntry{h7.26b}{Use reference triangle $PBC$.}
+\KeyedPracticeHintEntry{h7.26c}{Look for an angle bisector and prove it using barycentrics.}
+\KeyedPracticeHintEntry{h7.26d}{Show that the radical axis bisects $\angle BPC$.
+Use this alongside the arc-midpoint angle bisectors and power of a point to finish.}
+\KeyedPracticeHintEntry{h7.27}{Normally angle conditions are horrible. Why is this one okay?}
+\KeyedPracticeHintEntry{h7.27b}{Isogonal conjugates.}
+\KeyedPracticeHintEntry{h7.27c}{Just use reference triangle $PBD$ to handle the conjugates.}
+\KeyedPracticeHintEntry{h7.27d}{For the setup, put $A=(au:bv:cw)$ and $C=(avw:bwu:cuv)$ and show
+that \(PA=PC\) if and only if there is a common circle.}
+\KeyedPracticeHintEntry{h7.28}{We can compute the angles that $BJ$ makes with $\angle B$.}
+\KeyedPracticeHintEntry{h7.28b}{We can find $J$ by intersecting rays $BJ$ and $CJ$.}
+\KeyedPracticeHintEntry{h7.28c}{You should obtain
+\[
+  J=\left(a\cos\frac{A+B}{2}:b\cos\frac{A+B}{2}:-c\cos\frac{A-B}{2}\right),
+\]
+or something similar.}
+\KeyedPracticeHintEntry{h7.28d}{Dilate $K$ and $L$ and drop into a determinant.}
+\KeyedPracticeHintEntry{h7.29}{Let $X=BK\cap AC$ and $Y=CL\cap AB$.  Translate the
+angle conditions into the cyclic conditions $MYXN$, $XNLB$, and $YMKC$.
+Write $X=(1-u:0:u)$ and $Y=(1-v:v:0)$.}
+\KeyedPracticeHintEntry{h7.29b}{Use the power of $A$ with respect to $(MYXN)$ to get
+$c^2v=b^2u$.  Let $E,F$ be the midpoints of $BY,CX$, and write the circle
+$\Gamma=(AEF)$ using \Cref{thm:barycircle}: 
+\[
+Q_\Gamma=-a^2yz-b^2zx-c^2xy
+ +(x+y+z)\left(\frac{c^2(1-v)}2y+\frac{b^2(1-u)}2z\right).
+\]}
+\KeyedPracticeHintEntry{h7.29c}{Write the equations of $(YMKC)$ and $(XNLB)$ in
+the same form.  Subtract from $Q_\Gamma$ and use \Cref{lem:baryradax}; by
+$c^2v=b^2u$, the resulting radical-axis linear forms vanish identically on
+$BX$ and $CY$.  Thus $K,L\in\Gamma$ without solving for either point.}
+\KeyedPracticeHintEntry{h7.29d}{Evaluate $Q_\Gamma$ at the normalized barycentrics of
+$M=(\tfrac12,\tfrac12,0)$ and $N=(\tfrac12,0,\tfrac12)$.  By
+\Cref{lem:barypow}, the values are $-c^2v/4$ and $-b^2u/4$; they are equal,
+so $M,N$ have equal power with respect to $(AKL)$, which gives $OM=ON$.}
+}
+\newpage
+\section*{Appendix: Linear and Affine Coordinates}
+
+\begin{proof}[Proof of the linear coordinate statement]
+  Let \(v_1,\dots,v_n\) be linearly independent in \(\RR^n\). Form the
+  matrix
+  \[
+    A=\begin{pmatrix} v_1&v_2&\cdots&v_n\end{pmatrix},
+  \]
+  whose columns are \(v_1,\dots,v_n\). Linear independence means that
+  \(Ax=\mathbf 0\) has only the zero solution. Since \(A\) is a square
+  matrix, this is equivalent to \(A\) being invertible. Hence for every
+  \(P\in\RR^n\), the system \(Ax=P\) has a solution
+  \(x=(c_1,\dots,c_n)^T\), and therefore
+  \[
+    P=c_1v_1+\cdots+c_nv_n.
+  \]
+  If
+  \[
+    P=d_1v_1+\cdots+d_nv_n
+  \]
+  as well, subtracting gives
+  \[
+    (c_1-d_1)v_1+\cdots+(c_n-d_n)v_n=\mathbf 0.
+  \]
+  By linear independence, \(c_i=d_i\) for every \(i\). Thus the coefficients
+  are unique.
+\end{proof}
+
+\begin{proof}[Proof of the affine coordinate statement]
+  Let \(P_0,\dots,P_n\) be affinely independent in \(\RR^n\). Then
+  \[
+    P_1-P_0,\dots,P_n-P_0
+  \]
+  are linearly independent. By the linear coordinate statement, every
+  \(P\in\RR^n\) can be written uniquely in the form
+  \[
+    P-P_0=\mu_1(P_1-P_0)+\cdots+\mu_n(P_n-P_0).
+  \]
+  Rearranging gives
+  \[
+    P=(1-\mu_1-\cdots-\mu_n)P_0+\mu_1P_1+\cdots+\mu_nP_n.
+  \]
+  Hence \(P\) is an affine combination of \(P_0,\dots,P_n\). Put
+  \[
+    \lambda_0=1-\mu_1-\cdots-\mu_n,\qquad
+    \lambda_i=\mu_i\quad (1\le i\le n).
+  \]
+  Then \(\lambda_0+\cdots+\lambda_n=1\).
+
+  Conversely, suppose
+  \[
+    P=\lambda_0P_0+\cdots+\lambda_nP_n
+    =\lambda'_0P_0+\cdots+\lambda'_nP_n
+  \]
+  with both coefficient sums equal to \(1\). Subtracting gives
+  \[
+    0=\sum_{i=0}^n(\lambda_i-\lambda'_i)P_i,
+    \qquad
+    \sum_{i=0}^n(\lambda_i-\lambda'_i)=0.
+  \]
+  Therefore
+  \[
+    0=\sum_{i=1}^n(\lambda_i-\lambda'_i)(P_i-P_0).
+  \]
+  Since \(P_1-P_0,\dots,P_n-P_0\) are linearly independent, all
+  \(\lambda_i-\lambda'_i=0\) for \(i\ge1\), and then also
+  \(\lambda_0-\lambda'_0=0\). Thus the affine coefficients are unique.
+\end{proof}
+
+\newpage
+\section*{References}
+
+\begin{enumerate}
+\item Evan Chan, \textit{Euclidean Geometry in Mathematical Olympiads} (EGMO).
+\item 李雙言, \textit{Plane Geometry}, \url{https://lii4.github.io/Plane_Geometry.pdf}.
+\end{enumerate}
+
+\end{document}

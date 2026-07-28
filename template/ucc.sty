@@ -1,0 +1,797 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ucc}[2026/04/21 Shared UCC lecture style]
+
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \PackageError{ucc}{ucc.sty requires XeLaTeX}{Compile this document with xelatex.}
+\fi
+
+% Package options / feature flags.
+% House default: use Yusin's local font setup unless a document explicitly asks
+% for [portablefonts] to trade stylistic consistency for portability.
+\newif\ifucc@hdr
+\newif\ifucc@href
+\newif\ifucc@cleveref
+\newif\ifucc@watermark
+\newif\ifucc@chinese
+\newif\ifucc@portablefonts
+\newif\ifucc@secthm
+\newif\ifucc@darkmodeoption
+\newif\ifucc@classicoperators
+
+\ucc@hdrtrue
+\ucc@hreftrue
+\ucc@clevereftrue
+\ucc@watermarkfalse
+\ucc@chinesetrue
+\ucc@portablefontstrue
+\ucc@secthmfalse
+\ucc@darkmodeoptionfalse
+\ucc@classicoperatorstrue
+
+\DeclareOption{hdr}{\ucc@hdrtrue}
+\DeclareOption{nohdr}{\ucc@hdrfalse}
+\DeclareOption{href}{\ucc@hreftrue}
+\DeclareOption{nohref}{\ucc@hreffalse}
+\DeclareOption{cleveref}{\ucc@clevereftrue}
+\DeclareOption{nocleveref}{\ucc@clevereffalse}
+\DeclareOption{watermark}{\ucc@watermarktrue}
+\DeclareOption{nowatermark}{\ucc@watermarkfalse}
+\DeclareOption{chinese}{\ucc@chinesetrue}
+\DeclareOption{nochinese}{\ucc@chinesefalse}
+\DeclareOption{portablefonts}{\ucc@portablefontstrue}
+\DeclareOption{localfonts}{\ucc@portablefontsfalse}
+\DeclareOption{secthm}{\ucc@secthmtrue}
+\DeclareOption{nosecthm}{\ucc@secthmfalse}
+\DeclareOption{darkmode}{\ucc@darkmodeoptiontrue}
+\DeclareOption{nodarkmode}{\ucc@darkmodeoptionfalse}
+\DeclareOption{classicoperators}{\ucc@classicoperatorstrue}
+\DeclareOption{noclassicoperators}{\ucc@classicoperatorsfalse}
+\ProcessOptions\relax
+
+\makeatletter
+\providecommand{\ChapterNumber}{0}
+\providecommand{\NoteTitleEnglish}{Untitled}
+\providecommand{\NoteTitleChinese}{}
+\providecommand{\NoteDisplayTitle}{Chapter \ChapterNumber\quad \NoteTitleEnglish}
+\providecommand{\NoteHeaderLeft}{\footnotesize\textbf{\NoteTitleEnglish}}
+\providecommand{\NoteHeaderRight}{}
+\providecommand{\NoteEpigraphText}{}
+\providecommand{\NoteEpigraphAuthor}{}
+\providecommand{\NoteEpigraphSize}{\scriptsize}
+\@ifundefined{NoteEpigraphWidth}{%
+  \newlength{\NoteEpigraphWidth}%
+  \setlength{\NoteEpigraphWidth}{30ex}%
+}{}
+\providecommand{\NoteEpigraphTextBox}[1]{\parbox{\NoteEpigraphWidth}{\raggedright #1}}
+\@ifundefined{ifNoteUseEpigraph}{%
+  \newif\ifNoteUseEpigraph
+  \NoteUseEpigraphfalse
+}{}
+\@ifundefined{ifdarkmode}{%
+  \newif\ifdarkmode
+  \darkmodefalse
+}{}
+\ifucc@darkmodeoption
+  \darkmodetrue
+\fi
+
+\ifdefined\showsolutionsflag
+\else
+  \ifdefined\ForceShowAnswers
+    \def\showsolutionsflag{1}
+  \else
+    \def\showsolutionsflag{0}
+  \fi
+\fi
+\newif\ifshowsolutions
+\let\showsolutiontrue\showsolutionstrue
+\let\showsolutionfalse\showsolutionsfalse
+\ifnum\showsolutionsflag=1\relax
+  \showsolutionstrue
+\else
+  \showsolutionsfalse
+\fi
+\newif\ifshowpracticeanswers
+\ifdefined\ForceShowAnswers
+  \showpracticeanswerstrue
+\else
+  \ifshowsolutions
+    \showpracticeanswerstrue
+  \else
+    \showpracticeanswersfalse
+  \fi
+\fi
+
+\RequirePackage{fontspec}
+% Personal choices live in one optional file. The public defaults remain
+% usable when config/ucc-user-config.tex does not exist.
+\providecommand{\UCCMainFont}{Times New Roman}
+\providecommand{\UCCSansFont}{Helvetica}
+\providecommand{\UCCCJKFontPath}{../template/fonts/}
+\providecommand{\UCCCJKFontFile}{NotoSansTC-Regular.ttf}
+\providecommand{\UCCSimplifiedChineseFontPath}{/System/Library/Fonts/Supplemental/}
+\providecommand{\UCCSimplifiedChineseFontFile}{Arial Unicode.ttf}
+\InputIfFileExists{../config/ucc-user-config.tex}{}{\InputIfFileExists{ucc-user-config.tex}{}{}}
+\InputIfFileExists{../config/released-crossrefs.tex}{}{\InputIfFileExists{released-crossrefs.tex}{}{}}
+\newcommand{\ucc@setlocalmainfonts}{%
+  \IfFileExists{../template/fonts/Quicksand-Regular.ttf}{%
+    \setmainfont[
+      Path=../template/fonts/,
+      UprightFont=Quicksand-Regular.ttf,
+      BoldFont=Quicksand-Bold.ttf,
+      ItalicFont=Quicksand-Regular.ttf,
+      BoldItalicFont=Quicksand-Bold.ttf,
+      ItalicFeatures={FakeSlant=0.2},
+      BoldItalicFeatures={FakeSlant=0.2}
+    ]{Quicksand-Regular.ttf}%
+  }{%
+    \IfFontExistsTF{Quicksand}{%
+      \setmainfont[
+        UprightFont=* Regular,
+        BoldFont=* Bold,
+        ItalicFont=* Regular,
+        BoldItalicFont=* Bold,
+        ItalicFeatures={FakeSlant=0.2},
+        BoldItalicFeatures={FakeSlant=0.2}
+      ]{Quicksand}%
+    }{%
+      \IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{\setmainfont{Latin Modern Roman}}%
+    }%
+  }%
+  \IfFileExists{../template/fonts/ComicNeue-Regular.ttf}{%
+    \setsansfont[
+      Path=../template/fonts/,
+      UprightFont=ComicNeue-Regular.ttf,
+      BoldFont=ComicNeue-Bold.ttf,
+      ItalicFont=ComicNeue-Italic.ttf,
+      BoldItalicFont=ComicNeue-BoldItalic.ttf
+    ]{ComicNeue-Regular.ttf}%
+  }{%
+    \IfFontExistsTF{Comic Neue}{%
+      \setsansfont[
+        UprightFont=* Regular,
+        BoldFont=* Bold,
+        ItalicFont=* Italic,
+        BoldItalicFont=* Bold Italic
+      ]{Comic Neue}%
+    }{%
+      \IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Latin Modern Sans}}%
+    }%
+  }%
+}
+\newcommand{\ucc@setportablemainfonts}{%
+  \setmainfont{\UCCMainFont}%
+  \setsansfont{\UCCSansFont}%
+}
+\newcommand{\ucc@setlocalcjkfonts}{%
+  \IfFileExists{../template/fonts/NotoSansTC-Regular.ttf}{%
+    \setCJKmainfont[
+      Path=../template/fonts/,
+      UprightFont=NotoSansTC-Regular.ttf,
+      BoldFont=NotoSansTC-Bold.ttf,
+      ItalicFont=NotoSansTC-Regular.ttf,
+      BoldItalicFont=NotoSansTC-Bold.ttf,
+      ItalicFeatures={FakeSlant=0.2},
+      BoldItalicFeatures={FakeSlant=0.2}
+    ]{NotoSansTC-Regular.ttf}%
+    \setCJKsansfont[
+      Path=../template/fonts/,
+      UprightFont=NotoSansTC-Regular.ttf,
+      BoldFont=NotoSansTC-Bold.ttf,
+      ItalicFont=NotoSansTC-Regular.ttf,
+      BoldItalicFont=NotoSansTC-Bold.ttf,
+      ItalicFeatures={FakeSlant=0.2},
+      BoldItalicFeatures={FakeSlant=0.2}
+    ]{NotoSansTC-Regular.ttf}%
+    \setCJKmonofont[
+      Path=../template/fonts/,
+      UprightFont=NotoSansTC-Regular.ttf,
+      BoldFont=NotoSansTC-Bold.ttf,
+      ItalicFont=NotoSansTC-Regular.ttf,
+      BoldItalicFont=NotoSansTC-Bold.ttf,
+      ItalicFeatures={FakeSlant=0.2},
+      BoldItalicFeatures={FakeSlant=0.2}
+    ]{NotoSansTC-Regular.ttf}%
+  }{%
+    \ucc@setportablecjkfonts
+  }%
+}
+\newcommand{\ucc@setportablecjkfonts}{%
+  \setCJKmainfont[
+    Path=\UCCCJKFontPath,
+    UprightFont=\UCCCJKFontFile,
+    BoldFont=\UCCCJKFontFile,
+    ItalicFont=\UCCCJKFontFile,
+    BoldItalicFont=\UCCCJKFontFile,
+    ItalicFeatures={FakeSlant=0.2},
+    BoldItalicFeatures={FakeSlant=0.2}
+  ]{\UCCCJKFontFile}%
+  \setCJKsansfont[
+    Path=\UCCCJKFontPath,
+    UprightFont=\UCCCJKFontFile,
+    BoldFont=\UCCCJKFontFile,
+    ItalicFont=\UCCCJKFontFile,
+    BoldItalicFont=\UCCCJKFontFile,
+    ItalicFeatures={FakeSlant=0.2},
+    BoldItalicFeatures={FakeSlant=0.2}
+  ]{\UCCCJKFontFile}%
+  \setCJKmonofont[
+    Path=\UCCCJKFontPath,
+    UprightFont=\UCCCJKFontFile,
+    BoldFont=\UCCCJKFontFile,
+    ItalicFont=\UCCCJKFontFile,
+    BoldItalicFont=\UCCCJKFontFile,
+    ItalicFeatures={FakeSlant=0.2},
+    BoldItalicFeatures={FakeSlant=0.2}
+  ]{\UCCCJKFontFile}%
+}
+
+% Shared UCC template defaults.
+% New lecture notes should inherit these defaults through \usepackage{ucc}
+% rather than re-declaring a custom watermark or forcing [portablefonts].
+\providecommand{\UCCDefaultWatermarkText}{UCCGEO Lecture Kit}
+\providecommand{\UCCDefaultWatermarkScale}{0.7}
+\providecommand{\UCCDefaultWatermarkAngle}{45}
+\providecommand{\UCCDefaultWatermarkGray}{0.97}
+
+\ifucc@portablefonts
+  \ucc@setportablemainfonts
+\else
+  \ucc@setlocalmainfonts
+\fi
+
+\ifucc@chinese
+  \RequirePackage{xeCJK}
+  \ifucc@portablefonts
+    \ucc@setportablecjkfonts
+  \else
+    \ucc@setlocalcjkfonts
+  \fi
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+\fi
+
+\newcommand{\ucc@setupzhuyinfont}{%
+  \IfFileExists{../template/fonts/NotoSansCJK.ttc}{%
+    \newfontfamily\ucczhuyinfont[Path=../template/fonts/]{NotoSansCJK.ttc}%
+  }{%
+    \IfFileExists{/Library/Fonts/Arial Unicode.ttf}{%
+      \newfontfamily\ucczhuyinfont[Path=/Library/Fonts/]{Arial Unicode.ttf}%
+    }{%
+      \IfFileExists{/System/Library/Fonts/Supplemental/Arial Unicode.ttf}{%
+        \newfontfamily\ucczhuyinfont[Path=/System/Library/Fonts/Supplemental/]{Arial Unicode.ttf}%
+      }{%
+        \newfontfamily\ucczhuyinfont{Latin Modern Roman}%
+      }%
+    }%
+  }%
+}
+\ucc@setupzhuyinfont
+\providecommand{\zhuyin}[1]{{\ucczhuyinfont #1}}
+\providecommand{\bpmf}[1]{\zhuyin{#1}}
+\providecommand{\zy}[1]{\ifmmode\text{\zhuyin{#1}}\else\zhuyin{#1}\fi}
+\providecommand{\mathzhuyin}[1]{\ensuremath{\text{\zhuyin{#1}}}}
+\providecommand{\zp}[1]{\mathzhuyin{#1}}
+
+\RequirePackage{pgfornament}
+\RequirePackage[dvipsnames,svgnames]{xcolor}
+\ifucc@href
+  \RequirePackage[colorlinks]{hyperref}
+\else
+  \RequirePackage[hidelinks]{hyperref}
+\fi
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage[framemethod=TikZ]{mdframed}
+\RequirePackage[minimal]{yhmath}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathrsfs}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+\RequirePackage{xr-hyper}
+\ifucc@classicoperators
+  \AtBeginDocument{%
+    \SetSymbolFont{operators}{normal}{OT1}{cmr}{m}{n}%
+    \SetSymbolFont{operators}{bold}{OT1}{cmr}{bx}{n}%
+  }
+\fi
+\ifucc@href
+  \hypersetup{
+    linkcolor=RubineRed,
+    citecolor=RubineRed,
+    urlcolor=RubineRed,
+    filecolor=RubineRed
+  }
+\fi
+\ifucc@cleveref
+  \RequirePackage[nameinlink,noabbrev]{cleveref}
+\fi
+\RequirePackage{ulem}
+\normalem
+\DeclareTextFontCommand{\emph}{\color{MidnightBlue}\bfseries}
+\RequirePackage{graphicx}
+\RequirePackage{epigraph}
+\RequirePackage{microtype}
+\RequirePackage{mathtools}
+\RequirePackage{scrlayer-scrpage}
+\RequirePackage{thmtools}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,intersections,angles,quotes,arrows.meta,positioning,fit,backgrounds}
+\ifucc@watermark
+  \RequirePackage{draftwatermark}
+  \SetWatermarkText{\UCCDefaultWatermarkText}
+  \SetWatermarkScale{\UCCDefaultWatermarkScale}
+  \SetWatermarkAngle{\UCCDefaultWatermarkAngle}
+  \SetWatermarkColor[gray]{\UCCDefaultWatermarkGray}
+\fi
+
+\ifdarkmode
+  \pagecolor{black}
+  \color{white}
+\fi
+
+\newcommand{\AC}{\reflectbox{$\texttt{C}$}}
+
+\renewenvironment{proof}[1][\proofname]{\textbf{#1.}\enspace}{\qed\par\bigskip}
+\newlength{\UCCSolutionBlank}
+\setlength{\UCCSolutionBlank}{4.5\baselineskip}
+\newlength{\PracticeAnswerBlank}
+\setlength{\PracticeAnswerBlank}{12em}
+\newcommand{\InsertSolutionBlank}{%
+  \ifshowsolutions
+  \else
+    \par\smallskip
+    \vspace{\UCCSolutionBlank}
+    \vspace{\stretch{1}}
+    \par\medskip
+  \fi
+}
+\newcommand{\practiceblankspace}{%
+  \ifshowpracticeanswers
+  \else
+    \vspace{\PracticeAnswerBlank}%
+  \fi
+}
+% House rule: soln is the default non-proof answer block for exercises and
+% lecture-note examples, so it should not end with a QED square. For genuine
+% proof-style answers, use proof/subproof explicitly instead. In answer-only
+% student versions with ForceShowAnswers, soln shows the short answer and then
+% leaves writing space rather than opening the full derivation.
+\NewDocumentEnvironment{soln}{O{\unskip}+b}
+{%
+  \ifshowsolutions
+    \par\medskip\noindent\textbf{Solution~#1.}\enspace#2\par\bigskip
+  \else
+    \ifshowpracticeanswers
+      \par\medskip\noindent\textbf{Answer~#1.}\enspace#2\par
+    \fi
+    \InsertSolutionBlank
+  \fi
+}
+{}
+\NewDocumentEnvironment{practiceanswer}{+b}
+{%
+  \ifshowpracticeanswers
+    #1%
+  \else
+    \practiceblankspace
+  \fi
+}
+{}
+\NewDocumentEnvironment{solution}{O{\unskip}+b}
+{%
+  \ifshowsolutions
+    \par\medskip\noindent\textbf{Solution~#1.}\enspace#2\par\bigskip
+  \else
+    \InsertSolutionBlank
+  \fi
+}
+{}
+
+\definecolor{UCCSectionRed}{HTML}{C51F4A}
+\colorlet{APSectionRed}{UCCSectionRed}
+\colorlet{SectionRed}{UCCSectionRed}
+\renewcommand*{\sectionformat}{\textcolor{UCCSectionRed}{\S\thesection}\enskip}
+
+\renewcommand{\epigraphsize}{\NoteEpigraphSize}
+\renewcommand{\epigraphwidth}{\the\NoteEpigraphWidth}
+\addtolength{\textheight}{3.14cm}
+
+\clearpairofpagestyles
+\pagestyle{scrheadings}
+\ifucc@hdr
+  \KOMAoptions{headsepline=true}
+  \automark{section}
+  \chead{}
+  \ihead{\NoteHeaderLeft}
+  \ohead{\NoteHeaderRight}
+\else
+  \KOMAoptions{headsepline=false}
+\fi
+\cfoot{\pagemark}
+
+\providecommand{\ol}{\overline}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\half}{\frac{1}{2}}
+\providecommand{\dang}{\measuredangle}
+\providecommand{\CC}{\mathbb{C}}
+\providecommand{\FF}{\mathbb{F}}
+\providecommand{\NN}{\mathbb{N}}
+\providecommand{\PP}{\mathbb{P}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\RP}{\mathbb{RP}}
+\providecommand{\CP}{\mathbb{CP}}
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\ii}{\item}
+\providecommand{\dg}{^\circ}
+\providecommand{\vocab}[1]{\textbf{\color{blue}\sffamily #1}}
+\providecommand{\alert}[1]{\vocab{#1}}
+\providecommand{\important}[1]{\alert{#1}}
+\providecommand{\opname}{\operatorname}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\providecommand{\arc}[1]{\wideparen{#1}}
+\reversemarginpar
+
+\mdfdefinestyle{mdbluebox}{%
+    roundcorner=10pt,
+    linewidth=1pt,
+    skipabove=12pt,
+    innerbottommargin=9pt,
+    skipbelow=2pt,
+    linecolor=blue,
+    nobreak=true,
+    backgroundcolor=TealBlue!5,}
+\declaretheoremstyle[headfont=\sffamily\bfseries\color{MidnightBlue},
+    notefont=\sffamily\bfseries\color{MidnightBlue},
+    mdframed={style=mdbluebox},headpunct={\\[3pt]},postheadspace={0pt}]{thmbluebox}
+\declaretheoremstyle[headfont=\color{blue!40!black}\normalfont,
+    notefont=\color{blue!40!black}\normalfont,
+    bodyfont=\normalfont,
+    mdframed={style=mdbluebox},headpunct={\\[3pt]},postheadspace={0pt}]{thmblueboxdef}
+\mdfdefinestyle{mdredbox}{%
+    linewidth=0.5pt,
+    skipabove=12pt,
+    frametitleaboveskip=5pt,
+    frametitlebelowskip=0pt,
+    skipbelow=2pt,
+    frametitlefont=\bfseries,
+    innertopmargin=4pt,
+    innerbottommargin=8pt,
+    nobreak=true,
+    backgroundcolor=Salmon!5,
+    linecolor=RawSienna,}
+\declaretheoremstyle[headfont=\bfseries\color{RawSienna},
+    notefont=\bfseries\color{RawSienna},
+    mdframed={style=mdredbox},headpunct={\\[3pt]},postheadspace=0pt,]{thmredbox}
+\declaretheoremstyle[headfont=\normalfont\color{RawSienna},
+    notefont=\normalfont\color{RawSienna},
+    bodyfont=\normalfont,
+    mdframed={style=mdredbox},headpunct={\\[3pt]},postheadspace=0pt,]{thmredboxplain}
+\mdfdefinestyle{mdgreenbox}{%
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=ForestGreen,
+    backgroundcolor=ForestGreen!5,}
+\declaretheoremstyle[headfont=\bfseries\sffamily\color{ForestGreen!70!black},
+    notefont=\bfseries\sffamily\color{ForestGreen!70!black},
+    bodyfont=\normalfont,
+    spaceabove=2pt,
+    spacebelow=1pt,
+    mdframed={style=mdgreenbox},headpunct={ --- },]{thmgreenbox}
+\mdfdefinestyle{mdblackbox}{%
+    skipabove=8pt,
+    linewidth=3pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=black,
+    backgroundcolor=RedViolet!5!gray!5,}
+\declaretheoremstyle[headfont=\bfseries,
+    bodyfont=\normalfont\small,
+    spaceabove=0pt,
+    spacebelow=0pt,
+    mdframed={style=mdblackbox}]{thmblackbox}
+\declaretheoremstyle[headfont=\color{blue!40!black}\normalfont,
+    notefont=\color{blue!40!black}\normalfont,
+    spaceabove=8pt,
+    spacebelow=8pt,
+    bodyfont=\normalfont]{baseheadplain}
+\DeclareRobustCommand{\insightheart}{\textcolor{red}{\textbf{$\heartsuit$}}}
+\DeclareRobustCommand{\specialproblemname}{%
+  Problem%
+}
+\mdfdefinestyle{mdpinkbox}{linecolor=RubineRed!85!red,backgroundcolor=LavenderBlush,
+    linewidth=3pt,rightline=false,leftline=true,topline=false,bottomline=false,
+    roundcorner=8pt,innerbottommargin=8pt,innertopmargin=8pt,}
+\declaretheoremstyle[headfont=\bfseries\sffamily\color{RubineRed},
+    notefont=\bfseries\sffamily\color{RubineRed},
+    notebraces={\ }{},
+    bodyfont=\normalfont\color{RubineRed},
+    mdframed={style=mdpinkbox},]{thmpinkbox}
+\mdfdefinestyle{mdspecialproblembox}{%
+    linewidth=0.5pt,
+    skipabove=12pt,
+    frametitleaboveskip=5pt,
+    frametitlebelowskip=0pt,
+    skipbelow=2pt,
+    frametitlefont=\bfseries,
+    innertopmargin=4pt,
+    innerbottommargin=8pt,
+    nobreak=true,
+    backgroundcolor=Salmon!5,
+    linecolor=RubineRed!85!black,}
+\declaretheoremstyle[headfont=\bfseries\color{RubineRed!85!black},
+    notefont=\bfseries\color{RubineRed!85!black},
+    bodyfont=\normalfont,
+    mdframed={style=mdspecialproblembox},
+    headpunct={\\[3pt]},postheadspace=0pt,]{thmspecialproblem}
+
+\ifucc@secthm
+  \declaretheorem[style=thmbluebox,name=Theorem,numberwithin=section]{theorem}
+\else
+  \declaretheorem[style=thmbluebox,name=Theorem]{theorem}
+  \renewcommand{\thetheorem}{\ChapterNumber.\arabic{theorem}}
+\fi
+\declaretheorem[style=thmbluebox,name=Theorem,numbered=no]{theoremnonum}
+\declaretheorem[style=thmbluebox,name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[style=thmbluebox,name=Lemma,numbered=no]{lemmanonum}
+\declaretheorem[style=thmbluebox,name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[style=thmbluebox,name=Corollary,numbered=no]{corollarynonum}
+\declaretheorem[style=thmbluebox,name=Fun Fact,sibling=theorem,numbered=no]{funfact}
+\declaretheorem[style=thmbluebox,name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[style=thmbluebox,name=Proposition,numbered=no]{propositionnonum}
+\declaretheorem[style=thmbluebox,name=Supplement,numbered=no]{supplement}
+\declaretheorem[style=thmgreenbox,name=Claim,sibling=theorem]{claim}
+\declaretheorem[style=thmgreenbox,name=Claim,numbered=no]{claimnonum}
+\declaretheorem[style=thmredbox,name=Problem,sibling=theorem]{problem}
+\declaretheorem[style=thmredbox,name=Problem,numbered=no]{problemnonum}
+\declaretheorem[style=thmspecialproblem,name=\specialproblemname,sibling=theorem]{specialproblem}
+\declaretheorem[style=thmspecialproblem,name=\specialproblemname,numbered=no]{specialproblemnonum}
+\declaretheorem[style=thmredbox,name=Example,sibling=theorem]{example}
+\declaretheorem[style=thmredbox,name=Example,numbered=no]{examplenonum}
+\declaretheorem[style=thmbluebox,name=Definition,sibling=theorem]{definition}
+\declaretheorem[style=thmbluebox,name=Definition,numbered=no]{definitionnonum}
+\declaretheorem[style=thmblackbox,name=Remark,sibling=theorem]{remark}
+\declaretheorem[style=thmblackbox,name=Remark,numbered=no]{remarknonum}
+\declaretheorem[style=thmpinkbox,name=\insightheart,sibling=theorem]{insight}
+\declaretheorem[style=thmpinkbox,name=\insightheart,numbered=no]{insightnonum}
+
+\NewDocumentEnvironment{theorem*}{o}
+  {\IfNoValueTF{#1}{\begin{theoremnonum}}{\begin{theoremnonum}[#1]}}
+  {\end{theoremnonum}}
+\NewDocumentEnvironment{lemma*}{o}
+  {\IfNoValueTF{#1}{\begin{lemmanonum}}{\begin{lemmanonum}[#1]}}
+  {\end{lemmanonum}}
+\NewDocumentEnvironment{corollary*}{o}
+  {\IfNoValueTF{#1}{\begin{corollarynonum}}{\begin{corollarynonum}[#1]}}
+  {\end{corollarynonum}}
+\NewDocumentEnvironment{proposition*}{o}
+  {\IfNoValueTF{#1}{\begin{propositionnonum}}{\begin{propositionnonum}[#1]}}
+  {\end{propositionnonum}}
+\NewDocumentEnvironment{claim*}{o}
+  {\IfNoValueTF{#1}{\begin{claimnonum}}{\begin{claimnonum}[#1]}}
+  {\end{claimnonum}}
+\NewDocumentEnvironment{definition*}{o}
+  {\IfNoValueTF{#1}{\begin{definitionnonum}}{\begin{definitionnonum}[#1]}}
+  {\end{definitionnonum}}
+\NewDocumentEnvironment{problem*}{o}
+  {\IfNoValueTF{#1}{\begin{problemnonum}}{\begin{problemnonum}[#1]}}
+  {\end{problemnonum}}
+\NewDocumentEnvironment{specialproblem*}{o}
+  {\IfNoValueTF{#1}{\begin{specialproblemnonum}}{\begin{specialproblemnonum}[#1]}}
+  {\end{specialproblemnonum}}
+\NewDocumentEnvironment{example*}{o}
+  {\IfNoValueTF{#1}{\begin{examplenonum}}{\begin{examplenonum}[#1]}}
+  {\end{examplenonum}}
+\NewDocumentEnvironment{remark*}{o}
+  {\IfNoValueTF{#1}{\begin{remarknonum}}{\begin{remarknonum}[#1]}}
+  {\end{remarknonum}}
+\NewDocumentEnvironment{insight*}{o}
+  {\IfNoValueTF{#1}{\begin{insightnonum}}{\begin{insightnonum}[#1]}}
+  {\end{insightnonum}}
+
+\makeatletter
+\providecommand*{\theHtheorem}{}
+\providecommand*{\theHlemma}{}
+\providecommand*{\theHcorollary}{}
+\providecommand*{\theHproposition}{}
+\providecommand*{\theHclaim}{}
+\providecommand*{\theHproblem}{}
+\providecommand*{\theHspecialproblem}{}
+\providecommand*{\theHexample}{}
+\providecommand*{\theHdefinition}{}
+\providecommand*{\theHremark}{}
+\providecommand*{\theHinsight}{}
+\renewcommand*{\theHtheorem}{thm.\thetheorem}
+\renewcommand*{\theHlemma}{lem.\thelemma}
+\renewcommand*{\theHcorollary}{cor.\thecorollary}
+\renewcommand*{\theHproposition}{prop.\theproposition}
+\renewcommand*{\theHclaim}{claim.\theclaim}
+\renewcommand*{\theHproblem}{prob.\theproblem}
+\renewcommand*{\theHspecialproblem}{prob.\thespecialproblem}
+\renewcommand*{\theHexample}{ex.\theexample}
+\renewcommand*{\theHdefinition}{def.\thedefinition}
+\renewcommand*{\theHremark}{rem.\theremark}
+\renewcommand*{\theHinsight}{ins.\theinsight}
+\makeatother
+
+\newenvironment{walkthrough}{\noindent\textbf{\color{green!40!black}Walkthrough.}}{}
+\newlist{walk}{enumerate}{3}
+\setlist[walk]{label=\bfseries (\alph*)}
+\newenvironment{box*}
+  {\begin{mdframed}[backgroundcolor=gray!5,linecolor=black]}
+  {\end{mdframed}}
+\newenvironment{subproof}[1][Proof]{%
+  \par\begingroup
+  \renewcommand{\qedsymbol}{$\blacksquare$}%
+  \begin{proof}[#1]}%
+{\end{proof}\endgroup}
+\newenvironment{claimproof}[1][Claim proof]{%
+  \par\begingroup
+  \renewcommand{\qedsymbol}{$\blacksquare$}%
+  \begin{proof}[#1]}%
+{\end{proof}\endgroup}
+\providecommand{\WhyImportant}[1]{\par\smallskip\noindent\textbf{Why is this important?} #1\par}
+\providecommand{\HowRelated}[1]{\smallskip\noindent\textbf{How is this related?} #1\par}
+\providecommand{\KeyIdea}[1]{\smallskip\noindent\textbf{Key idea.} #1\par}
+\providecommand{\ChapterPrompt}[1]{\smallskip\noindent\textbf{What should I ask first?} #1\par}
+\providecommand{\practiceproblemanchor}[1]{\hypertarget{ch\ChapterNumber-prob:#1}{}}
+\newcounter{practicehintctr}
+\renewcommand{\thepracticehintctr}{\ChapterNumber.\arabic{practicehintctr}}
+\providecommand{\HintRef}[1]{%
+  \hyperlink{ch\ChapterNumber-hint:#1}{\ref*{ch\ChapterNumber-hintlabel:#1}}%
+}
+\providecommand{\practicehintref}[2]{%
+  \medskip\noindent\textbf{Hint: }\HintRef{#1}\par
+}
+\providecommand{\practicehintentry}[2]{%
+  \refstepcounter{practicehintctr}%
+  \noindent\hypertarget{ch\ChapterNumber-hint:#1}{\label{ch\ChapterNumber-hintlabel:#1}\textbf{\thepracticehintctr.}}\enspace #2\par\smallskip
+}
+\providecommand{\practiceback}[1]{%
+  \hfill\hyperlink{ch\ChapterNumber-prob:#1}{Back to problem}
+}
+\providecommand{\ReserveBoxSpace}[1]{\Needspace{#1\baselineskip}}
+
+\renewcommand{\thesection}{\ChapterNumber.\arabic{section}}
+
+\tikzset{
+  dot/.style={circle,fill,inner sep=1.3pt},
+  >={Stealth[length=7pt,width=8pt]}
+}
+
+\newcounter{figcnt}[section]
+\renewcommand{\thefigcnt}{\ChapterNumber.\arabic{section}\Alph{figcnt}}
+\renewcommand{\theHfigcnt}{\ChapterNumber.\arabic{section}.\Alph{figcnt}}
+\newcommand{\figcaption}[1]{%
+  \par\smallskip\noindent\refstepcounter{figcnt}{\small\textbf{Figure~\thefigcnt.}\enspace\normalfont #1}}
+
+\makeatletter
+\ifucc@cleveref
+  \crefname{theorem}{Theorem}{Theorems}
+  \Crefname{theorem}{Theorem}{Theorems}
+  \crefname{lemma}{Lemma}{Lemmas}
+  \Crefname{lemma}{Lemma}{Lemmas}
+  \crefname{corollary}{Corollary}{Corollaries}
+  \Crefname{corollary}{Corollary}{Corollaries}
+  \crefname{proposition}{Proposition}{Propositions}
+  \Crefname{proposition}{Proposition}{Propositions}
+  \crefname{claim}{Claim}{Claims}
+  \Crefname{claim}{Claim}{Claims}
+  \crefname{problem}{Problem}{Problems}
+  \Crefname{problem}{Problem}{Problems}
+  \crefname{specialproblem}{Problem}{Problems}
+  \Crefname{specialproblem}{Problem}{Problems}
+  \crefname{example}{Example}{Examples}
+  \Crefname{example}{Example}{Examples}
+  \crefname{definition}{Definition}{Definitions}
+  \Crefname{definition}{Definition}{Definitions}
+  \crefname{remark}{Remark}{Remarks}
+  \Crefname{remark}{Remark}{Remarks}
+  \crefname{insight}{Insight}{Insights}
+  \Crefname{insight}{Insight}{Insights}
+  \crefname{figcnt}{Figure}{Figures}
+  \Crefname{figcnt}{Figure}{Figures}
+\fi
+\makeatother
+
+\newlength{\problemsectionvspace}
+\setlength{\problemsectionvspace}{12em}
+\newlength{\uccgeoworksheetgap}
+\setlength{\uccgeoworksheetgap}{1em}
+\newlength{\uccgeoworksheetslotheight}
+\newlength{\uccgeoworksheetavailableheight}
+\newcounter{uccgeoworksheetslots}
+\newcounter{uccgeoworksheetitems}
+\newif\ifuccgeoworksheetfirstpage
+
+\makeatletter
+\newcommand{\uccgeoworksheet@setslotheight}[1]{%
+  \setlength{\uccgeoworksheetslotheight}{#1}%
+  \@tempcnta=\value{uccgeoworksheetslots}\relax
+  \advance\@tempcnta by -1\relax
+  \ifnum\@tempcnta>0\relax
+    \@tempdima=\uccgeoworksheetgap
+    \multiply\@tempdima by \@tempcnta\relax
+    \addtolength{\uccgeoworksheetslotheight}{-\@tempdima}%
+  \fi
+  \divide\uccgeoworksheetslotheight by \value{uccgeoworksheetslots}\relax
+}
+
+\newcommand{\uccgeoworksheet@getavailableheight}{%
+  \ifdim\pagegoal=\maxdimen
+    \setlength{\uccgeoworksheetavailableheight}{\textheight}%
+  \else
+    \setlength{\uccgeoworksheetavailableheight}{\dimexpr\pagegoal-\pagetotal\relax}%
+  \fi
+  \ifdim\uccgeoworksheetavailableheight<6\baselineskip
+    \setlength{\uccgeoworksheetavailableheight}{\textheight}%
+  \fi
+}
+
+\newcommand{\uccgeoworksheet@startpage}[2]{%
+  \setcounter{uccgeoworksheetslots}{#1}%
+  \setcounter{uccgeoworksheetitems}{0}%
+  \uccgeoworksheet@setslotheight{#2}%
+}
+
+\newcommand{\uccgeoworksheet@openpage}[1]{%
+  \ifuccgeoworksheetfirstpage
+    \global\uccgeoworksheetfirstpagefalse
+    \par
+    \uccgeoworksheet@getavailableheight
+    \uccgeoworksheet@startpage{#1}{\uccgeoworksheetavailableheight}%
+  \else
+    \clearpage
+    \par
+    \uccgeoworksheet@startpage{#1}{\textheight}%
+  \fi
+}
+
+\newcommand{\uccgeoworksheet@typesetslot}[1]{%
+  \stepcounter{uccgeoworksheetitems}%
+  \par\noindent
+  \begin{minipage}[t][\uccgeoworksheetslotheight][t]{\linewidth}
+    #1
+    \par\vspace{\problemsectionvspace}\vfill
+  \end{minipage}%
+}
+
+\NewDocumentEnvironment{worksheetpage}{m}{%
+  \ifnum#1<1\relax
+    \PackageError{ucc}{worksheetpage requires at least 1 item}{}%
+  \fi
+  \uccgeoworksheet@openpage{#1}%
+}{%
+  \par
+}
+
+\NewDocumentEnvironment{worksheetitem}{+b}{%
+  \ifnum\value{uccgeoworksheetitems}>0\relax
+    \ifnum\value{uccgeoworksheetitems}<\value{uccgeoworksheetslots}\relax
+      \par\vspace{\uccgeoworksheetgap}%
+    \else
+      \uccgeoworksheet@openpage{\value{uccgeoworksheetslots}}%
+    \fi
+  \fi
+  \uccgeoworksheet@typesetslot{#1}%
+}{}
+\makeatother
+
+\newcommand{\uccmaketitle}{%
+  {\LARGE\bfseries\sffamily \NoteDisplayTitle\par}
+  \ifNoteUseEpigraph
+    \epigraph{\NoteEpigraphTextBox{\NoteEpigraphText}}{\NoteEpigraphAuthor}
+  \fi
+  \bigskip
+}

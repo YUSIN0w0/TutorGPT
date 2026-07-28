@@ -1,0 +1,1681 @@
+% !TEX program = xelatex
+
+\documentclass[11pt]{scrartcl}
+
+\newcommand{\ChapterNumber}{4}
+\newcommand{\NoteHeaderLeft}{\footnotesize\textbf{Geometry: Some Common Secondary Results}}
+\newcommand{\NoteHeaderRight}{\href{https://www.bilibili.com/video/BV1GUf7BSEj1/?share_source=copy_web&vd_source=e11c1a3afba2f1bbf877df5ee2565509
+}{\footnotesize {我的刀盾}} \includegraphics[height=0.4cm]{../figures/decorations/我的刀盾.png}}
+
+\usepackage{../template/ucc}
+
+\setlength{\NoteEpigraphWidth}{50ex}
+
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily Chapter 4\quad Some Common Secondary Results}
+
+\epigraph{%
+我恨你，鴨嘴獸泰瑞！}{漢斯·杜芬舒斯博士}
+\epigraph{%
+《The Syncopated Clock》（\href{https://www.youtube.com/watch?v=CrpdQngwk2g}
+{切分鐘}）是Leroy Anderson以切分節奏
+（syncopation）與擬聲音效模仿時鐘滴答與鬧鈴，呈現機械卻活潑的音樂作品。}
+{杜芬舒斯博士沒有說過}
+
+\bigskip
+
+This chapter is
+organized less as a catalogue of isolated facts and more as a toolbox of recurring local
+patterns (or I call them microenvironment). Simson lines, incircle and excircle interactions, conjugation, symmedians, and
+the later curvilinear configurations are all worth learning on their own, but their real
+value is that they often surface in the middle of harder problems. The goal here is to make
+those configurations easier to recognize and easier to reuse.
+
+\begin{insight*}
+When you're reviewing this chapter, check if you can “feel” that all the theorems here are intuitive, even without drawing in extra lines or points.\\
+If not, try to prove them yourself without any additional constructions—then, after you finish reviewing, make sure you’re confident in adding the 
+right helpful points (well... sometimes lines or circles) to solve a problem.
+\end{insight*}
+
+
+\section{Simson and Steiner Lines}
+% ══════════════════════════════════════════════════════════════════
+
+% Plane Geometry supplement: Simson theorem
+\begin{theorem}[Simson's theorem 西姆松定理]\label{supp:simson-steiner}
+  Let $X$, $Y$, $Z$ be the feet of the perpendiculars from a point
+  $P$ to lines $BC$, $CA$, $AB$, respectively. Then
+  \[
+    P \in (ABC)
+    \quad \Longleftrightarrow \quad
+    X, Y, Z \text{ are collinear}.
+  \]
+  this is called the \textbf{Simson line} 西姆松線 of $P$ with respect to $ABC$.
+\end{theorem}
+
+\begin{proof}
+  Assume first that $P \in (ABC)$. The main observation, is that the right angles
+  produce cyclic quadrilaterals: $P$ lies on $(YZA)$,
+  $(ZXB)$, and $(XYC)$. Hence
+  \[
+    \measuredangle PYZ = \measuredangle PAZ = \measuredangle PAB
+    \textcolor{red}{=} \measuredangle PCB = \measuredangle PCX = \measuredangle PYX.
+  \]
+  Therefore $YZ$ and $YX$ make the same angle with $YP$, so $X$, $Y$,
+  $Z$ are collinear.
+
+  Conversely, if $X$, $Y$, $Z$ are collinear, then the same cyclic
+  quadrilaterals give
+  \[
+    \measuredangle PAB = \measuredangle PAZ = \measuredangle PYZ
+    \textcolor{red}{=} \measuredangle PYX = \measuredangle PCX = \measuredangle PCB,
+  \]
+  so $A$, $B$, $C$, $P$ are concyclic. Thus $P \in (ABC)$.
+\end{proof}
+
+\begin{remark}[Steiner Lines 施坦納線]
+  Let $X'$, $Y'$, $Z'$ be the reflections of $P$ across
+  $BC$, $CA$, $AB$, respectively. Then $X'$, $Y'$, $Z'$
+  are the images of $X$, $Y$, $Z$ under the homothety centered at $P$
+  with ratio $2$, so they are also collinear. The line is called the Steiner Line.
+\end{remark}
+
+\begin{proposition}[Slope of the Simson]\label{prop:simson-parallel}
+  Prove that the Simson line is parallel to $AK$ in the notation of
+  Figure~\ref{fig:simson}. The analogous statements with $A$ replaced by
+  $B$ or $C$ also hold.
+  \textbf{Hints}: \ref{h4.1}~\ref{h4.2}
+\end{proposition}
+
+%% FIGURE 4.1A
+\begin{center}
+\begin{tikzpicture}[scale=1.45,font=\small]
+  %% (ABC); K' is the reflection of K across BC; L = AH \cap XYZ.
+  \coordinate (O)  at (0,    -0.1678787879);
+  \coordinate (A)  at (-0.6833333333,  1.9566666667);
+  \coordinate (B)  at (-2.05,-1.05);
+  \coordinate (C)  at ( 2.05,-1.05);
+  \coordinate (P)  at ( 1.3739928106,  1.5907518127);
+  \coordinate (X)  at ( 1.3739928106,-1.05);
+  \coordinate (K)  at ( 1.3739928106,-1.9265093885);
+  \coordinate (Kp) at ( 1.3739928106,-0.1734906115);
+  \coordinate (H)  at (-0.6833333333,  0.1924242424);
+  \coordinate (L)  at (-0.6833333333,  2.8331760551);
+  \coordinate (Y)  at ( 0.4297130392,  0.7323156569);
+  \coordinate (Z)  at (-0.4688960961,  2.4284285885);
+  \coordinate (D)  at (-0.6833333333, -1.05);
+
+  \draw[gray!70] (O) circle (2.2317342657);
+  \draw (B) -- (A) -- (C);
+  \draw (B) -- (C);
+  \draw[dotted] (A) -- (Z);
+  \draw (Z) -- (P);
+  \draw (L) -- (D);
+  \draw (P) -- (K);
+  \draw (P) -- (Y);
+  \draw (A) -- (K);
+  \draw (A) -- (P);
+  \draw (H) -- (P);
+  \draw [color = blue] (L) -- (X) ;
+
+  \foreach \Pt in {A,B,C,P,K,Kp,H,L,X,Y,Z,D}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]        at (L)  {$L$};
+  \node[right=2pt]    at (Z)  {$Z$};
+  \node[left=2pt]     at (A)  {$A$};
+  \node[left=2pt]     at (H)  {$H$};
+  \node[above right]  at (P)  {$P$};
+  \node[anchor=north east,xshift=-1pt,yshift=-1pt,fill=white,inner sep=0.5pt] at (Y) {$Y$};
+  \node[right=2pt]    at (Kp) {$K'$};
+  \node[below left]   at (B)  {$B$};
+  \node[anchor=south east,xshift=-2pt,yshift=1pt,fill=white,inner sep=0.5pt] at (D) {$D$};
+  \node[below right]  at (X)  {$X$};
+  \node[below right]  at (C)  {$C$};
+  \node[below=2pt]    at (K)  {$K$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{Simson lines revisited.}\label{fig:simson}
+\end{center}
+Of course $XK \parallel AL$, and hence $LAKX$ is a parallelogram.
+
+\begin{problem}\label{prob:simson-K-prime}
+  Let $K'$ be the reflection of $K$ across $BC$.  Show that $K'$
+  is the orthocenter of $\triangle PBC$.  \textbf{Hint}: \ref{h4.3}
+\end{problem}
+
+
+Now apply the orthocenter-reflection fact from
+\Cref{ch1-lem:reflect-orthocenter} to triangles $ABC$ and $PBC$.
+This shows that $H$ and $K'$ are the reflections of $P$ and $A$
+across line $BC$, respectively, so $AHK'P$ is also a parallelogram.
+Using this, one can solve the next problem.
+
+
+\begin{problem}\label{prob:simson-LHXP}
+  Show that $LHXP$ is a parallelogram.  \textbf{Hint}: \ref{h4.4}
+\end{problem}
+
+From the above we can immediately deduce Lemma~\ref{lem:simson-bisect}.
+
+
+\begin{lemma}[Simson Line Bisection]\label{lem:simson-bisect}
+  Let $ABC$ be a triangle with orthocenter $H$. If $P$ is a point on
+  $(ABC)$, then its Simson line bisects $PH$; that is, $H$ lies on the Steiner line.
+\end{lemma}
+
+
+\newpage
+\section{Incircles and Excircles}
+% ══════════════════════════════════════════════════════════════════
+
+\begin{problem}\label{prob:exc-angles}
+  Show that $I$, $A$, $I_B$, and $C$ are concyclic by checking $\angle IAI_B = 90\dg$ and $\angle IAI_C = 90\dg$ in
+  Figure~\ref{fig:excenters}.
+\end{problem}
+
+%% FIGURE 4.2A
+\begin{center}
+  \begin{tikzpicture}[scale=0.9,font=\small]
+    %% Free points: A, B, C.
+    %% Derived points: I, I_A, I_B, I_C.
+    \coordinate (A)  at ( 0.300000, 3.000000);
+    \coordinate (B)  at (-1.200000, 0.000000);
+    \coordinate (C)  at ( 2.200000, 0.000000);
+    \coordinate (I)  at ( 0.401523, 0.989796);
+    \coordinate (IA) at ( 0.598477,-2.909997);
+    \coordinate (IB) at ( 3.952579, 3.184469);
+    \coordinate (IC) at (-2.952579, 2.835733);
+  
+    \draw (IC) -- (IB) -- (IA) -- cycle;
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (A) -- (IA);
+    \draw (B) -- (IB);
+    \draw (C) -- (IC);
+    \draw (I) circle (0.989796);
+  
+    % Dots
+    \foreach \Pt in {A,B,C,I,IA,IB,IC}
+      \node[dot,inner sep=1.2pt] at (\Pt) {};
+  
+    % Labels
+    \node[above]         at (A)  {$A$};
+    \node[below left]    at (B)  {$B$};
+    \node[below right]   at (C)  {$C$};
+    \node[right=2pt]     at (I)  {$I$};
+    \node[below]         at (IA) {$I_A$};
+    \node[above right]   at (IB) {$I_B$};
+    \node[left=3pt]      at (IC) {$I_C$};
+  \end{tikzpicture}
+  
+  \smallskip
+  \figcaption{The excenters of a triangle.}\label{fig:excenters}
+  \end{center}
+
+Actually, $AI_A \perp I_B I_C$.  Our observations can be
+summarized as follows.
+
+
+\begin{lemma}[Duality of Orthocenters and Excenters]\label{lem:ortho-exc}
+  If $I_A$, $I_B$, $I_C$ are the excenters of $\triangle ABC$, then
+  triangle $ABC$ is the orthic triangle of $\triangle I_A I_B I_C$,
+  and the orthocenter is $I$.
+\end{lemma}
+
+\begin{corollary}[Excentral Nine-Point Circle]\label{cor:excentral-nine-point}
+  The circumcircle $(ABC)$ is the nine-point circle of
+  $\triangle I_A I_B I_C$. In particular, the midpoints of
+  $II_A$, $II_B$, and $II_C$ all lie on $(ABC)$.
+\end{corollary}
+\begin{proof}
+  By Lemma~\ref{lem:ortho-exc}, triangle $ABC$ is the orthic triangle of
+  $\triangle I_A I_B I_C$, with orthocenter $I$. Hence its circumcircle
+  is the nine-point circle of $\triangle I_A I_B I_C$.
+\end{proof}
+
+\begin{problem}[雖然這樣就暴雷了但...雞爪定理]\label{prob:ortho-exc-related}
+  How are Problem~\ref{prob:exc-angles}, the corollary above, and
+  Lemma~\ref{lem:ortho-exc}
+  related?  \textbf{Hint}: \ref{h4.5}
+\end{problem}
+
+\newpage
+Let us now concentrate further on a smaller part of the diagram.
+In Figure~\ref{fig:incircle-excircle} we focus on just the $A$-excircle,
+tangent to $BC$ at point $X$.  We have drawn a line parallel to
+$BC$ tangent again to the incircle at a point $E$.  Suppose it
+intersects $AB$ and $AC$ at $B'$ and $C'$. Evidently
+$\triangle AB'C'$ and $\triangle ABC$ are homothetic.
+
+
+
+%% FIGURE 4.2B
+\begin{center}
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A)  at (-0.450000, 4.400000);
+  \coordinate (B)  at (-1.200000, 0.000000);
+  \coordinate (C)  at ( 3.800000, 0.000000);
+  \coordinate (I)  at ( 0.473035, 1.411989);
+  \coordinate (D)  at ( 0.473035, 0.000000);
+  \coordinate (E)  at ( 0.473035, 2.823978);
+  \coordinate (X)  at ( 2.126965, 0.000000);
+  \coordinate (Bp) at (-0.718640, 2.823978);
+  \coordinate (Cp) at ( 1.072294, 2.823978);
+  \coordinate (IA) at ( 2.126965,-3.942048);
+  \coordinate (Tab) at (-1.759033,-3.279661);
+  \coordinate (Tac) at ( 4.962325,-1.203348);
+
+  \draw (Tab) -- (A) -- (Tac);
+  \draw (B) -- (C);
+  \draw (I) circle (1.411989);
+  \draw [color = gray] (IA) circle (3.942048);
+  \draw (Bp) -- (Cp);
+  \draw[dashed] (A) -- (X);
+
+  \foreach \Pt in {A,B,C,I,D,X,Bp,Cp,E,IA}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]       at (A)  {$A$};
+  \node[left]        at (Bp) {$B'$};
+  \node[right]       at (Cp) {$C'$};
+  \node[below=1pt]   at (E)  {$E$};
+  \node[right=2pt]   at (I)  {$I$};
+  \node[below left]  at (B)  {$B$};
+  \node[below]       at (D)  {$D$};
+  \node[below right] at (X)  {$X$};
+  \node[below right] at (C)  {$C$};
+  \node[below]       at (IA) {$I_A$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{The homothety between the incircle and $A$-excircle.}\label{fig:incircle-excircle}
+\end{center}
+
+
+By the homothety, $A$, $E$, and $X$ are collinear and that $DE$ is a
+diameter of the incircle.  
+We also know that $BD = CX$ (\textbf{Hint}: \ref{h4.6}), 
+so this statement can in fact be expressed without reference to the excircle. 
+While some problems and formulations may seem to focus solely on incircles, 
+considering homothety can reveal the structure more clearly. 
+This is because some points, lines, or angles then belong to the scaled image, 
+but not remain in the original configuration.
+
+
+\begin{lemma}[The Diameter of the Incircle]\label{lem:incirc-diam}
+  Let $ABC$ be a triangle whose incircle is tangent to $BC$ at $D$.
+  If $DE$ is a diameter of the incircle and ray $AE$ meets $BC$
+  at $X$, then $BD = CX$ and $X$ is the tangency point of the
+  $A$-excircle to $BC$. 
+\end{lemma}
+
+\begin{lemma}[Diameter of the Excircle]\label{lem:excirc-diam}
+  In the notation of Lemma~\ref{lem:incirc-diam}, suppose $XY$ is
+  a diameter of the $A$-excircle.  Show that $D$ lies on $AY$.
+\end{lemma}
+
+\begin{problem}\label{prob:AE-IM}
+  If $M$ is the midpoint of $BC$, prove that $AE \parallel IM$.
+\end{problem}
+
+% ══════════════════════════════════════════════════════════════════
+\newpage
+\section{Midpoints of Altitudes}
+% ══════════════════════════════════════════════════════════════════
+
+The results from the previous configuration extend to our next one. In
+Figure~\ref{fig:midaltitudes} we have removed the points $B'$ and $C'$
+from Figure~\ref{fig:incircle-excircle}
+and added an altitude $AK$ with midpoint $M$. By
+Lemma~\ref{lem:incirc-diam} and Lemma~\ref{lem:excirc-diam}, we already
+know that $A$, $E$, and $X$ are collinear, as are $A$, $D$, and $Y$.
+The main statement for this configuration is the following lemma.
+
+\begin{lemma}[Midpoint of Altitudes]\label{lem:midalt}
+  Let $ABC$ be a triangle with incenter $I$ and $A$-excenter $I_A$,
+  and let $D$ and $X$ be the associated tangency points on $BC$.
+  Then lines $DI_A$ and $XI$ concur at the midpoint of the altitude
+  from $A$.
+\end{lemma}
+
+% ══════════════════════════════════════════════════════════════════
+
+%% FIGURE 4.3A
+\begin{center}
+\begin{tikzpicture}[scale=0.8,font=\small]
+  %% Free points: A, B, C.
+  %% Derived points: I, K, M, D, E, X, I_A, Y, and the A-excircle tangency
+  %% points on the sideline extensions of AB and AC.
+  \coordinate (A)  at (-0.450000, 4.400000);
+  \coordinate (B)  at (-1.200000, 0.000000);
+  \coordinate (C)  at ( 3.800000, 0.000000);
+  \coordinate (I)  at ( 0.473035, 1.411989);
+  \coordinate (K)  at (-0.450000, 0.000000);
+  \coordinate (M)  at (-0.450000, 2.200000);
+  \coordinate (D)  at ( 0.473035, 0.000000);
+  \coordinate (E)  at ( 0.473035, 2.823978);
+  \coordinate (X)  at ( 2.126965, 0.000000);
+  \coordinate (IA) at ( 2.126965,-3.942048);
+  \coordinate (Y)  at ( 2.126965,-7.884095);
+  \coordinate (Tab) at (-1.759033,-3.279661);
+  \coordinate (Tac) at ( 4.962325,-1.203348);
+
+  \draw (Tab) -- (A) -- (Tac);
+  \draw (B) -- (C);
+  \draw (I) circle (1.411989);
+  \draw[color = gray] (IA) circle (3.942048);
+  \draw (A) -- (K);
+  \draw (A) -- (X);
+  \draw (A) -- (Y);
+  \draw[dashed] (M) -- (X);
+  \draw[dashed] (M) -- (IA);
+
+  % Right angle mark at K
+  \coordinate (Kb) at ($(K)!5pt!(B)$);
+  \coordinate (Ka) at ($(K)!5pt!(A)$);
+  \draw (Kb) -- ($(Kb)+(Ka)-(K)$) -- (Ka);
+
+  % Equal-length marks showing M is the midpoint of AK.
+  \coordinate (MidAM) at ($(A)!0.5!(M)$);
+  \coordinate (MidMK) at ($(M)!0.5!(K)$);
+  \draw ($(MidAM)+(-0.10,0.00)$) -- ($(MidAM)+(0.10,0.00)$);
+  \draw ($(MidAM)+(-0.10,-0.12)$) -- ($(MidAM)+(0.10,-0.12)$);
+  \draw ($(MidMK)+(-0.10,0.00)$) -- ($(MidMK)+(0.10,0.00)$);
+  \draw ($(MidMK)+(-0.10,0.12)$) -- ($(MidMK)+(0.10,0.12)$);
+
+  % Dots
+  \foreach \Pt in {A,B,C,I,K,M,D,X,E,IA,Y}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]       at (A)  {$A$};
+  \node[left]        at (B)  {$B$};
+  \node[right]        at (M)  {$M$};
+  \node[right=2pt]   at (I)  {$I$};
+  \node[above right=1pt] at (E)  {$E$};
+  \node[below left]  at (K)  {$K$};
+  \node[below left]       at (D)  {$D$};
+  \node[below right] at (X)  {$X$};
+  \node[right]       at (C)  {$C$};
+  \node[right=2pt]   at (IA) {$I_A$};
+  \node[below=1pt]   at (Y)  {$Y$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{Midpoints of altitudes.}\label{fig:midaltitudes}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Prove thet points $X$, $I$, and $M$ are
+    collinear.  \textbf{Hints}: \ref{h4.7}~\ref{h4.8}
+    \ii  Prove thet points $D$, $I_A$, and $M$ are
+    collinear.  \textbf{Hint}: \ref{h4.9}
+  \end{walk}
+\end{walkthrough}
+\newpage
+\section{Iran Lemma}
+
+This lemma is super powerful. Once two of its
+four hallmark features show up in a problem --- the \alert{$A$-tangent chord (切)}
+$EF$, the \alert{$B$-bisector (分)} $BI$, the  \alert{$C$-midline (中)} $MN$, and the
+\alert {right angle} $BK \perp CK$ --- you should immediately start hunting for the other
+two.
+
+\begin{lemma}[Iran Lemma]\label{lem:iran-lemma}
+  Let the incircle of $\triangle ABC$ be tangent to $BC$,
+  $CA$, $AB$ at $D$, $E$, $F$, respectively. Let $M$ and
+  $N$ be the midpoints of $BC$ and $AC$, respectively. Ray
+  $BI$ meets line $EF$ at $K$. Then $BK \perp CK$, and $K$ lies on
+  line $MN$.
+\end{lemma}
+
+%% FIGURE 4.3B
+\begin{center}
+\begin{tikzpicture}[scale=1.3,font=\small]
+  \coordinate (A) at (-0.450000, 3.400000);
+  \coordinate (B) at (-1.200000, 0.000000);
+  \coordinate (C) at ( 3.800000, 0.000000);
+  \coordinate (I) at ( 0.319541, 1.220879);
+  \coordinate (D) at ( 0.319541, 0.000000);
+  \coordinate (E) at ( 1.082218, 2.174225);
+  \coordinate (F) at (-0.872676, 1.483868);
+  \coordinate (K) at ( 1.838524, 2.441309);
+  \coordinate (M) at ( 1.300000, 0.000000);
+  \coordinate (N) at ( 1.675000, 1.700000);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (I) circle (1.220879);
+  \draw (F) -- (K);
+  \draw (B) -- (K);
+  \draw (C) -- (K);
+  \draw[gray!70] (M) -- (K);
+
+  \foreach \Pt in {A,B,C,D,E,F,I,K,M,N}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]            at (A) {$A$};
+  \node[below left]       at (B) {$B$};
+  \node[below right]      at (C) {$C$};
+  \node[below]            at (D) {$D$};
+  \node[above right=1pt]  at (E) {$E$};
+  \node[left]             at (F) {$F$};
+  \node[right=2pt]        at (I) {$I$};
+  \node[above right=1pt]  at (K) {$K$};
+  \node[below=1pt]        at (M) {$M$};
+  \node[right=1pt]        at (N) {$N$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{The Iran lemma.}\label{fig:iran-lemma}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii From $\angle KEC = 90\dg$ and $\angle IEC = 90\dg$, the first thing to
+    notice is that points $I$, $E$, $K$, and $C$ are concyclic. 
+    \ii Then pause
+    and check whether this one cyclic quadrilateral is already enough to
+    force the whole lemma. If the answer is yes, then the rest is just us
+    putting on a show.
+  \end{walk}
+\end{walkthrough}
+\newpage 
+\section{More Incircle Concurrencies}
+% ══════════════════════════════════════════════════════════════════
+
+Let $DEF$ be the contact triangle of a triangle $ABC$, and consider the
+point $X$ on $EF$ such that $XD \perp BC$. The situation
+is shown in Figure~\ref{fig:contact-median}. The claim is that ray
+$AX$ bisects $BC$.
+
+Suppose we were trying to prove this. The key insight is that point $M$
+is kind of a distraction. We can eliminate it, along with $BC$, by
+taking the line through $X$ parallel to $BC$ and considering a
+homothety. Let the line meet $AB$ and $AC$ again at $B'$ and
+$C'$. This reduction leads to the following lemma.
+
+\begin{lemma}[An Incircle Concurrency]\label{lem:incirc-concur}
+  Let $ABC$ be a triangle with incenter $I$ and contact triangle $DEF$.
+  If $M$ is the midpoint of $BC$, then $EF$, $AM$ and
+  ray $DI$ concur.
+\end{lemma}
+
+% ══════════════════════════════════════════════════════════════════
+
+%% FIGURE 4.4A
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  %% Free points: A, B, C.
+  %% Derived points: I, D, E, F, X, M, B', C'.
+  \coordinate (A)  at (-0.600000, 4.400000);
+  \coordinate (B)  at (-1.050000, 0.000000);
+  \coordinate (C)  at ( 3.800000, 0.000000);
+  \coordinate (I)  at ( 0.475206, 1.377175);
+  \coordinate (D)  at ( 0.475206, 0.000000);
+  \coordinate (E)  at ( 1.449016, 2.350984);
+  \coordinate (F)  at (-0.894822, 1.517291);
+  \coordinate (X)  at ( 0.475206, 2.004605);
+  \coordinate (M)  at ( 1.375000, 0.000000);
+  \coordinate (Bp) at (-0.844984, 2.004605);
+  \coordinate (Cp) at ( 1.795395, 2.004605);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (I) circle (1.377175);
+  \draw (F) -- (X) -- (E);
+  \draw[dotted] (I) -- (F);
+  \draw[dotted] (I) -- (E);
+  \draw[dashed] (A) -- (M);
+  \draw[dotted] (Bp) -- (Cp);
+  \draw (D) -- (X);
+
+  % XD perpendicular mark
+  \coordinate (Xb) at ($(X)!5pt!(Bp)$);
+  \coordinate (Xd) at ($(X)!5pt!(D)$);
+  \draw (Xb) -- ($(Xb)+(Xd)-(X)$) -- (Xd);
+
+  % Dots
+  \foreach \Pt in {A,B,C,I,D,E,F,X,M,Bp,Cp}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]       at (A)  {$A$};
+  \node[left]        at (Bp) {$B'$};
+  \node[above right=1pt] at (X)  {$X$};
+  \node[right]       at (Cp) {$C'$};
+  \node[right=2pt]   at (E)  {$E$};
+  \node[right=2pt]   at (I)  {$I$};
+  \node[left]        at (F)  {$F$};
+  \node[below left]  at (B)  {$B$};
+  \node[below left] at (D)  {$D$};
+  \node[below=1pt,xshift=4pt]  at (M)  {$M$};
+  \node[below right] at (C)  {$C$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{The median intersects a side of the contact triangle.}\label{fig:contact-median}
+\end{center}
+
+\begin{walkthrough}
+  \begin{walk}
+    \ii Prove that the incenter $I$ lies on
+    $(AB'C')$.  \textbf{Hint}: \ref{h4.10}
+    \ii Prove that $XB' = XC'$.
+    \textbf{Hint}: \ref{h4.11}
+  \end{walk}
+\end{walkthrough}
+\begin{remark}
+  The contact triangle of $\triangle ABC$ (sometimes called the \alert{intouch triangle}) is formed by the points where the incircle touches the sides. It shares many beautiful geometric properties with the medial and orthic triangles.
+\end{remark}
+
+\begin{problem}
+  什麼東西綠綠的毛毛的有100隻腳，從樹上掉下來會要你命？
+\end{problem}
+
+\newpage
+\section{Isogonal and Isotomic Conjugates}
+% ══════════════════════════════════════════════════════════════════
+
+Isogonal conjugates are one of the most important concepts in plane
+geometry, and they are also a tool that appears frequently in
+math competitions. Isotomic conjugates are the dual of
+isogonal conjugates.
+
+\begin{lemma}[Isogonal Conjugates]
+  Let $A$, $B$, $C$, $P$, and $P^*$ be points in the plane with
+  $P, P^* \neq A$. We say that lines $AP$ and $AP^*$ are isogonal with
+  respect to $\angle BAC$ if they are reflections of each other across
+  the bisector of $\angle BAC$; equivalently,
+  \[
+    \angle BAP = \angle P^*AC.
+  \]
+\end{lemma}
+
+\phantomsection\label{ins:ellipse-isogonal}
+\begin{insight*}[Ellipse as a Equivalence Relation]
+We can observe that this is equivalent to the existence of an ellipse
+with foci $P$ and $P^*$ tangent to lines $AB$ and $AC$. This is also
+the first time in these notes that we use a conic as an auxiliary
+figure in our thinking.
+\end{insight*}
+
+\vspace{13em}
+
+This particular configuration is fairly straightforward.
+
+\begin{lemma}[Existence of Isogonal Conjugates]\label{lem:isogonal-conj}
+  Let $ABC$ be a triangle and $P$ any point not collinear with any of
+  the sides.  There exists a unique point $P^*$ satisfying the relations
+  \[
+    \measuredangle BAP = \measuredangle P^*AC, \quad
+    \measuredangle CBP = \measuredangle P^*BA, \quad
+    \measuredangle ACP = \measuredangle P^*CB.
+  \]
+\end{lemma}
+
+%% FIGURE 4.5A
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  \coordinate (A)  at ( 0.000000, 3.100000);
+  \coordinate (B)  at (-1.800000, 0.000000);
+  \coordinate (C)  at ( 2.100000, 0.000000);
+  \coordinate (P)  at ( 0.750000, 1.100000);
+  \coordinate (Ps) at (-0.675035, 0.833177);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (Ps);
+  \draw (A) -- (P);
+  \draw (B) -- (Ps);
+  \draw (B) -- (P);
+  \draw (C) -- (Ps);
+  \draw (C) -- (P);
+
+  \path pic[draw,line width=0.55pt,angle radius=22pt,angle eccentricity=0.55] {angle = B--A--Ps};
+  \path pic[draw,line width=0.55pt,angle radius=22pt,angle eccentricity=0.55] {angle = P--A--C};
+
+  \foreach \Pt in {A,B,C,P,Ps}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]      at (A)  {$A$};
+  \node[left]       at (B)  {$B$};
+  \node[right]      at (C)  {$C$};
+  \node[right=2pt]  at (P)  {$P$};
+  \node[above left=1pt] at (Ps) {$P^*$};
+\end{tikzpicture}
+
+\figcaption{$P$ and $P^*$ are isogonal conjugates.}\label{fig:isogonal}
+\end{center}
+
+The point $P^*$ is called the isogonal conjugate of the point $P$. We
+also say that line $AP^*$ is isogonal to, or is the isogonal of, line
+$AP$ with respect to triangle $ABC$; however, we often omit the phrase
+“with respect to triangle $ABC$” if the context is clear. In other
+words, two lines through $A$ are isogonal if they are reflections over
+the angle bisector of $\angle A$.
+
+A better way to phrase Lemma~\ref{lem:isogonal-conj} is the “buy two get
+one free” perspective, as in Problem~\ref{prob:isogonal-two-thirds}
+below.
+
+\begin{problem}\label{prob:isogonal-two-thirds}
+  Show that if two of the angle relations in Lemma~\ref{lem:isogonal-conj}
+  hold, then so does the third.  \textbf{Hint}: \ref{h4.12}
+\end{problem}
+\begin{problem}\label{prob:ellipase-isogonal-two-thirds}
+  Show that if two of the angle relations in Lemma~\ref{lem:isogonal-conj}
+  hold and $P$ is inside triangle $ABC$, then so does the third using an ellipse.
+\end{problem}
+\vspace{12em}
+
+The isotomic conjugate is defined similarly. For a point $P$
+and triangle $ABC$, let $X$, $Y$, $Z$ be the feet of the cevians
+through $P$.  Let $X'$ be the reflection of $X$ about the midpoint of
+$BC$ and define $Y'$ and $Z'$ similarly.  Then the cevians
+$AX'$, $BY'$, and $CZ'$ concur at a point $P'$, the
+isotomic conjugate of $P$.
+
+\begin{problem}[Isotomic Conjugate 等截共軛]\label{prob:isotomic-conj}
+  Prove that the cevians $AX'$, $BY'$, and $CZ'$ concur as described
+  above.
+\end{problem}
+
+\noindent\textbf{Problems for this Section}
+
+\begin{problem}\label{prob:isogonal-symmetric}
+  Check that if $Q$ is the isogonal conjugate of $P$, then $P$ is the
+  isogonal conjugate of $Q$.
+\end{problem}
+\begin{problem}\label{prob:isogonal-circumcenter}
+  What is the isogonal conjugate of a triangle's circumcenter?
+\end{problem}
+\begin{problem}\label{prob:isogonal-incenter}
+  What is the isogonal conjugate of a triangle's incenter?
+\end{problem}
+\begin{problem}\label{prob:isogonal-oncircle}
+  What is the isogonal conjugate of a point on a triangle's circumcircle?
+\end{problem}
+
+
+\begin{lemma}[Isogonal Ratios 等角線的起分分中]\label{thm:isogonal-ratios}
+  Let $D$ and $E$ be points on $BC$. Then $AD$ and
+  $AE$ are isogonal if and only if
+  \[
+    \frac{BD}{DC} \cdot \frac{BE}{EC} = \left(\frac{AB}{AC}\right)^2.
+  \]
+  \textbf{Hint}: \ref{h4.13}
+\end{lemma}
+
+\begin{problem}\label{prob:isogonal-ratios-converse}
+  Prove the converse direction of Lemma~\ref{thm:isogonal-ratios}. In
+  other words, if $D$ and $E$ are points on $BC$ such that
+  \[
+    \frac{BD}{DC} \cdot \frac{BE}{EC} = \left(\frac{AB}{AC}\right)^2,
+  \]
+  must $AD$ and $AE$ be isogonal?
+\end{problem}
+
+\begin{proof}
+  Let line $\ell$ be the isogonal of $AD$ with respect to
+  $\angle A$, and let $X = \ell \cap BC$. By
+  Lemma~\ref{thm:isogonal-ratios}, applied to the pair of isogonal
+  cevians $AD$ and $AX$, we have
+  \[
+    \frac{BD}{DC} \cdot \frac{BX}{XC} = \left(\frac{AB}{AC}\right)^2.
+  \]
+  Comparing this with the given equality yields
+  \[
+    \frac{BX}{XC} = \frac{BE}{EC}.
+  \]
+  Since $X$ and $E$ both lie on segment $BC$, this forces $X=E$.
+  Hence $\ell = AE$, so $AE$ is the isogonal of $AD$.
+  Therefore $AD$ and $AE$ are isogonal, as desired.
+\end{proof}
+
+\newpage
+\newif\ifshowchfourisogonallengthproof
+\showchfourisogonallengthprooffalse
+
+\begin{lemma}[Length Formula for Isogonal Conjugates 等角共軛算長引理]\label{thm:isogonal-length}
+  Let $P$ and $P^*$ be points inside $\triangle ABC$ such that lines
+  $AP$ and $AP^*$ are isogonal in $\angle A$. Let line
+  $AP$ meet $(ABC)$ again at $U$ and side $BC$ at $T$. Let
+  line $AP^*$ meet $(ABC)$ again at $V$. Then $P$ and $P^*$ are
+  isogonal conjugates with respect to $\triangle ABC$ if and only if
+  \[
+    \frac{PT}{TU} = \frac{AP^*}{P^*V}.
+  \]
+\end{lemma}
+\begin{remark}
+  Deviously, this isogonal conjugate is a projective transformation between $AU$ and $AV$. 
+  Try to verify it with cross ratios.
+\end{remark}
+\begin{walkthrough}
+  \begin{walk}
+    \ii Rewrite $\frac{PT}{TU}$ using areas in $\triangle UBT$.
+    \ii Rewrite $\frac{AP^*}{P^*V}$ using areas in $\triangle BP^*V$.
+    \ii Divide the two equations and use the law of sines to in $\triangle ABP$ and $\triangle BUV$ to show that the 
+    overall ratio is $1$.
+    \ii For the converse, let $Q$ be the isogonal conjugate of $P$.
+    Apply the ``only if'' direction to the pair $(P,Q)$ and show that $Q=P^*$.
+  \end{walk}
+\end{walkthrough}
+\ifshowchfourisogonallengthproof
+\begin{proof}
+  We first prove the ``only if'' direction.
+
+  We use measured angles modulo $180^\circ$. Set
+  \[
+    \alpha = \dang BAP,
+    \qquad
+    \beta = \dang PAC.
+  \]
+  Since $P^*$ is the isogonal conjugate of $P$, we have
+  \[
+    \dang BAP^* = \beta,
+    \qquad
+    \dang P^*AC = \alpha,
+  \]
+  and at $B$,
+  \[
+    \dang ABP^* = \dang PBC,
+    \qquad
+    \dang P^*BC = \dang ABP.
+  \]
+
+  Applying the law of sines in $\triangle PBT$ and $\triangle UBT$ gives
+  \[
+    \frac{PT}{TU}
+    = \frac{BP \sin \dang PBT}{BU \sin \dang UBT}
+    = \frac{BP \sin \dang PBC}{BU \sin \beta},
+  \]
+  because $T \in BC$, the points $A,P,T,U$ are collinear, and
+  \[
+    \dang PBT = \dang PBC,
+    \qquad
+    \dang UBT = \dang UBC = \dang UAC = \beta.
+  \]
+  Now apply the law of sines in $\triangle BPU$:
+  \[
+    \frac{BP}{BU}
+    = \frac{\sin \dang BUP}{\sin \dang BPU}
+    = \frac{\sin \dang BCA}{\sin \dang BPA},
+  \]
+  since $\dang BUP = \dang BUA = \dang BCA$. Hence
+  \[
+    \frac{PT}{TU}
+    = \frac{\sin \dang PBC \cdot \sin \dang BCA}
+           {\sin \dang BPA \cdot \sin \beta}.
+  \]
+
+  Similarly, the law of sines in $\triangle ABP^*$ and $\triangle BP^*V$
+  gives
+  \[
+    \frac{AP^*}{P^*V}
+    = \frac{AB \sin \dang ABP^*}{BV \sin \dang P^*BV}
+    = \frac{AB \sin \dang PBC}{BV \sin \dang P^*BV}.
+  \]
+  Now apply the law of sines in $\triangle ABV$:
+  \[
+    \frac{AB}{BV}
+    = \frac{\sin \dang AVB}{\sin \dang BAV}
+    = \frac{\sin \dang BCA}{\sin \beta},
+  \]
+  since $A,B,C,V$ are concyclic and $A,P^*,V$ are collinear. Hence
+  \[
+    \frac{AP^*}{P^*V}
+    = \frac{\sin \dang PBC \cdot \sin \dang BCA}
+           {\sin \beta \cdot \sin \dang P^*BV}.
+  \]
+
+  It remains to show that
+  \[
+    \sin \dang P^*BV = \sin \dang BPA.
+  \]
+  Indeed,
+  \[
+    \dang VBP^* = \alpha + \dang CBP^* = \alpha + \dang PBA.
+  \]
+
+  Also, since $A,P,U$ are collinear,
+  \[
+    \dang BPA = \dang APU = \dang BAP + \dang PBA = \alpha + \dang PBA.
+  \]
+  Therefore
+  \[
+    \sin \dang P^*BV = \sin \dang BPA.
+  \]
+  Comparing the two displayed formulas above yields
+  \[
+    \frac{PT}{TU} = \frac{AP^*}{P^*V}.
+  \]
+
+  For the converse, let $Q$ be the isogonal conjugate of $P$ with
+  respect to $\triangle ABC$. Since $AP$ and $AP^*$ are
+  isogonal in $\angle A$, the lines $AQ$ and $AP^*$ coincide;
+  hence $Q$ and $P^*$ lie on the same segment $AV$.
+  Applying the ``only if'' direction to the pair $(P,Q)$ gives
+  \[
+    \frac{PT}{TU} = \frac{AQ}{QV}.
+  \]
+  By hypothesis,
+  \[
+    \frac{PT}{TU} = \frac{AP^*}{P^*V}.
+  \]
+  Therefore
+  \[
+    \frac{AQ}{QV} = \frac{AP^*}{P^*V}.
+  \]
+  Since $A$ and $V$ are fixed, a point on segment $AV$ is uniquely
+  determined by the ratio of its distances to $A$ and $V$. Hence
+  $Q=P^*$, so $P^*$ is the isogonal conjugate of $P$.
+\end{proof}
+\fi
+\vspace{10em}
+
+
+\begin{center}
+  \includegraphics[width=0.55\textwidth]{../figures/inserted/problem-4-28-isogonal-oncircle.jpg}
+\figcaption{邪惡的偉大發明：友情終結者}
+\end{center}
+
+\newpage
+% ══════════════════════════════════════════════════════════════════
+\section{Symmedians}
+% ══════════════════════════════════════════════════════════════════
+
+The isogonal of a median in a triangle is called a \alert{symmedian}. The
+concurrency point of the three symmedians is the isogonal conjugate of
+the centroid, called the \alert{symmedian point}. Symmedians have tons of nice
+properties. We first show how they arise naturally.
+
+\begin{lemma}[Constructing the Symmedian 類似中線]\label{lem:symmedian-construct}
+  Let $X$ be the intersection of the tangents to $(ABC)$ at $B$ and $C$.
+  Then line $AX$ is a symmedian.
+\end{lemma}
+
+The proof is a direct computation with the law of sines. Let $M$ be the
+intersection of the isogonal of $AX$ on $BC$; we wish to prove that
+$M$ is the midpoint of $BC$.
+
+\begin{problem}\label{prob:symmedian-ratio}
+  Show that
+  \[
+    \frac{CM}{MB} = \frac{\sin\angle B \sin\angle BAX}{\sin\angle C \sin\angle CAX} = 1.
+  \]
+\end{problem}
+
+Now let us describe several additional properties of symmedians.
+
+%% FIGURE 4.6A
+\begin{center}
+  \begin{tikzpicture}[scale=1.25,font=\small]
+    \coordinate (O) at ( 0.050000, 1.323311);
+    \def\R{2.524423}
+    \coordinate (A) at (-0.800000, 3.700000);
+    \coordinate (B) at (-2.100000, 0.000000);
+    \coordinate (C) at ( 2.200000, 0.000000);
+    \coordinate (X) at ( 0.050000,-3.493965);
+    \coordinate (D) at (-0.362791, 0.000000);
+    \coordinate (M) at ( 0.050000, 0.000000);
+    \coordinate (K) at (-0.222550,-1.186732);
+    \coordinate (N) at ($(A)!0.5!(K)$);
+  
+    \draw (O) circle (\R);
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (A) -- (X);
+    \draw[dashed] (A) -- (M);
+    \draw (B) -- (X) -- (C);
+  
+    \foreach \Pt in {A,B,C,D,M,K,N,X}
+      \node[dot,inner sep=1.2pt] at (\Pt) {};
+  
+    \node[above]       at (A) {$A$};
+    \node[left]        at (B) {$B$};
+    \node[below=1pt,xshift=-4pt] at (D) {$D$};
+    \node[below=1pt,xshift=4pt]  at (M) {$M$};
+    \node[right]       at (C) {$C$};
+    \node[below left]  at (K) {$K$};
+    \node[left=2pt]   at (N) {$N$};
+    \node[below]       at (X) {$X$};
+  \end{tikzpicture}
+  
+  \smallskip
+  \figcaption{The $A$-symmedian of a triangle.}\label{fig:symmedian}
+  \end{center}
+
+  \newpage
+
+
+
+\begin{lemma}[Properties of the Symmedian]\label{lem:symmedian-props}
+  Let $ABC$ be a triangle, and let the tangents to its circumcircle at
+  $B$ and $C$ meet at point $X$.  Let $AX$ meet $(ABC)$ again at
+  $K$ and $BC$ at $D$.  Let $M$ be the midpoint of $BC$. Then
+  $AD$ is the $A$-symmedian and
+  \begin{enumerate}[(a)]
+    \item $KA$ is a $K$-symmedian of $\triangle KBC$; equivalently,
+          $KA$ and $KM$ are isogonal in $\triangle KBC$.
+    \item $\triangle ABK$ and $\triangle AMC$ are directly similar.
+    \item We have
+          \[
+            \frac{BD}{DC} = \left(\frac{AB}{AC}\right)^2.
+          \]
+    \item We have
+          \[
+            \frac{AB}{BK} = \frac{AC}{CK}.
+          \]
+          The converse of this statement is also true, and is 
+          related to harmonic quadrilaterals.
+    \item If $N$ denotes the midpoint of $AK$, then $N \in (BCX)$.
+    \item $BC$ is the $B$-symmedian of $\triangle BAK$, and the
+          $C$-symmedian of $\triangle CAK$.
+    \item $BC$ is the interior angle bisector of $\angle AMK$,
+          and $MX$ is the exterior angle bisector.
+    \item The four collinear points $A$, $K$, $D$, and $X$ form a
+          harmonic bundle; that is,
+          \[
+            (A,K;D,X) = -1.
+          \]
+  \end{enumerate}
+\end{lemma}
+
+
+Here property (a) is immediate from the tangent construction: in
+triangle $KBC$, the line $KA$ is the isogonal of the median
+$KM$. Property (b) is also useful in reverse, since together with
+Problem~\ref{prob:isogonal-ratios-converse} it can be used to recover
+the symmedian. Property (c) is a special case of
+Lemma~\ref{thm:isogonal-ratios}. Property (e), where $N$ is the
+midpoint of $AK$, and property (g) both follow from straightforward
+angle chasing. Finally, property (h)
+is the basic pole-polar relation for the secant $AXK$ and the
+polar $BC$. The remaining properties are described in the
+exercises. 
+
+\begin{problem}\label{prob:symmedian-d}
+  Verify (d) of Lemma~\ref{lem:symmedian-props}.  \textbf{Hint}: \ref{h4.14}
+\end{problem}
+\newpage
+\begin{problem}\label{prob:symmedian-d-converse}
+  Prove the converse of part~(d) of
+  Lemma~\ref{lem:symmedian-props}: if $K \ne A$ is a point on $(ABC)$ such
+  that
+  \[
+    \frac{AB}{BK} = \frac{AC}{CK}\footnote{Equivalent to saying that the cyclic
+    quadrilateral $ABKC$ is harmonic.},
+  \]
+  then $AK$ is the $A$-symmedian of $\triangle ABC$. 
+  
+\end{problem}
+
+
+\vspace{5em}
+\begin{problem}\label{prob:symmedian-f}
+  Show that (f) of Lemma~\ref{lem:symmedian-props} follows (with some
+  effort) from (d).  \textbf{Hints}: \ref{h4.15},
+  \ref{h4.16}, \ref{h4.17}
+\end{problem}
+\begin{problem}\label{prob:symmedian-g}
+  Prove (g) and (h) of Lemma~\ref{lem:symmedian-props}.  \textbf{Hints}: \ref{h4.18}~\ref{h4.19}
+\end{problem}
+\vspace{5em}
+Extracting some of these properties yields the following.
+
+\begin{lemma}[Symmedians in Cyclic Quadrilaterals]\label{lem:symmedian-cyclic}
+  Let $ABCD$ be a cyclic quadrilateral.  The following are equivalent.
+  \begin{enumerate}[(a)]
+    \item $AB \cdot CD = BC \cdot DA$.
+    \item $AC$ is an $A$-symmedian of $\triangle DAB$.
+    \item $AC$ is a $C$-symmedian of $\triangle BCD$.
+    \item $BD$ is a $B$-symmedian of $\triangle ABC$.
+    \item $BD$ is a $D$-symmedian of $\triangle CDA$.
+  \end{enumerate}
+\end{lemma}
+\newpage
+
+\newpage
+% ══════════════════════════════════════════════════════════════════
+\section{Circles Inscribed in Segments}
+% ══════════════════════════════════════════════════════════════════
+  
+Consider a circle $\Omega$ with center $O$ and chord $AB$. 
+Let $\omega$ be a circle tangent to $\Omega$ at $T$ (internally), 
+and to $AB$ at $K$. Let $M$ be the midpoint of the arc 
+$\arc{AB}$ of $\Omega$ that does not contain $T$. 
+The region bounded by $AB$ and the arc $\arc{AB}$ 
+containing $T$ is called a segment (弓形).
+
+%% FIGURE 4.7A
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  \coordinate (O) at (0.000000, 0.000000);
+  \def\R{2.3}
+  \coordinate (A) at (-2.233271, 0.550000);
+  \coordinate (B) at ( 2.233271, 0.550000);
+  \coordinate (P) at ( 0.450000, 1.389474);
+  \coordinate (K) at ( 0.450000, 0.550000);
+  \coordinate (T) at ( 0.708649, 2.188108);
+  \coordinate (M) at ( 0.000000,-2.300000);
+
+  \draw (O) circle (\R);
+  \draw (A) -- (B);
+  \draw (P) circle (0.839474);
+  \draw[dashed] (T) -- (M);
+  \draw[dotted] (A) -- (M);
+  \draw[dotted] (B) -- (M);
+
+  \foreach \Pt in {A,B,O,P,K,T,M}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[left]        at (A) {$A$};
+  \node[right]       at (B) {$B$};
+  \node[below left=1pt] at (O) {$O$};
+  \node[right=2pt]   at (P) {$P$};
+  \node[below right] at (K) {$K$};
+  \node[above right] at (T) {$T$};
+  \node[below]       at (M) {$M$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{A circle is inscribed in a segment.}\label{fig:circ-segment}
+\end{center}
+
+As the centers of $\omega$ and $\Omega$ are collinear with $T$ by
+tangency, it follows that there is a homothety at $T$ mapping $\omega$
+to $\Omega$.
+
+\begin{problem}\label{prob:TKM-collinear}
+  Show that this homothety takes $K$ to $M$, and in particular that $T$,
+  $K$, and $M$ are collinear.
+\end{problem}
+
+\begin{problem}\label{prob:TMB-BMK}
+  Show that $\triangle TMB \sim \triangle BMK$.
+\end{problem}
+
+The last implication gives that $MK \cdot MT = MB^2$.  So, we deduce
+the following.
+
+\begin{lemma}[Circles Inscribed in Segments]\label{lem:circ-segment}
+  Let $AB$ be a chord of a circle $\Omega$.  Let $\omega$ be a
+  circle tangent to chord $AB$ at $K$ and internally tangent to
+  $\Omega$ at $T$.  Then ray $TK$ passes through the midpoint $M$ of
+  the arc $\arc{AB}$ not containing $T$.
+
+  Moreover, $MA^2 = MB^2$ is the power of $M$ with respect to $\omega$.
+\end{lemma}
+
+\begin{insight*}
+Since we have seen many tangencies and properties relating to the power 
+of $M$, it is natural to observe that these results become 
+very intuitive after performing an inverflection (伊朗反演) 
+with respect to $\triangle AMB$ at $M$.
+\end{insight*}
+
+
+The above configuration extends naturally to the next one, shown in
+Figure~\ref{fig:curvilinear}. Let $C$ be another point on arc
+$\arc{AB}$ containing $T$, and let $D$ be a point on $AB$ such
+that $CD$ is tangent to $\omega$ at $L$. 
+
+The circle $\omega$ is called a \alert{curvilinear incircle} of $\triangle ABC$.
+As $D$ varies along $AB$, we obtain many such circles, hence we refer
+to “a” curvilinear incircle. The next section discusses the special
+case $A=D$. For now, let
+\[
+  I = KL \cap CM.
+\]
+We claim that $I$ is the incenter of $\triangle ABC$.
+
+\begin{problem}\label{prob:CLIT-concyclic}
+  Prove that the points $C$, $L$, $I$, $T$ are concyclic.
+  \textbf{Hints}: \ref{h4.20}~\ref{h4.21}~\ref{h4.22}
+\end{problem}
+
+\begin{problem}\label{prob:MKI-MIT}
+  Show that $\triangle MKI \overset{-}{\sim} \triangle MIT$.  \textbf{Hints}: \ref{h4.23}~\ref{h4.24}
+\end{problem}
+
+How do we derive that $I$ is the incenter?  The similarity
+above gives that $MI^2 = MK \cdot MT$, but yet
+\[
+  MK \cdot MT = MA^2 = MB^2
+\]
+by Lemma~\ref{lem:circ-segment}.  Hence $MI = MA = MB$, and
+the computation above proves the following Sawayama theorem.
+
+\begin{theorem}[Sawayama Theorem 沢山定理]\label{thm:sawayama}
+  Let $ABC$ be a triangle, and let $D$ be a point on side $AB$.
+  Suppose a circle $\omega$ is tangent to $AB$ at $K$, tangent to
+  $CD$ at $L$, and internally tangent to $(ABC)$. Let $M$ be the
+  midpoint of arc $\arc{AB}$ not containing $C$. Then the point
+  \[
+    I = KL \cap CM
+  \]
+  is the incenter of $\triangle ABC$.
+\end{theorem}
+
+% ══════════════════════════════════════════════════════════════════
+
+%% FIGURE 4.7B
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  %% Free objects: outer circle, chord AB, tangency point K on AB, and the arc point C.
+  %% Derived points: the inner tangent circle, T, M, the secant C-D-C', and I = CM \cap KL.
+  %% Do not force C', M', and I to be collinear: that stronger claim is false in general.
+  \coordinate (O)  at ( 0.000000, 0.000000);
+  \def\R{1.900000}
+  \coordinate (A)  at (-1.899342,-0.050000);
+  \coordinate (B)  at ( 1.899342,-0.050000);
+  \coordinate (C)  at (-0.350000, 1.867485);
+  \coordinate (P)  at ( 0.470000, 0.865297);
+  \def\rw{0.915297}
+  \coordinate (K)  at ( 0.470000,-0.050000);
+  \coordinate (T)  at ( 0.906873, 1.669605);
+  \coordinate (M)  at ( 0.000000,-1.900000);
+  \coordinate (L)  at (-0.440790, 0.956020);
+  \coordinate (D)  at (-0.540999,-0.050000);
+  \coordinate (I)  at (-0.245261, 0.740047);
+
+  \draw (O) circle (\R);
+  \draw (A) -- (B);
+  \draw (C) -- (B);
+  \draw (P) circle (\rw);
+  \draw (C) -- (D);
+  \draw[dotted] (C) -- (M);
+  \draw[red, dashed] (L) -- (K);
+  \draw (T) -- (M);
+
+  % Dots
+  \foreach \Pt in {A,B,C,T,M,K,L,D,I}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[left]        at (A) {$A$};
+  \node[right]       at (B) {$B$};
+  \node[above left]  at (C) {$C$};
+  \node[above right] at (T) {$T$};
+  \node[left]  at (L) {$L$};
+  \node[right] at (I) {$I$};
+  \node[below left]  at (D) {$D$};
+  \node[below right] at (K) {$K$};
+  \node[below]       at (M) {$M$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{Curvilinear Incircle Chords. Sawayama Theorem.}\label{fig:curvilinear}
+\end{center}
+
+\newpage
+\section{Mixtilinear Incircles}
+% ══════════════════════════════════════════════════════════════════
+
+The \alert{$A$-mixtilinear incircle (A-偽內切圓)} of a triangle $ABC$ is the circle
+internally tangent to $(ABC)$, as well as to sides $AB$ and
+$AC$.
+
+Throughout this section, we let $\omega_A$ refer to this $A$-mixtilinear
+circle. Let $T$ denote the tangency point of $\omega_A$ with $(ABC)$,
+and $K$ and $L$ the tangency points on $AB$ and $AC$. Taking
+$D=A$ in Theorem~\ref{thm:sawayama}, we know that the incenter $I$ of
+$\triangle ABC$ lies on $KL$.
+
+\begin{theorem}[Mannheim Theorem 曼海姆定理]\label{thm:mannheim}
+  Let $\omega_A$ be the $A$-mixtilinear incircle of $\triangle ABC$,
+  tangent to $AB$ and $AC$ at $K$ and $L$, respectively.
+  Then the incenter $I$ of $\triangle ABC$ is the midpoint of
+  $KL$.
+\end{theorem}
+
+\begin{proof}
+  Easy to show that $I$ lies on $KL$ with Theorem~\ref{thm:sawayama} 
+  and $\triangle AKL$ is isoscele.
+\end{proof}
+
+In Chapter~9 we give a nice alternative proof that $I$ is the midpoint
+of $KL$ using Pascal's theorem.
+
+Let us see if we can learn anything interesting about the point $T$ now.
+Let $M_C$ and $M_B$ be the midpoints of arcs $\arc{AB}$ and
+$\arc{AC}$.  We of course already know (from Lemma~\ref{lem:circ-segment})
+that $T$ is the intersection of lines $KM_C$ and $LM_B$.  Now, extend
+line $TI$ to meet the circumcircle of $\triangle ABC$ again at point $S$.
+The completed figure is shown in Figure~\ref{fig:mixtilinear}.
+
+\begin{problem}\label{prob:mixt-ATK-LTI}
+  Prove that $\angle ATK = \angle LTI$.  \textbf{Hint}: \ref{h4.25}
+\end{problem}
+
+\begin{problem}\label{prob:mixt-S-midpoint}
+  Prove that $S$ is the midpoint of the arc $\arc{BC}$ containing
+  $A$.  \textbf{Hint}: \ref{h4.26}
+\end{problem}
+
+Hence, we deduce that line $TI$ is the angle bisector of $\angle BTC$. 
+A second way to prove this is
+through angle chasing: quadrilaterals $BKIT$ and
+$CLIT$ are cyclic.
+In any case this gives us $\angle M_C TS = \angle KTI = \angle KBI = \angle ABI$
+for free, allowing us to establish the same conclusion as before.
+
+%% FIGURE 4.8A
+\begin{center}
+\begin{tikzpicture}[scale=1.,font=\small]
+  % ── Left subfigure: A-mixtilinear incircle ──────────────────────
+  \begin{scope}
+    %% Free points: A, B, C.
+    %% Derived points: circumcenter O, incenter I, mixtilinear center, K, L, T.
+    \coordinate (O)  at (-0.050000, 0.064615);
+    \def\R{2.221690}
+    \coordinate (A)  at (-0.450000, 2.250000);
+    \coordinate (B)  at (-2.000000,-1.000000);
+    \coordinate (C)  at ( 1.900000,-1.000000);
+    \coordinate (I)  at (-0.254958, 0.101091);
+    \coordinate (Pw) at (-0.186286,-0.655517);
+    \def\rw{1.488775}
+    \coordinate (K)  at (-1.530059,-0.014641);
+    \coordinate (L)  at ( 1.020143, 0.216824);
+    \coordinate (T)  at (-0.463125,-2.118326);
+
+    \draw (O) circle (\R);
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (Pw) circle (\rw);
+    \draw[red, dashed] (K) -- (L);
+
+    % Dots
+    \foreach \Pt in {A,B,C,I,K,L,T}
+      \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+    \node[above]       at (A)  {$A$};
+    \node[left]        at (B)  {$B$};
+    \node[right]       at (C)  {$C$};
+    \node[right=2pt]   at (I)  {$I$};
+    \node[left=2pt]    at (K)  {$K$};
+    \node[right=2pt]   at (L)  {$L$};
+    \node[below]       at (T)  {$T$};
+  \end{scope}
+
+  % ── Right subfigure: with arc midpoints and S ───────────────────
+  \begin{scope}[xshift=5.6cm]
+    %% Free points: A, B, C.
+    %% Derived points: O, I, mixtilinear center, K, L, T, M_C, M_B, S.
+    \coordinate (O)  at (-0.050000, 0.064615);
+    \def\R{2.221690}
+    \coordinate (A)  at (-0.450000, 2.250000);
+    \coordinate (B)  at (-2.000000,-1.000000);
+    \coordinate (C)  at ( 1.900000,-1.000000);
+    \coordinate (I)  at (-0.254958, 0.101091);
+    \coordinate (Pw) at (-0.186286,-0.655517);
+    \def\rw{1.488775}
+    \coordinate (K)  at (-1.530059,-0.014641);
+    \coordinate (L)  at ( 1.020143, 0.216824);
+    \coordinate (T)  at (-0.463125,-2.118326);
+    \coordinate (MC) at (-2.055305, 1.020992);
+    \coordinate (MB) at ( 1.750347, 1.366405);
+    \coordinate (S)  at (-0.050000, 2.286305);
+    \coordinate (Qbk) at (-0.800801,-0.967184);
+    \coordinate (Qcl) at ( 0.495844,-1.088799);
+
+    \draw (O) circle (\R);
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (Pw) circle (\rw);
+    \draw [red, dashed](K) -- (L);
+    \draw (MC) -- (MB);
+    \draw (MC) -- (T);
+    \draw (MB) -- (T);
+    \draw[dashed] (T) -- (S);
+    \draw[dotted] (Qbk) circle (1.199648);
+    \draw[dotted] (Qcl) circle (1.406961);
+    \draw[dotted] (B) -- (MB);
+    \draw[dotted] (C) -- (MC);
+
+    % Dots
+    \foreach \Pt in {A,B,C,I,K,L,T,MC,MB,S}
+      \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+    \node[above left]  at (A)  {$A$};
+    \node[above right] at (S)  {$S$};
+    \node[left]        at (MC) {$M_C$};
+    \node[right]       at (MB) {$M_B$};
+    \node[left]        at (B)  {$B$};
+    \node[right=2pt]   at (I)  {$I$};
+    \node[right]       at (C)  {$C$};
+    \node[left=2pt]    at (K)  {$K$};
+    \node[right=2pt]   at (L)  {$L$};
+    \node[below]       at (T)  {$T$};
+  \end{scope}
+\end{tikzpicture}
+
+\smallskip
+\figcaption{An $A$-mixtilinear incircle.}\label{fig:mixtilinear}
+\end{center}
+
+%% FIGURE 4.8B
+\begin{center}
+\begin{tikzpicture}[scale=1.8,font=\small]
+  \coordinate (O)  at (-0.050000, 0.064615);
+  \def\R{2.221690}
+  \coordinate (A)  at (-0.450000, 2.250000);
+  \coordinate (B)  at (-2.000000,-1.000000);
+  \coordinate (C)  at ( 1.900000,-1.000000);
+  \coordinate (T)  at (-0.463125,-2.118326);
+  \coordinate (D)  at (-0.254958,-1.000000);
+  \coordinate (E)  at ( 0.154958,-1.000000);
+  \coordinate (I)  at (-0.254958, 0.101091);
+  \coordinate (IA) at ( 0.154958,-4.415240);
+  \coordinate (Pw) at (-0.186286,-0.655517);
+
+  \draw (O) circle (\R);
+  \draw[dashed] (I) circle (1.101091);
+  \draw[dashed] (Pw) circle (1.488775);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (T) -- (B);
+  \draw (T) -- (C);
+  \draw (A) -- (T);
+  \draw (A) -- (E);
+  \draw (T) -- (D);
+
+  \path pic[draw,angle radius=25pt] {angle = B--A--T};
+  \path pic[draw,angle radius=20pt] {angle = B--A--T};
+  \path pic[draw,angle radius=25pt] {angle = E--A--C};
+  \path pic[draw,angle radius=20pt] {angle = E--A--C};
+  \pgfmathanglebetweenpoints{\pgfpointanchor{T}{center}}{\pgfpointanchor{B}{center}}
+  \let\angTB\pgfmathresult
+  \pgfmathanglebetweenpoints{\pgfpointanchor{T}{center}}{\pgfpointanchor{A}{center}}
+  \let\angTA\pgfmathresult
+  \pgfmathanglebetweenpoints{\pgfpointanchor{T}{center}}{\pgfpointanchor{D}{center}}
+  \let\angTD\pgfmathresult
+  \pgfmathanglebetweenpoints{\pgfpointanchor{T}{center}}{\pgfpointanchor{C}{center}}
+  \let\angTC\pgfmathresult
+  \draw ($(T)+(\angTA:0.24)$) arc[start angle=\angTA,end angle=\angTB,radius=0.24];
+  \draw ($(T)+(\angTD:0.24)$) arc[start angle=\angTD,end angle=\angTC,radius=0.24];
+
+  \foreach \Pt in {A,B,C,T,D,E}
+    \node[dot,inner sep=1.2pt] at (\Pt) {};
+
+  \node[above]       at (A) {$A$};
+  \node[left]        at (B) {$B$};
+  \node[below right]       at (D) {$D$};
+  \node[below right] at (E) {$E$};
+  \node[right]       at (C) {$C$};
+  \node[below]       at (T) {$T$};
+\end{tikzpicture}
+
+\smallskip
+\figcaption{Segments $AT$ and $AE$ are isogonal in $\triangle ABC$,
+  while segments $TD$ and $TA$ are isogonal in $\triangle TBC$.}\label{fig:isogonal-mixt}
+\end{center}
+
+A clean way to obtain the isogonality in
+Figure~\ref{fig:isogonal-mixt} is to apply the \alert{inverflection} at $A$, which sends
+$(ABC)$ to $BC$ and swaps $B$ and $C$.
+Meanwhile, in Problem~\ref{prob:mixt-isoBC} we ask the reader to prove
+that the isogonal of $TA$ with respect to $\triangle TBC$ passes
+through the contact point of the incircle at $BC$. These
+additional results are exhibited in Figure~\ref{fig:isogonal-mixt}.
+
+Combining Theorem~\ref{thm:mannheim} with the results in
+Figure~\ref{fig:mixtilinear} and Figure~\ref{fig:isogonal-mixt}, we
+obtain one big lemma:
+
+\begin{lemma}[Mixtilinear Incircles]\label{lem:mixtilinear}
+  Let $ABC$ be a triangle and let its $A$-mixtilinear circle be tangent
+  to $AB$, $AC$, and $(ABC)$ at $K$, $L$, and $T$,
+  respectively.  Denote by $D$ and $E$ the contact points of the
+  incircle and $A$-excircle on $BC$, respectively.
+  \begin{enumerate}[(a)]
+    \item The midpoint $I$ of $KL$ is the incenter of $\triangle ABC$.
+    \item Lines $TK$ and $TL$ pass through the midpoints of arcs
+          $\arc{AB}$ and $\arc{AC}$ not containing $T$.
+    \item Line $TI$ passes through the midpoint of arc $\arc{BC}$
+          containing $A$.
+    \item The angles $\angle BAT$ and $\angle CAE$ are equal.
+    \item The angles $\angle BTA$ and $\angle CTD$ are equal.
+    \item Quadrilaterals $BKIT$ and $CLIT$ are concyclic.
+  \end{enumerate}
+  For even more, see Chapter 7: Barycentric Coordinates.
+\end{lemma}
+
+\clearpage
+\section{Practice Problems}
+\begin{problem}[Mannheim Theorem]\label{prob:mannheim-midpoint}
+  Let $\omega_A$ be the $A$-mixtilinear incircle of $\triangle ABC$,
+  tangent to $AB$ and $AC$ at $K$ and $L$, respectively.
+  Prove that the incenter $I$ of $\triangle ABC$ is the midpoint of
+  $KL$ without using Theorem~\ref{thm:sawayama}.
+\end{problem}
+\vfill
+\begin{problem}[Hong Kong 1998]\label{prob:HK1998}
+  Let $PQRS$ be a cyclic quadrilateral with $\angle PSR = 90\dg$ and
+  let $H$ and $K$ be the feet of the altitudes from $Q$ to lines $PR$
+  and $PS$.  Prove that $HK$ bisects $QS$.
+  \textbf{Hints}: \ref{h4.27}~\ref{h4.28}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[USAMO 1988/4]\label{prob:USAMO1988-4}
+  Suppose $\triangle ABC$ is a triangle with incenter $I$.  Show that
+  the circumcenters of $\triangle IAB$, $\triangle IBC$, and
+  $\triangle ICA$ lie on a circle whose center is the circumcenter of
+  $\triangle ABC$.  \textbf{Hint}: \ref{h4.29}
+  % EGMO-only solution-page reference: \quad \textbf{Sol}: p.249
+\end{problem}
+\vfill
+\begin{problem}[USAMO 1995/3]\label{prob:USAMO1995-3}
+  Given a nonisosceles, nonright triangle $ABC$, let $O$ denote its
+  circumcenter, and let $A_1$, $B_1$, and $C_1$ be the midpoints of
+  sides $BC$, $CA$, and $AB$, respectively.  Point $A_2$
+  is located on the ray $OA_1$ so that $\triangle OAA_1$ is similar to
+  $\triangle OA_2A$.  Points $B_2$ and $C_2$ on rays $OB_1$ and $OC_1$,
+  respectively, are defined similarly.  Prove that lines $AA_2$, $BB_2$,
+  and $CC_2$ are concurrent.  \textbf{Hints}: \ref{h4.30}~\ref{h4.31}~\ref{h4.32}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[USA TST 2014]\label{prob:USATST2014}
+  Let $ABC$ be an acute triangle and let $X$ be a variable interior
+  point on the minor arc $\arc{BC}$.  Let $P$ and $Q$ be the feet
+  of the perpendiculars from $X$ to lines $CA$ and $CB$, respectively.
+  Let $R$ be the intersection of line $PQ$ and the perpendicular from
+  $B$ to $AC$.  Let $\ell$ be the line through $P$ parallel to
+  $XR$.  Prove that as $X$ varies along minor arc $\arc{BC}$,
+  the line $\ell$ always passes through a fixed point.
+  \textbf{Hints}: \ref{h4.33}~\ref{h4.34}
+  % EGMO-only solution-page reference: \quad \textbf{Sol}: p.249
+\end{problem}
+\vfill
+\begin{problem}[USA TST 2011/1]\label{prob:USATST2011-1}
+  In an acute scalene triangle $ABC$, points $D$, $E$, $F$ lie on sides
+  $BC$, $CA$, $AB$, respectively, such that $AD \perp BC$,
+  $BE \perp CA$, $CF \perp AB$.  Altitudes $AD$,
+  $BE$, $CF$ meet at orthocenter $H$.  Points $P$ and $Q$ lie
+  on segment $EF$ such that $AP \perp EF$ and
+  $HQ \perp EF$.  Lines $DP$ and $QH$ intersect at point $R$.
+  Compute $HQ/HR$.  \textbf{Hints}: \ref{h4.35}~\ref{h4.36}~\ref{h4.37}
+  % EGMO-only solution-page reference: \quad \textbf{Sol}: p.250
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[ELMO Shortlist 2012]\label{prob:ELMO2012}
+  Circles $\Omega$ and $\omega$ are internally tangent at point $C$.
+  Chord $AB$ of $\Omega$ is tangent to $\omega$ at $E$, where $E$ is
+  the midpoint of $AB$.  Another circle, $\omega_1$, is tangent to
+  $\Omega$, $\omega$, and $AB$ at $D$, $Z$, and $F$ respectively.
+  Rays $CD$ and $AB$ meet at $P$.  If $M \ne C$ is the midpoint of
+  major arc $AB$, show that
+  \[
+    \tan\angle ZEP = \frac{PE}{CM}.
+  \]
+  \textbf{Hints}: \HintRef{h4.38}~\HintRef{h4.39}~\HintRef{h4.40}~\HintRef{h4.41}
+\end{problem}
+\vfill
+\begin{problem}[USAMO 2011/5]\label{prob:USAMO2011-5}
+  Let $P$ be a point inside convex quadrilateral $ABCD$.  Points $Q_1$
+  and $Q_2$ are located within $ABCD$ such that
+  \[
+    \angle Q_1 BC = \angle ABP,\quad \angle Q_1 CB = \angle DCP,
+  \]
+  \[
+    \angle Q_2 AD = \angle BAP,\quad \angle Q_2 DA = \angle CDP.
+  \]
+  Prove that $Q_1 Q_2 \parallel AB$ if and only if
+  $Q_1 Q_2 \parallel CD$.  \textbf{Hints}: \HintRef{h4.42}~\HintRef{h4.43}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[Japanese Olympiad 2009]\label{prob:Japan2009}
+  Triangle $ABC$ is inscribed in circle $\Gamma$.  A circle with center
+  $O$ is drawn, tangent to side $BC$ at a point $P$, and internally
+  tangent to the arc $BC$ of $\Gamma$ not containing $A$ at a point $Q$.
+  Show that if $\angle BAO = \angle CAO$ then $\angle PAO = \angle QAO$.
+  \textbf{Hints}: \HintRef{h4.44}~\HintRef{h4.45}~\HintRef{h4.46}
+\end{problem}
+\vfill
+\begin{problem}\label{prob:mixt-isoBC}
+  Let $ABC$ be a triangle and let its incircle touch $BC$ at $D$.
+  Let $T$ be the tangency point of the $A$-mixtilinear incircle with
+  $(ABC)$.  Prove that $\angle BTA = \angle CTD$.
+  \textbf{Hints}: \HintRef{h4.47}~\HintRef{h4.48}~\HintRef{h4.49}~\HintRef{h4.50}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[Vietnam TST 2003/2]\label{prob:VietnamTST2003}
+  Let $ABC$ be a scalene triangle with circumcenter $O$ and incenter
+  $I$.  Let $H$, $K$, $L$ be the feet of the altitudes of triangle
+  $ABC$ from the vertices $A$, $B$, $C$, respectively.  Denote by $A_0$,
+  $B_0$, $C_0$ the midpoints of these altitudes $AH$, $BK$,
+  $CL$, respectively.  The incircle of triangle $ABC$ touches the
+  sides $BC$, $CA$, $AB$ at the points $D$, $E$, $F$,
+  respectively.  Prove that the four lines $A_0 D$, $B_0 E$, $C_0 F$,
+  and $OI$ are concurrent.  \textbf{Hints}: \HintRef{h4.51}~\HintRef{h4.52}~\HintRef{h4.53}
+  % EGMO-only solution-page reference: \quad \textbf{Sol}: p.250
+\end{problem}
+\noindent
+\begingroup
+\raggedright
+\input{UCCGEO_ch4_problem_457_figure.tex}
+
+\smallskip
+\figcaption{The configuration in \Cref{prob:VietnamTST2003}.}\label{fig:vietnam-tst-2003-2}
+\par
+\endgroup
+\vfill
+\begin{problem}[Sharygin 2013]\label{prob:Sharygin2013}
+  The incircle of $\triangle ABC$ touches $BC$, $CA$,
+  $AB$ at points $A'$, $B'$ and $C'$ respectively.  The
+  perpendicular from the incenter $I$ to the $C$-median meets the line
+  $A'B'$ in point $K$.  Prove that $CK \parallel AB$.
+  \textbf{Hints}: \HintRef{h4.54}~\HintRef{h4.55}~\HintRef{h4.56}
+\end{problem}
+\vfill
+\clearpage
+\begin{problem}[APMO 2012/4]\label{prob:APMO2012-4}
+  Let $ABC$ be an acute triangle.  Denote by $D$ the foot of the
+  perpendicular line drawn from the point $A$ to the side $BC$, by $M$
+  the midpoint of $BC$, and by $H$ the orthocenter of $ABC$.  Let
+  $E$ be the point of intersection of the circumcircle $\Gamma$ of the
+  triangle $ABC$ and the ray $MH$, and $F$ be the point of intersection
+  (other than $E$) of the line $ED$ and the circle $\Gamma$.  Prove
+  that $\tfrac{BF}{CF} = \tfrac{AB}{AC}$ must hold.
+  \textbf{Hints}: \HintRef{h4.57}~\HintRef{h4.58}~\HintRef{h4.59}~\HintRef{h4.60}
+  % EGMO-only solution-page reference: \quad \textbf{Sol}: p.251
+\end{problem}
+\vfill
+\begin{problem}[Shortlist 2002/G7]\label{prob:SL2002G7}
+  The incircle $\Omega$ of the acute triangle $ABC$ is tangent to
+  $BC$ at a point $K$.  Let $AD$ be an altitude of triangle
+  $ABC$, and let $M$ be the midpoint of the segment $AD$.  If $N$
+  is the common point of the circle $\Omega$ and the line $KM$ (distinct
+  from $K$), then prove that the incircle $\Omega$ and the circumcircle
+  of triangle $BCN$ are tangent to each other at the point $N$.
+  \textbf{Hints}: \HintRef{h4.61}~\HintRef{h4.62}~\HintRef{h4.63}~\HintRef{h4.64}~\HintRef{h4.65}
+\end{problem}
+\vfill
+\clearpage
+
+\section*{Hints}
+
+\newcounter{hintctr}
+\renewcommand{\thehintctr}{4.\arabic{hintctr}}
+\newcommand{\hintitem}[2]{%
+  \refstepcounter{hintctr}\label{#1}\noindent\textbf{\thehintctr.}\enspace #2\par\smallskip}
+
+{\small
+\hintitem{h4.1}{This is just angle chasing.}
+\hintitem{h4.2}{Check that $\angle YXP = \angle AKP$.}
+\hintitem{h4.3}{First place \(K\) on \((PBC)\). Then reflect across \(BC\): the reflected point on the circumcircle becomes the orthocenter of \(\triangle PBC\).}
+\hintitem{h4.4}{Add and subtract lengths to obtain $LH = XP$.}
+\hintitem{h4.5}{In Figure~4.2A, consider the midpoint of $II_A$.}
+\hintitem{h4.6}{Two exterior common tangents should have the same length.}
+\hintitem{h4.7}{Use a homothety.}
+\hintitem{h4.8}{Consider triangles $XED$ and $XAK$.}
+\hintitem{h4.9}{This is essentially the same as the previous exercise.}
+\hintitem{h4.10}{Simson lines! Although angle chasing works as well.}
+\hintitem{h4.11}{Note that $AI$ bisects $\angle B^\prime A C^\prime$.}
+\hintitem{h4.12}{Trigonometric form of Ceva's theorem.}
+\hintitem{h4.13}{Use the law of sines.}
+\hintitem{h4.14}{Use property (b) twice.}
+\hintitem{h4.15}{Begin by letting $N$ be the point on $AK$ so that $BN$ is isogonal to $BC$.}
+\hintitem{h4.16}{Prove a more general version of~(b).}
+\hintitem{h4.17}{Combine this with~(d) to show that $N$ is a midpoint.}
+\hintitem{h4.18}{Use both (e) and (f).}
+\hintitem{h4.19}{Let $T$ be the intersection of the tangents at $A$ and $K$. Show that $ATKM$ is cyclic and recall $TK = TA$.}
+\hintitem{h4.20}{Prove that $\angle TLK = \angle TCM$.}
+\hintitem{h4.21}{It is equivalent to show that arcs $\arc{TK}$ and $\arc{TM}$ have the same measure.}
+\hintitem{h4.22}{This follows from the homothety used in the proof of Lemma~\ref{lem:circ-segment}.}
+\hintitem{h4.23}{This is pure angle chasing.}
+\hintitem{h4.24}{Just check that $\measuredangle MIT = -\measuredangle MKI$.}
+\hintitem{h4.25}{Symmedians.}
+\hintitem{h4.26}{Since $\angle M_C TA = \angle STM_B$, this is straight angle chasing now.}
+\hintitem{h4.27}{What is line $QS$?}
+\hintitem{h4.28}{Simson lines. Lemma~\ref{lem:simson-bisect} kills this.}
+\hintitem{h4.29}{You should be laughing.}
+\hintitem{h4.30}{Draw a good diagram. What is the relation of $A_2$, $B$, $C$ to $(ABC)$?}
+\hintitem{h4.31}{What is $OA_1 \cdot OA_2$ in terms of the circumradius $R$?}
+\hintitem{h4.32}{The three concur at the symmedian point.}
+\hintitem{h4.33}{What is the fixed point?}
+\hintitem{h4.34}{Simson lines.}
+\hintitem{h4.35}{You need two configurations. Use a good diagram to figure out what $HQ/HR$ should be.}
+\hintitem{h4.36}{Do you see an incenter?}
+\hintitem{h4.37}{H is the incenter of triangle $DEF$.}
+\setcounter{practicehintctr}{37}
+\practicehintentry{h4.38}{\(\tan\angle ZEP = \tan\angle ZCE = \tfrac{EZ}{ZC} = \tfrac{PE}{CM}\).}
+\practicehintentry{h4.39}{\(\triangle CZM \sim \triangle EZP\), so it is enough to show \(\angle CZE = \angle PZM\).}
+\practicehintentry{h4.40}{Recall Lemma~\ref{lem:circ-segment}. How is \(ZM\) related to the circles?}
+\practicehintentry{h4.41}{Line \(PZ\) passes through the centers of \(\omega\) and \(\omega_1\).}
+\practicehintentry{h4.42}{Something is concurrent. Draw a good diagram.}
+\practicehintentry{h4.43}{Isogonal conjugates.}
+\practicehintentry{h4.44}{Which quadrilateral is cyclic?}
+\practicehintentry{h4.45}{Complement Lemma~\ref{lem:circ-segment} by extending \(AO\) to meet \(\Omega\) again.}
+\practicehintentry{h4.46}{Angle chase to show that \(A,P,O,Q\) is cyclic.}
+\practicehintentry{h4.47}{Start from Lemma~\ref{lem:mixtilinear}(d). There is a hidden symmetry here.}
+\practicehintentry{h4.48}{Let \(S\) be the reflection of \(T\) across the perpendicular bisector of \(BC\).}
+\practicehintentry{h4.49}{Line \(DT\) passes through the reflection of \(A\) across the perpendicular bisector of \(BC\).}
+\practicehintentry{h4.50}{It is enough to show that \(A\), \(E\), and \(S\) are collinear, where \(E\) is the reflection of \(D\). Use Lemma~\ref{lem:mixtilinear}.}
+\practicehintentry{h4.51}{Use Lemma~\ref{lem:midalt} first to replace the midpoint-of-altitude points.}
+\practicehintentry{h4.52}{Find the relevant homothety.}
+\practicehintentry{h4.53}{There is a homothety between triangles \(I_A I_B I_C\) and \(DEF\).}
+\practicehintentry{h4.54}{Since \(CI \perp A^\prime B^\prime\) and \(CM \perp IK\), rewrite the conclusion in an equivalent form.}
+\practicehintentry{h4.55}{What is the orthocenter of \(\triangle CIK\)?}
+\practicehintentry{h4.56}{Now use Lemma~\ref{lem:incirc-concur}.}
+\practicehintentry{h4.57}{Which quadrilateral is cyclic?}
+\practicehintentry{h4.58}{Reflect the orthocenter to bring in \(HM\).}
+\practicehintentry{h4.59}{Interpret \(\tfrac{AB}{AC} = \tfrac{BF}{FC}\).}
+\practicehintentry{h4.60}{Since \(\angle MEA = 90^\circ\), angle chase to show that \(AF\) is a symmedian.}
+\practicehintentry{h4.61}{Which configurations come to mind?}
+\practicehintentry{h4.62}{Begin with Lemma~\ref{lem:midalt} and Lemma~\ref{lem:circ-segment}.}
+\practicehintentry{h4.63}{Let \(KI_A\) meet the perpendicular bisector of \(BC\) at \(T\), where \(I_A\) is the \(A\)-excenter. Show that \(BNCT\) is cyclic.}
+\practicehintentry{h4.64}{Use power of a point.}
+\practicehintentry{h4.65}{Compute \(KN\) from \(I_A N \cdot I_A K = I_A I^2 - r^2\).}
+
+}
+\newpage
+\section*{References}
+
+\begin{enumerate}
+\item Evan Chan, \textit{Euclidean Geometry in Mathematical Olympiads} (EGMO).
+\item 李雙言, \textit{Plane Geometry}, \url{https://lii4.github.io/Plane_Geometry.pdf}.
+\item Adam Smith, \textit{The Wealth of Nations}.
+\end{enumerate}
+
+\end{document}
