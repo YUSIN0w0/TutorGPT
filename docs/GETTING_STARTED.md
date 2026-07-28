@@ -4,6 +4,87 @@ This guide is bilingual because the kit is intended for teachers who may write i
 
 這份教學中英文並列。公開版刻意只保留最簡單的工作流：寫一個 `.tex` 檔、請 AI 產生草稿、幾何圖優先用 GeoGebra 製作、最後用 XeLaTeX 編譯。
 
+## 0. Start here: the simple setup
+
+### English: do these steps first
+
+1. Download and install the [ChatGPT desktop app for macOS](https://chatgpt.com/download/), then sign in. Use ChatGPT for drafting and discussion.
+2. Open Finder and create a new folder, for example `Documents/UCCGEO-lecture`.
+3. On the GitHub page, click the green **Code** button, choose **Download ZIP**, unzip it, and put the unzipped repository inside `UCCGEO-lecture`.
+4. Install **MacTeX** by opening the downloaded installer and following the installation steps. It provides XeLaTeX and `latexmk`.
+5. Install **VS Code** or **Cursor**, then install the **LaTeX Workshop** extension.
+6. Open the unzipped repository folder in VS Code or Cursor. Open the folder itself, not only the `files/` subfolder.
+7. Open Terminal, move into the repository folder, and run the example:
+
+   ```bash
+   bash harness/check_lecture.sh files/example_minimal_note.tex
+   ```
+
+8. Confirm that `files/example_minimal_note.pdf` was created. If it opens and shows English, Traditional Chinese, a theorem, and a problem, the basic setup is working.
+9. Duplicate `files/example_minimal_note.tex`, rename the copy, and start writing your own note. For example: `files/my_first_note.tex`.
+10. Ask ChatGPT for one section at a time, paste the returned LaTeX body into your `.tex` file, and save. LaTeX Workshop should compile automatically.
+
+If you use Codex inside the ChatGPT desktop app, select the repository folder as its workspace. If your ChatGPT setup cannot open a local folder, attach only the relevant `.tex` file and the small context it needs; keep the actual source files in VS Code or Cursor.
+
+### 繁體中文：先照這十步做
+
+1. 先下載並安裝 [macOS 版 ChatGPT 桌面 App](https://chatgpt.com/download/)，登入帳號。ChatGPT 用來討論與產生講義草稿。
+2. 打開 Finder，建立一個新資料夾，例如 `Documents/UCCGEO-lecture`。
+3. 在 GitHub 頁面按綠色的 **Code**，選 **Download ZIP**，解壓縮後，把解壓縮出來的 repo 資料夾放進 `UCCGEO-lecture`。
+4. 打開下載好的安裝檔安裝 **MacTeX**，依照畫面按步驟完成。它會提供 XeLaTeX 和 `latexmk`。
+5. 安裝 **VS Code** 或 **Cursor**，再安裝 **LaTeX Workshop** extension。
+6. 用 VS Code 或 Cursor 開啟解壓縮後的 repo 資料夾。要開啟最外層資料夾，不是只開 `files/`。
+7. 打開 Terminal，進入 repo 資料夾，執行最小範例：
+
+   ```bash
+   bash harness/check_lecture.sh files/example_minimal_note.tex
+   ```
+
+8. 確認 `files/example_minimal_note.pdf` 已經產生。打開它，如果看得到英文、繁體中文、定理框和題目框，代表基本設定完成。
+9. 複製 `files/example_minimal_note.tex`，重新命名後開始寫自己的講義，例如 `files/my_first_note.tex`。
+10. 請 ChatGPT 一次產生一個小節，把回傳的 LaTeX body 貼進 `.tex` 檔，存檔。LaTeX Workshop 應該會自動編譯。
+
+如果你在 ChatGPT 桌面 App 裡使用 Codex，請把 repo 資料夾選成 workspace。如果你的 ChatGPT 設定不能直接開啟本機資料夾，就只上傳相關的 `.tex` 檔和必要的小段上下文；真正的原始檔仍然放在 VS Code 或 Cursor 裡管理。
+
+### The shortest version / 最短版本
+
+```text
+下載 ChatGPT 桌面 App
+→ 建立 UCCGEO-lecture 資料夾
+→ 下載並解壓縮 GitHub repo
+→ 安裝 MacTeX、VS Code/Cursor、LaTeX Workshop
+→ 開啟 repo 資料夾
+→ 執行 example smoke test
+→ 複製 example_minimal_note.tex
+→ 請 AI 產生一個小節
+→ 存檔並查看 PDF
+```
+
+### First message to the AI / 第一次貼給 AI 的訊息
+
+After opening the repository folder in your AI coding workspace, paste this
+message. It tells the AI to start with the smallest safe task:
+
+```text
+You are working inside the opened UCCGEO lecture repository.
+First read README.md, docs/GETTING_STARTED.md, and files/example_minimal_note.tex.
+Do not edit the template or released chapters yet.
+Run:
+  bash harness/check_lecture.sh files/example_minimal_note.tex
+Then tell me whether the setup is complete and what the next smallest step is.
+```
+
+開啟 repo 資料夾後，把下面這段貼給 AI。它會先做最小檢查，不會一開始就修改大量檔案：
+
+```text
+你現在在已開啟的 UCCGEO 講義 repo 裡工作。
+請先閱讀 README.md、docs/GETTING_STARTED.md、files/example_minimal_note.tex。
+先不要修改 template 或已發布的章節。
+請執行：
+  bash harness/check_lecture.sh files/example_minimal_note.tex
+然後告訴我設定是否完成，以及下一個最小步驟是什麼。
+```
+
 ## 1. What is included
 
 ### English
@@ -11,7 +92,7 @@ This guide is bilingual because the kit is intended for teachers who may write i
 The public kit should contain these layers:
 
 - `template/`: a portable `ucc.sty` and one starter lecture file;
-- `examples/`: a synthetic smoke-test document and a description of the expected PDF;
+- `files/example_minimal_note.tex`: a synthetic smoke-test document and its expected PDF;
 - `files/UCCGEO_ch4.tex` through `files/UCCGEO_ch7.tex`: student-facing `.tex`, final `.pdf`, and every referenced figure asset;
 - `harness/`: compile checks and small AI workflow skills;
 - `docs/`: this guide, release boundaries, and source-provenance notes;
@@ -26,7 +107,7 @@ The public repository should not include private reference PDFs, temporary rende
 公開版應分成以下幾層：
 
 - `template/`：可攜式的 `ucc.sty` 與一份起始講義；
-- `examples/`：不依賴外部教材的最小測試講義，以及預期輸出說明；
+- `files/example_minimal_note.tex`：不依賴外部教材的最小測試講義，以及預期輸出說明；
 - `files/UCCGEO_ch4.tex` 到 `files/UCCGEO_ch7.tex`：講義 `.tex`、最終 `.pdf`，以及所有被引用的圖檔一起放入；
 - `harness/`：編譯檢查與幾個小型 AI 工作流 skill；
 - `docs/`：本教學、發布邊界與來源 provenance 說明；

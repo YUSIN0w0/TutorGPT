@@ -10,6 +10,13 @@ This first GitHub draft contains:
 - GeoGebra-first geometry guidance;
 - student-facing Chapters 4--7, their final PDFs, and the figure assets they reference.
 
+## Start here
+
+New users should read [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) and
+follow its first ten steps in order: install the ChatGPT desktop app, create a
+folder, download this repository, install MacTeX and an editor, run the example,
+then duplicate the example file for a first lecture note.
+
 ## Quick smoke test
 
 Install MacTeX, then run from this repository root:
