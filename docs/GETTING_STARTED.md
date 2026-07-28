@@ -85,6 +85,8 @@ Then tell me whether the setup is complete and what the next smallest step is.
 然後告訴我設定是否完成，以及下一個最小步驟是什麼。
 ```
 
+如果你希望 AI 不只是回答問題，而是完整帶你從環境設定、範例講義、內容規劃、逐節撰寫、GeoGebra 圖形、PDF cache 到發布前檢查，請改用 [GUIDED_WORKFLOW_PROMPT.md](GUIDED_WORKFLOW_PROMPT.md)。它會要求 AI 每次只帶一個步驟，等待你回覆後才繼續。
+
 ## 1. What is included
 
 ### English

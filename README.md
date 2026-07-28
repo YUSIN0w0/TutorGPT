@@ -8,6 +8,7 @@ This first GitHub draft contains:
 - a one-file personalization workflow for fonts and local preferences;
 - PDF-to-TeX and PDF-cache skills;
 - GeoGebra-first geometry guidance;
+- a guided workflow prompt that leads a teacher through the whole lecture-building process one step at a time;
 - student-facing Chapters 4--7, their final PDFs, and the figure assets they reference.
 
 ## Start here
@@ -34,5 +35,7 @@ done
 ```
 
 Read [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) before changing the workflow. Use [docs/CUSTOMIZATION_PROMPT.md](docs/CUSTOMIZATION_PROMPT.md) to let an AI assistant create `config/ucc-user-config.tex` instead of editing every chapter.
+
+For a more guided experience, paste [docs/GUIDED_WORKFLOW_PROMPT.md](docs/GUIDED_WORKFLOW_PROMPT.md) into an AI agent and let it lead the process one confirmed step at a time.
 
 The chapter sources use relative paths to `figures/` and `template/`; keep the repository layout intact.
