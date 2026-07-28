@@ -1,8 +1,8 @@
 # UCCGEO Lecture Kit: Getting Started
 
-This guide is bilingual because the kit is intended for teachers who may write in English, Traditional Chinese, or both. The public workflow is deliberately small: write a `.tex` file, ask an AI assistant for a draft, draw geometry in GeoGebra when possible, and compile with XeLaTeX.
+This guide is bilingual because the kit is intended for teachers who may write in English, Traditional Chinese, or both. The public workflow is deliberately small: write a `.tex` file, ask an AI assistant for a draft, draw and verify geometry yourself in GeoGebra when possible, give the exported asset to the AI for integration, and compile with XeLaTeX.
 
-這份教學中英文並列。公開版刻意只保留最簡單的工作流：寫一個 `.tex` 檔、請 AI 產生草稿、幾何圖優先用 GeoGebra 製作、最後用 XeLaTeX 編譯。
+這份教學中英文並列。公開版刻意只保留最簡單的工作流：寫一個 `.tex` 檔、請 AI 產生草稿、由使用者自己用 GeoGebra 畫圖並驗證，再把匯出的檔案交給 AI 整合，最後用 XeLaTeX 編譯。
 
 ## 0. Start here: the simple setup
 
@@ -312,9 +312,9 @@ The repository's smoke-test file is intentionally synthetic. A clean clone shoul
 
 AI systems are often unreliable at producing geometry diagrams directly in TikZ. For a classroom figure, prefer this workflow:
 
-1. Construct and verify the figure in GeoGebra.
-2. Export it with a GeoGebra-to-TeX / Asymptote plugin that you trust.
-3. Copy the generated code into the lecture source.
+1. Construct and verify the figure yourself in GeoGebra.
+2. Export the `.tex` or `.asy` code with a plugin that you trust. Keep the `.ggb` file and a preview PDF/SVG when useful.
+3. Give the exported file to the AI and ask it to integrate the asset into the lecture source. Do not ask it to reconstruct the geometry.
 4. Compile and inspect the PDF at normal reading size.
 5. Ask the AI to help with labels or cleanup only after the mathematical construction is correct.
 
@@ -324,9 +324,9 @@ The generated code is not proof. Check incidences, tangencies, perpendicularitie
 
 AI 直接產生 TikZ 幾何圖的可靠度通常不高。課堂講義的圖建議採用：
 
-1. 先在 GeoGebra 中建立並確認圖形。
-2. 用自己信任的 GeoGebra-to-TeX / Asymptote plugin 匯出。
-3. 將產生的程式碼貼進講義。
+1. 先由你自己在 GeoGebra 中建立並確認圖形。
+2. 用自己信任的 plugin 匯出 `.tex` 或 `.asy`；需要時保留 `.ggb` 和預覽 PDF/SVG。
+3. 將匯出的檔案交給 AI，請它把圖整合進講義；不要請 AI 重建幾何。
 4. 編譯後用正常閱讀大小檢查 PDF。
 5. 只有在數學構造已正確後，才請 AI 協助標籤或排版清理。
 

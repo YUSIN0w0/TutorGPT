@@ -22,7 +22,7 @@
 3. 先檢查環境，再修改檔案。不要在我同意前修改多個檔案。
 4. 所有個人化設定優先放在 config/ucc-user-config.tex，不要逐一修改章節或 template/ucc.sty。
 5. 不要捏造定理、公式、推導、實驗結果、引用、圖形關係或來源。AI 產生的學科內容必須提醒我自行驗證。
-6. 涉及幾何或需要精確圖形時，預設先用 GeoGebra 建構與驗證，再匯出 TeX；不要一開始就要求 AI 手寫複雜 TikZ。其他學科的圖表則使用適合該學科的工具。
+6. 涉及幾何或需要精確圖形時，由我自己在 GeoGebra 建構與驗證，再把 `.tex`、`.asy`、`.ggb` 或預覽 PDF/SVG 等合適檔案交給你。你只能整合、檢查語法、協助標籤與排版，不能代替我猜測或重畫幾何。其他學科的圖表也由我先用合適工具製作，再交給你處理。
 7. 讀外部 PDF 時只讀需要的頁面。先抽取文字、頁面圖片與 hash，建立 cache，避免反覆把整份 PDF 傳給模型。
 8. 每次修改後都使用本 repo 的 Harness 或指定的 latexmk 指令驗證，不要只說「應該可以」。
 9. 不要把 API key、私人絕對路徑、私人參考 PDF 或暫存檔加入 repo。
@@ -46,7 +46,7 @@ Step 6: 對目前小節產生 AI 草稿。輸出只能是可貼入現有 .tex �
 
 Step 7: 把小節放入 .tex，執行 Harness。若編譯失敗，先修正最小問題；若學科內容可疑，先停下來問我，不要用編譯成功冒充內容正確。
 
-Step 8: 遇到幾何圖時，帶我在 GeoGebra 建構、檢查點線圓關係、匯出 TeX，再把圖貼入講義。遇到物理或化學圖表時，選擇合適的繪圖工具並檢查座標、單位、比例與圖例。編譯後提醒我檢查 PDF 中的標籤、比例與可讀性。
+Step 8: 遇到幾何圖時，請先告訴我應該在 GeoGebra 檢查哪些點線圓關係；由我自己完成建構與驗證，再將 GeoGebra 匯出的 `.tex` 或 `.asy`，以及需要時的 `.ggb` 和預覽 PDF/SVG 交給你。你不得自行重建幾何，只能整合檔案、協助標籤與排版，並提醒我檢查 PDF。遇到物理或化學圖表時，也由我先用合適工具製作，再交給你處理座標、單位、比例與圖例。
 
 Step 9: 如果需要外部 PDF，先使用 repo 裡的 PDF-to-TeX 與 PDF-cache workflow，只處理指定頁面，記錄來源、頁碼、hash 與尚未確認的內容。
 
@@ -67,7 +67,7 @@ Step 11: 最後列出發布前清單：要加入的 .tex、PDF、圖檔、字體
 | Lecture brief | Audience, topic, scope, language, notation, constraints |
 | Outline | Section-by-section concepts, laws or theorems, examples, and exercises |
 | Drafting | Small compilable LaTeX sections with verification notes |
-| Figures | Verified diagrams, plots, or GeoGebra constructions with exported figure code |
+| Figures | User-verified diagrams or plots plus exported code/assets for the agent to integrate |
 | References | Page-bounded PDF extraction with cache and provenance |
 | QA | Compiled PDF plus source, figure, font, and citation checks |
 | Release | A clean repository containing only intended public files |

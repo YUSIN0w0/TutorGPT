@@ -7,7 +7,7 @@ This first GitHub draft contains:
 - a portable lecture style and macOS editor configuration;
 - a one-file personalization workflow for fonts and local preferences;
 - PDF-to-TeX and PDF-cache skills;
-- GeoGebra-first geometry guidance;
+- guidance for teachers to draw and verify geometry in GeoGebra, then give exported assets to the AI agent for integration;
 - a guided workflow prompt that leads a teacher through the whole lecture-building process one step at a time;
 - student-facing Chapters 4--7, their final PDFs, and the figure assets they reference.
 
